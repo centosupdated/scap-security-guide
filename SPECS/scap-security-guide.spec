@@ -28,6 +28,7 @@ Patch14:	scap-security-guide-0.1.48-add_e8_profile_kickstart.patch
 Patch15:	scap-security-guide-0.1.48-fix_aide_periodic_crontab_check.patch
 Patch16:	scap-security-guide-0.1.47-add_missing_cce_sudo_require_authentication.patch
 Patch17:	disable-not-in-good-shape-profiles.patch
+Patch999:       centos-debranding.patch
 BuildArch:	noarch
 
 BuildRequires:	libxslt, expat, python, openscap-scanner >= 1.2.16, python-jinja2, cmake >= 2.8, PyYAML
@@ -72,6 +73,7 @@ been generated from XCCDF benchmarks present in %{name} package.
 %patch15 -p1
 %patch16 -p1
 %patch17 -p1
+%patch999 -p1
 # Workaround to remove Python byte cache files from the upstream sources
 # See https://github.com/ComplianceAsCode/content/issues/4042
 find . -name '*.pyc' -exec rm -f {} ';'
@@ -86,7 +88,7 @@ mkdir -p build && cd build
 -DSSG_PRODUCT_RHEL6:BOOL=ON \
 -DSSG_PRODUCT_RHEL7:BOOL=ON \
 -DSSG_PRODUCT_RHEL8:BOOL=ON \
--DSSG_CENTOS_DERIVATIVES_ENABLED:BOOL=OFF \
+-DSSG_CENTOS_DERIVATIVES_ENABLED:BOOL=ON \
 -DSSG_SCIENTIFIC_LINUX_DERIVATIVES_ENABLED:BOOL=OFF \
 ../
 make %{?_smp_mflags}
