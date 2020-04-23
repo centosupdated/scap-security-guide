@@ -1,0 +1,36 @@
+From 3d8e47f0bd6fc1ddf8f33b788f52a23f348f24b7 Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek
+ <vpolasek@redhat.com>
+Date: Mon, 3 Feb 2020 11:37:50 +0100
+Subject: remove rsyslog rules from ospp
+
+---
+ rhel8/profiles/ospp.profile | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/rhel8/profiles/ospp.profile b/rhel8/profiles/ospp.profile
+index ef3ced501..fb653de9d 100644
+--- a/rhel8/profiles/ospp.profile
++++ b/rhel8/profiles/ospp.profile
+@@ -178,8 +178,6 @@ selections:
+     - package_audispd-plugins_installed
+     - package_scap-security-guide_installed
+     - package_audit_installed
+-    - package_rsyslog_installed
+-    - package_rsyslog-gnutls_installed
+     - package_gnutls-utils_installed
+     - package_nss-tools_installed
+ 
+@@ -391,8 +389,7 @@ selections:
+     - timer_dnf-automatic_enabled
+ 
+     # Configure TLS for remote logging
+-    - rsyslog_remote_tls
+-    - rsyslog_remote_tls_cacert
++    # temporarily dropped
+ 
+     # Prevent Kerberos use by system daemons
+     - kerberos_disable_no_keytab
+-- 
+2.25.0
+
