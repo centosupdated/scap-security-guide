@@ -1,6 +1,6 @@
 Name:		scap-security-guide
-Version:	0.1.48
-Release:	7%{?dist}
+Version:	0.1.49
+Release:	1%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 Group:		Applications/System
 License:	BSD
@@ -8,23 +8,6 @@ URL:		https://github.com/ComplianceAsCode/content/
 Source0:	https://github.com/ComplianceAsCode/content/releases/download/v%{version}/scap-security-guide-%{version}.tar.bz2
 # Patch allows only OSPP, PCI-DSS, E8 and STIG profiles in RHEL8 datastream
 Patch0:		disable-not-in-good-shape-profiles.patch
-Patch1:		scap-security-guide-0.1.49-update-crypto-policy-test-scenarios.patch
-Patch2:		scap-security-guide-0.1.49-max-path-len-skip-logs.patch
-Patch3:		scap-security-guide-0.1.49-drop-rsyslog-rules.patch
-Patch4:		scap-security-guide-0.1.49-update-cobit-uri.patch
-Patch5:		scap-security-guide-0.1.49-ssh-use-strong-rng.patch
-Patch6:		scap-security-guide-0.1.49-openssl-strong-entropy-wrap.patch
-Patch7:		scap-security-guide-0.1.49-add-stig-kickstart.patch
-Patch8:		scap-security-guide-0.1.49-add-rsyslog-to-stig.patch
-Patch9:		scap-security-guide-0.1.49-add-few-srg-mappings.patch
-# Patch10 was generated from squashed commit to prevent 'cannot find file to patch' situations
-# from https://github.com/ComplianceAsCode/content/pull/5110
-# HEAD 210ee56aab3f831c96810ca42189642274bd735f
-Patch10:	scap-security-guide-0.1.49-split-audit-rules.patch
-Patch11:	scap-security-guide-0.1.49-fix-remaining-srgs.patch
-# Patch 12 and 13 had changes to file cce-redhat-avail.txt stripped out, to ease application of patch
-Patch12:	scap-security-guide-0.1.49-update-ospp-baseline-package-list.patch
-Patch13:	scap-security-guide-0.1.49-add-cce-openssh-server.patch
 BuildArch:	noarch
 
 # To get python3 inside the buildroot require its path explicitly in BuildRequires
@@ -59,19 +42,6 @@ present in %{name} package.
 %prep
 %setup -q
 %patch0 -p1
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
-%patch10 -p1
-%patch11 -p1
-%patch12 -p1
-%patch13 -p1
 mkdir build
 
 %build
@@ -106,6 +76,9 @@ cd build
 %doc %{_docdir}/%{name}/tables/*.html
 
 %changelog
+* Thu Mar 19 2020 Gabriel Becker <ggasparb@redhat.com> - 0.1.49-1
+- Update to the latest upstream release (RHBZ#1815007)
+
 * Tue Feb 11 2020 Watson Sato <wsato@redhat.com> - 0.1.48-7
 - Update baseline package list of OSPP profile
 
