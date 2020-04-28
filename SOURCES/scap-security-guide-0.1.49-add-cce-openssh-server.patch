@@ -1,0 +1,21 @@
+From 3c7332c8245fe3f356557619f59a9218a50e7dfa Mon Sep 17 00:00:00 2001
+From: Watson Sato <wsato@redhat.com>
+Date: Tue, 11 Feb 2020 13:53:46 +0100
+Subject: [PATCH] Add CCE identifier for openssh-server installed
+
+---
+ .../guide/services/ssh/package_openssh-server_installed/rule.yml | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/linux_os/guide/services/ssh/package_openssh-server_installed/rule.yml b/linux_os/guide/services/ssh/package_openssh-server_installed/rule.yml
+index ba013ec509..cecd6514fb 100644
+--- a/linux_os/guide/services/ssh/package_openssh-server_installed/rule.yml
++++ b/linux_os/guide/services/ssh/package_openssh-server_installed/rule.yml
+@@ -17,6 +17,7 @@ severity: medium
+ 
+ identifiers:
+     cce@rhel7: 80215-7
++    cce@rhel8: 83303-8
+ 
+ references:
+     disa: 2418,2420,2421,2422

@@ -1,13 +1,30 @@
 Name:		scap-security-guide
-Version:	0.1.46
-Release:	1%{?dist}
+Version:	0.1.48
+Release:	7%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 Group:		Applications/System
 License:	BSD
 URL:		https://github.com/ComplianceAsCode/content/
 Source0:	https://github.com/ComplianceAsCode/content/releases/download/v%{version}/scap-security-guide-%{version}.tar.bz2
-# Patch enables only OSPP and PCI-DSS profiles in RHEL8 datastream
+# Patch allows only OSPP, PCI-DSS, E8 and STIG profiles in RHEL8 datastream
 Patch0:		disable-not-in-good-shape-profiles.patch
+Patch1:		scap-security-guide-0.1.49-update-crypto-policy-test-scenarios.patch
+Patch2:		scap-security-guide-0.1.49-max-path-len-skip-logs.patch
+Patch3:		scap-security-guide-0.1.49-drop-rsyslog-rules.patch
+Patch4:		scap-security-guide-0.1.49-update-cobit-uri.patch
+Patch5:		scap-security-guide-0.1.49-ssh-use-strong-rng.patch
+Patch6:		scap-security-guide-0.1.49-openssl-strong-entropy-wrap.patch
+Patch7:		scap-security-guide-0.1.49-add-stig-kickstart.patch
+Patch8:		scap-security-guide-0.1.49-add-rsyslog-to-stig.patch
+Patch9:		scap-security-guide-0.1.49-add-few-srg-mappings.patch
+# Patch10 was generated from squashed commit to prevent 'cannot find file to patch' situations
+# from https://github.com/ComplianceAsCode/content/pull/5110
+# HEAD 210ee56aab3f831c96810ca42189642274bd735f
+Patch10:	scap-security-guide-0.1.49-split-audit-rules.patch
+Patch11:	scap-security-guide-0.1.49-fix-remaining-srgs.patch
+# Patch 12 and 13 had changes to file cce-redhat-avail.txt stripped out, to ease application of patch
+Patch12:	scap-security-guide-0.1.49-update-ospp-baseline-package-list.patch
+Patch13:	scap-security-guide-0.1.49-add-cce-openssh-server.patch
 BuildArch:	noarch
 
 # To get python3 inside the buildroot require its path explicitly in BuildRequires
@@ -42,6 +59,19 @@ present in %{name} package.
 %prep
 %setup -q
 %patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
 mkdir build
 
 %build
@@ -76,6 +106,45 @@ cd build
 %doc %{_docdir}/%{name}/tables/*.html
 
 %changelog
+* Tue Feb 11 2020 Watson Sato <wsato@redhat.com> - 0.1.48-7
+- Update baseline package list of OSPP profile
+
+* Thu Feb 06 2020 Watson Sato <wsato@redhat.com> - 0.1.48-6
+- Rebuilt with correct spec file
+
+* Thu Feb 06 2020 Watson Sato <wsato@redhat.com> - 0.1.48-5
+- Add SRG references to STIG rules (RHBZ#1755447)
+
+* Mon Feb 03 2020 Vojtech Polasek <vpolasek@redhat.com> - 0.1.48-4
+- Drop rsyslog rules from OSPP profile
+- Update COBIT URI
+- Add rules for strong source of RNG entropy
+- Enable build of RHEL8 STIG Profile (RHBZ#1755447)
+- STIG profile: added rsyslog rules and updated SRG mappings
+- Split audit rules according to audit component (RHBZ#1791312)
+
+* Tue Jan 21 2020 Watson Sato <wsato@redhat.com> - 0.1.48-3
+- Update crypto-policy test scenarios
+- Update max-path-len test to skip tests/logs directory
+
+* Fri Jan 17 2020 Watson Sato <wsato@redhat.com> - 0.1.48-2
+- Fix list of tables that are generated for RHEL8
+
+* Fri Jan 17 2020 Watson Sato <wsato@redhat.com> - 0.1.48-1
+- Update to latest upstream SCAP-Security-Guide-0.1.48 release
+
+* Tue Nov 26 2019 Matěj Týč <matyc@redhat.com> - 0.1.47-2
+- Improved the e8 profile (RHBZ#1755194)
+
+* Mon Nov 11 2019 Vojtech Polasek <vpolasek@redhat.com> - 0.1.47-1
+- Update to latest upstream SCAP-Security-Guide-0.1.47 release (RHBZ#1757762)
+
+* Wed Oct 16 2019 Gabriel Becker <ggasparb@redhat.com> - 0.1.46-3
+- Align SSHD crypto policy algorithms to Common Criteria Requirements. (RHBZ#1762821)
+
+* Wed Oct 09 2019 Watson Sato <wsato@redhat.com> - 0.1.46-2
+- Fix evaluaton and remediation of audit rules in PCI-DSS profile (RHBZ#1754919)
+
 * Mon Sep 02 2019 Watson Sato <wsato@redhat.com> - 0.1.46-1
 - Update to latest upstream SCAP-Security-Guide-0.1.46 release
 - Align OSPP Profile with Common Criteria Requirements (RHBZ#1714798)
@@ -339,7 +408,7 @@ cd build
 * Tue Oct 22 2013 Jan iankko Lieskovsky <jlieskov@redhat.com> 0.1-3
 - Add .gitignore for Fedora output directory
 - Set up Fedora release name and CPE based on build system properties
-- Use correct file paths in scap-security-guide(8) manual page 
+- Use correct file paths in scap-security-guide(8) manual page
   (RH BZ#1018905, c#10)
 - Apply further changes motivated by scap-security-guide Fedora RPM review
   request (RH BZ#1018905, c#8):
