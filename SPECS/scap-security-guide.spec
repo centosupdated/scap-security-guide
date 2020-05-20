@@ -3,14 +3,18 @@
 %global _pkgdocdir %{_docdir}/%{name}-%{version}
 
 Name:		scap-security-guide
-Version:	0.1.46
-Release:	1%{?dist}
+Version:	0.1.49
+Release:	2%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 
 Group:		System Environment/Base
 License:	BSD-3-Clause
 URL:		https://github.com/ComplianceAsCode/content
 Source0:	%{name}-%{version}.tar.bz2
+Patch0:	disable-not-in-good-shape-profiles.patch
+Patch1:	scap-security-guide-0.1.50-simplify_login_banner.patch
+Patch2:	scap-security-guide-0.1.50-fix_sysctl_rules_description.patch
+Patch3:	scap-security-guide-0.1.50-parametrize_sshd_approved_ciphers.patch
 BuildArch:	noarch
 
 BuildRequires:	libxslt, expat, python, openscap-scanner >= 1.2.16, python-jinja2, cmake >= 2.8, PyYAML
@@ -38,6 +42,10 @@ been generated from XCCDF benchmarks present in %{name} package.
 
 %prep
 %setup -q -n %{name}-%{version}
+%patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
 # Workaround to remove Python byte cache files from the upstream sources
 # See https://github.com/ComplianceAsCode/content/issues/4042
 find . -name '*.pyc' -exec rm -f {} ';'
@@ -46,30 +54,12 @@ mkdir build
 %build
 mkdir -p build && cd build
 %cmake -D CMAKE_INSTALL_DOCDIR=%{_pkgdocdir} \
--DSSG_PRODUCT_EXAMPLE:BOOL=OFF \
--DSSG_PRODUCT_CHROMIUM:BOOL=OFF \
--DSSG_PRODUCT_DEBIAN8:BOOL=OFF \
--DSSG_PRODUCT_FEDORA:BOOL=OFF \
+-DSSG_PRODUCT_DEFAULT:BOOL=OFF \
 -DSSG_PRODUCT_FIREFOX:BOOL=ON \
--DSSG_PRODUCT_EAP6:BOOL=OFF \
--DSSG_PRODUCT_FUSE6:BOOL=OFF \
 -DSSG_PRODUCT_JRE:BOOL=ON \
--DSSG_PRODUCT_OCP3:BOOL=OFF \
--DSSG_PRODUCT_OPENSUSE:BOOL=OFF \
--DSSG_PRODUCT_RHOSP13:BOOL=OFF \
 -DSSG_PRODUCT_RHEL6:BOOL=ON \
 -DSSG_PRODUCT_RHEL7:BOOL=ON \
--DSSG_PRODUCT_RHEL8:BOOL=OFF \
--DSSG_PRODUCT_RHV4:BOOL=OFF \
--DSSG_PRODUCT_SLE11:BOOL=OFF \
--DSSG_PRODUCT_SLE12:BOOL=OFF \
--DSSG_PRODUCT_UBUNTU1404:BOOL=OFF \
--DSSG_PRODUCT_UBUNTU1604:BOOL=OFF \
--DSSG_PRODUCT_UBUNTU1804:BOOL=OFF \
--DSSG_PRODUCT_WRLINUX8:BOOL=OFF \
--DSSG_PRODUCT_WRLINUX1019:BOOL=OFF \
--DSSG_PRODUCT_OL7:BOOL=OFF \
--DSSG_PRODUCT_OL8:BOOL=OFF \
+-DSSG_PRODUCT_RHEL8:BOOL=ON \
 -DSSG_CENTOS_DERIVATIVES_ENABLED:BOOL=OFF \
 -DSSG_SCIENTIFIC_LINUX_DERIVATIVES_ENABLED:BOOL=OFF \
 ../
@@ -97,6 +87,50 @@ cd build
 %doc build/guides/ssg-*-guide-*.html
 
 %changelog
+* Tue Mar 31 2020 Watson Sato <wsato@redhat.com> - 0.1.49-2
+- Fix remediation of dconf_gnome_login_banner_text (RHBZ#1776780)
+- Fix misleading sysctl rules description (RHBZ#1494606)
+- Update STIG FIPS approved SSHD ciphers (RHBZ#1781244)
+
+* Thu Mar 19 2020 Gabriel Becker <ggasparb@redhat.com> - 0.1.49-1
+- Update to the latest upstream release (RHBZ#1815008)
+
+* Thu Nov 28 2019 Jan Černý <jcerny@redhat.com> - 0.1.46-11
+- Ship RHEL 8 content (RHBZ#1777862)
+
+* Wed Nov 20 2019 Vojtech Polasek <vpolasek@redhat.com> - 0.1.46-10
+- Added missing CCE for rule sudo_require_authentication. (RHBZ#1755192)
+- fix check and remediation for rule aide_periodic_cron_checking (RHBZ#1658036)
+
+* Mon Nov 18 2019 Gabriel Becker <ggasparb@redhat.com> - 0.1.46-9
+- Fixed missing CCE for OSPP, E8 and STIG profiles. (RHBZ#1726698)
+- Added kickstart file for the Essential Eight (e8) profile. (RHBZ#1755192)
+
+* Fri Nov 15 2019 Gabriel Becker <ggasparb@redhat.com> - 0.1.46-8
+- Fix an omission on backporting the patch which fixes krb_sec rule. (RHBZ#1726698)
+
+* Fri Nov 15 2019 Matěj Týč <matyc@redhat.com> - 0.1.46-7
+- Added support for the Essential Eight (e8) profile. (RHBZ#1755192)
+- Fixed issues with sshd rules used in the e8 profile. (RHBZ#1755192)
+
+* Wed Nov 13 2019 Gabriel Becker <ggasparb@redhat.com> - 0.1.46-6
+- Updated ansible playbooks to use modules in favor of shell. (RHBZ#1726698)
+- Removed rule directory_access_var_log_audit from OSPP profile. (RHBZ#1726698)
+- Fixed ansible playbooks failing when running in --check mode. (RHBZ#1726698)
+
+* Mon Nov 11 2019 Gabriel Becker <ggasparb@redhat.com> - 0.1.46-5
+- Fixed grub2_enable_fips_mode rule when installing RHEL on machines with AES-enabled processors. (RHBZ#1754532)
+
+* Wed Nov 06 2019 Jan Černý <jcerny@redhat.com> - 0.1.46-4
+- Fix evaluation and remediation of audit rules in PCI-DSS profile (RHBZ#1754550)
+- Fixed mtab handling of remediation of /dev/shm/noexec (RHBZ#1754553)
+
+* Tue Nov 05 2019 Matěj Týč <matyc@redhat.com> - 0.1.46-3
+- Made the cmake product selection future-proof. (RHBZ#1726698)
+
+* Tue Nov 05 2019 Jan Černý <jcerny@redhat.com> - 0.1.46-2
+- Fix rules file_permissions_unauthorized_suid and sgid (RHBZ#1693026)
+
 * Mon Sep 02 2019 Watson Sato <wsato@redhat.com> - 0.1.46-1
 - Update to the latest upstream release 0.1.46 (RHBZ#1726698)
 
