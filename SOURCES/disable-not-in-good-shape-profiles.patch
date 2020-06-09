@@ -9,7 +9,6 @@ Also disable tables for profiles that are not built.
  rhel8/CMakeLists.txt              | 2 --
  rhel8/profiles/cjis.profile       | 2 +-
  rhel8/profiles/cui.profile        | 2 +-
- rhel8/profiles/hipaa.profile      | 2 +-
  rhel8/profiles/rhelh-stig.profile | 2 +-
  rhel8/profiles/rhelh-vpp.profile  | 2 +-
  rhel8/profiles/rht-ccp.profile    | 2 +-
@@ -49,16 +48,6 @@ index eb62252a4..e8f369708 100644
 +documentation_complete: false
  
  title: 'Unclassified Information in Non-federal Information Systems and Organizations (NIST 800-171)'
- 
-diff --git a/rhel8/profiles/hipaa.profile b/rhel8/profiles/hipaa.profile
-index 8d20f9019..d641b56fe 100644
---- a/rhel8/profiles/hipaa.profile
-+++ b/rhel8/profiles/hipaa.profile
-@@ -1,4 +1,4 @@
--documentation_complete: True
-+documentation_complete: false
- 
- title: 'Health Insurance Portability and Accountability Act (HIPAA)'
  
 diff --git a/rhel8/profiles/rhelh-stig.profile b/rhel8/profiles/rhelh-stig.profile
 index 1efca5f44..c3d0b0964 100644
