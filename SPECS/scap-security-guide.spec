@@ -1,6 +1,6 @@
 Name:		scap-security-guide
 Version:	0.1.50
-Release:	5%{?dist}
+Release:	7%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 Group:		Applications/System
 License:	BSD
@@ -20,6 +20,8 @@ Patch8:		scap-security-guide-0.1.51-fix_ansible_template_mount_options_PR_5765.p
 Patch9:		scap-security-guide-0.1.51-fix_rpm_verify_permissions_conflict_PR_5770.patch
 Patch10:		scap-security-guide-0.1.51-add_ansible_system_shutdown_PR_5761.patch
 Patch11:		scap-security-guide-0.1.51-create_macro_selinux_remediation_PR_5785.patch
+Patch12:		scap-security-guide-0.1.51-fix_rsyslog_rules_PR_5763.patch
+Patch13:		scap-security-guide-0.1.51-openssl_crypto_PR_5885.patch
 BuildArch:	noarch
 
 # To get python3 inside the buildroot require its path explicitly in BuildRequires
@@ -65,6 +67,8 @@ present in %{name} package.
 %patch9 -p1
 %patch10 -p1
 %patch11 -p1
+%patch12 -p1
+%patch13 -p1
 mkdir build
 
 %build
@@ -99,6 +103,12 @@ cd build
 %doc %{_docdir}/%{name}/tables/*.html
 
 %changelog
+* Mon Jun 29 2020 Matěj Týč <matyc@redhat.com> - 0.1.50-7
+- Fix the OpenSSL Crypto Policy rule (RHBZ#1850543)
+
+* Mon Jun 22 2020 Gabriel Becker <ggasparb@redhat.com> - 0.1.50-6
+- Fix rsyslog permissions/ownership rules (RHBZ#1781606)
+
 * Thu May 28 2020 Gabriel Becker <ggasparb@redhat.com> - 0.1.50-5
 - Fix SELinux remediation to detect properly current configuration. (RHBZ#1750526)
 
