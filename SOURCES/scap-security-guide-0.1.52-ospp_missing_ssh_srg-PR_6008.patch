@@ -1,0 +1,22 @@
+From 87e62e90df9995de6aca436e9242c0ac4d72e136 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Mat=C4=9Bj=20T=C3=BD=C4=8D?= <matyc@redhat.com>
+Date: Tue, 18 Aug 2020 13:55:12 +0200
+Subject: [PATCH] Added SRG to configure_ssh_crypto_policy
+
+https://www.stigviewer.com/stig/general_purpose_operating_system_srg/2016-04-25/finding/V-56935
+---
+ .../integrity/crypto/configure_ssh_crypto_policy/rule.yml        | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/linux_os/guide/system/software/integrity/crypto/configure_ssh_crypto_policy/rule.yml b/linux_os/guide/system/software/integrity/crypto/configure_ssh_crypto_policy/rule.yml
+index e2dd99dbb5..51788a3226 100644
+--- a/linux_os/guide/system/software/integrity/crypto/configure_ssh_crypto_policy/rule.yml
++++ b/linux_os/guide/system/software/integrity/crypto/configure_ssh_crypto_policy/rule.yml
+@@ -24,6 +24,7 @@ identifiers:
+ references:
+     nist: AC-17(a),AC-17(2),CM-6(a),MA-4(6),SC-13
+     cis@rhel8: 5.2.20
++    srg: SRG-OS-000250-GPOS-00093
+ 
+ ocil_clause: 'the CRYPTO_POLICY variable is not set or is commented in the /etc/sysconfig/sshd'
+ 

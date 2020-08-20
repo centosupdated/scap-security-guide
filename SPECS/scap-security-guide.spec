@@ -1,6 +1,6 @@
 Name:		scap-security-guide
 Version:	0.1.50
-Release:	8%{?dist}
+Release:	10%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 Group:		Applications/System
 License:	BSD
@@ -23,6 +23,14 @@ Patch11:		scap-security-guide-0.1.51-create_macro_selinux_remediation_PR_5785.pa
 Patch12:		scap-security-guide-0.1.51-fix_rsyslog_rules_PR_5763.patch
 Patch13:		scap-security-guide-0.1.51-openssl_crypto_PR_5885.patch
 Patch14:		scap-security-guide-0.1.52-harden-openssl-crypto-policy_PR_5925.patch
+Patch15:		scap-security-guide-0.1.52-fix_hipaa_description.patch
+Patch16:		scap-security-guide-0.1.52-fix_scapval_call_PR_6005.patch
+Patch17:		scap-security-guide-0.1.52-ospp_missing_ssh_PR_6007.patch
+Patch18:		scap-security-guide-0.1.52-ospp_missing_ssh_srg-PR_6008.patch
+Patch19:		scap-security-guide-0.1.51-parametrize-ssh-PR5772.patch
+Patch20:		scap-security-guide-0.1.51-parametrize-ssh-PR5782.patch
+Patch21:		scap-security-guide-0.1.51-parametrize-ssh-PR5788.patch
+
 BuildArch:	noarch
 
 # To get python3 inside the buildroot require its path explicitly in BuildRequires
@@ -71,6 +79,13 @@ present in %{name} package.
 %patch12 -p1
 %patch13 -p1
 %patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
+%patch19 -p1
+%patch20 -p1
+%patch21 -p1
 mkdir build
 
 %build
@@ -105,6 +120,15 @@ cd build
 %doc %{_docdir}/%{name}/tables/*.html
 
 %changelog
+* Mon Aug 17 2020 Matěj Týč <matyc@redhat.com> - 0.1.50-10
+- Update the scapval invocation (RHBZ#1815007)
+- Re-added the SSH Crypto Policy rule to OSPP, and added an SRG to the rule (RHBZ#1815007)
+- Change the spec file macro invocation from patch to Patch
+- Fix the rekey limit in ssh/sshd rules (RHBZ#1813066)
+
+* Wed Aug 05 2020 Vojtech Polasek <vpolasek@redhat.com> - 0.1.50-9
+- fix description of HIPAA profile (RHBZ#1867559)
+
 * Fri Jul 17 2020 Watson Sato <wsato@redhat.com> - 0.1.50-8
 - Add rule to harden OpenSSL crypto-policy (RHBZ#1852928)
   - Remove CCM from TLS Ciphersuites
