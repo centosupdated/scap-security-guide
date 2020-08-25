@@ -1,6 +1,6 @@
 Name:		scap-security-guide
 Version:	0.1.50
-Release:	10%{?dist}
+Release:	11%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 Group:		Applications/System
 License:	BSD
@@ -30,6 +30,9 @@ Patch18:		scap-security-guide-0.1.52-ospp_missing_ssh_srg-PR_6008.patch
 Patch19:		scap-security-guide-0.1.51-parametrize-ssh-PR5772.patch
 Patch20:		scap-security-guide-0.1.51-parametrize-ssh-PR5782.patch
 Patch21:		scap-security-guide-0.1.51-parametrize-ssh-PR5788.patch
+Patch22:		scap-security-guide-0.1.52-selinux_all_devicefiles_labeled_fix-PR_5911.patch
+Patch23:		scap-security-guide-0.1.51-no_shelllogin_for_systemaccounts_ubi8-PR_5810.patch
+Patch24:		scap-security-guide-0.1.51-grub2_doc_fix-PR_5890.patch
 
 BuildArch:	noarch
 
@@ -86,6 +89,9 @@ present in %{name} package.
 %patch19 -p1
 %patch20 -p1
 %patch21 -p1
+%patch22 -p1
+%patch23 -p1
+%patch24 -p1
 mkdir build
 
 %build
@@ -120,6 +126,11 @@ cd build
 %doc %{_docdir}/%{name}/tables/*.html
 
 %changelog
+* Thu Aug 20 2020 Matěj Týč <matyc@redhat.com> - 0.1.50-11
+- fixed link in a grub2 rule description (rhbz#1854854)
+- fixed selinux_all_devicefiles_labeled rule (rhbz#1852367)
+- fixed no_shelllogin_for_systemaccounts on ubi8 (rhbz#1836873)
+
 * Mon Aug 17 2020 Matěj Týč <matyc@redhat.com> - 0.1.50-10
 - Update the scapval invocation (RHBZ#1815007)
 - Re-added the SSH Crypto Policy rule to OSPP, and added an SRG to the rule (RHBZ#1815007)
