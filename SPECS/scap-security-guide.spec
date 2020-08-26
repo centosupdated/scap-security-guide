@@ -1,6 +1,6 @@
 Name:		scap-security-guide
 Version:	0.1.50
-Release:	11%{?dist}
+Release:	12%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 Group:		Applications/System
 License:	BSD
@@ -33,6 +33,7 @@ Patch21:		scap-security-guide-0.1.51-parametrize-ssh-PR5788.patch
 Patch22:		scap-security-guide-0.1.52-selinux_all_devicefiles_labeled_fix-PR_5911.patch
 Patch23:		scap-security-guide-0.1.51-no_shelllogin_for_systemaccounts_ubi8-PR_5810.patch
 Patch24:		scap-security-guide-0.1.51-grub2_doc_fix-PR_5890.patch
+Patch25:		scap-security-guide-0.1.51-remove_grub_doc_links-PR_5851.patch
 
 BuildArch:	noarch
 
@@ -92,6 +93,7 @@ present in %{name} package.
 %patch22 -p1
 %patch23 -p1
 %patch24 -p1
+%patch25 -p1
 mkdir build
 
 %build
@@ -126,6 +128,9 @@ cd build
 %doc %{_docdir}/%{name}/tables/*.html
 
 %changelog
+* Fri Aug 21 2020 Matěj Týč <matyc@redhat.com> - 0.1.50-12
+- remove rationale from rules that contain defective links (rhbz#1854854)
+
 * Thu Aug 20 2020 Matěj Týč <matyc@redhat.com> - 0.1.50-11
 - fixed link in a grub2 rule description (rhbz#1854854)
 - fixed selinux_all_devicefiles_labeled rule (rhbz#1852367)
