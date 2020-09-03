@@ -1,6 +1,6 @@
 Name:		scap-security-guide
 Version:	0.1.50
-Release:	12%{?dist}
+Release:	14%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 Group:		Applications/System
 License:	BSD
@@ -34,6 +34,7 @@ Patch22:		scap-security-guide-0.1.52-selinux_all_devicefiles_labeled_fix-PR_5911
 Patch23:		scap-security-guide-0.1.51-no_shelllogin_for_systemaccounts_ubi8-PR_5810.patch
 Patch24:		scap-security-guide-0.1.51-grub2_doc_fix-PR_5890.patch
 Patch25:		scap-security-guide-0.1.51-remove_grub_doc_links-PR_5851.patch
+Patch26:		scap-security-guide-0.1.53-cui_kickstart-PR_6035.patch
 
 BuildArch:	noarch
 
@@ -94,6 +95,7 @@ present in %{name} package.
 %patch23 -p1
 %patch24 -p1
 %patch25 -p1
+%patch26 -p1
 mkdir build
 
 %build
@@ -128,6 +130,12 @@ cd build
 %doc %{_docdir}/%{name}/tables/*.html
 
 %changelog
+* Wed Sep 02 2020 Matěj Týč <matyc@redhat.com> - 0.1.50-14
+- Added a kickstart for the RHEL-8 CUI Profile (RHBZ#1762962)
+
+* Tue Aug 25 2020 Watson Sato <wsato@redhat.com> - 0.1.50-13
+- Enable build of RHEL-8 CUI Profile (RHBZ#1762962)
+
 * Fri Aug 21 2020 Matěj Týč <matyc@redhat.com> - 0.1.50-12
 - remove rationale from rules that contain defective links (rhbz#1854854)
 
