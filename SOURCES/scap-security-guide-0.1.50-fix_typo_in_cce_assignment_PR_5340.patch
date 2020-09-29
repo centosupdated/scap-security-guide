@@ -1,0 +1,22 @@
+From 0d95fdad5f8ac29d6f0866e531d0a545dca81879 Mon Sep 17 00:00:00 2001
+From: Watson Sato <wsato@redhat.com>
+Date: Tue, 24 Mar 2020 17:44:33 +0100
+Subject: [PATCH] Fix typo in CCE assignment
+
+---
+ .../inetd_and_xinetd/file_owner_etc_hosts_allow/rule.yml        | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/linux_os/guide/services/obsolete/inetd_and_xinetd/file_owner_etc_hosts_allow/rule.yml b/linux_os/guide/services/obsolete/inetd_and_xinetd/file_owner_etc_hosts_allow/rule.yml
+index b34be48968..41ce29300a 100644
+--- a/linux_os/guide/services/obsolete/inetd_and_xinetd/file_owner_etc_hosts_allow/rule.yml
++++ b/linux_os/guide/services/obsolete/inetd_and_xinetd/file_owner_etc_hosts_allow/rule.yml
+@@ -16,7 +16,7 @@ severity: medium
+ 
+ identifiers:
+     cce@rhel6: 83825-0
+-    cce@rhel7: 83826-0
++    cce@rhel7: 83826-8
+ 
+ references:
+     cis@rhel7: 3.4.4

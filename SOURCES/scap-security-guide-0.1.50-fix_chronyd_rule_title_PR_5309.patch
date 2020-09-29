@@ -1,0 +1,22 @@
+From 6cf3a337a6f69d93ac31a344ccf039bfa3a93d66 Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek <vpolasek@redhat.com>
+Date: Wed, 18 Mar 2020 17:49:57 +0100
+Subject: [PATCH] remove ntp mention from rule title
+
+---
+ .../guide/services/ntp/chronyd_specify_remote_server/rule.yml   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/linux_os/guide/services/ntp/chronyd_specify_remote_server/rule.yml b/linux_os/guide/services/ntp/chronyd_specify_remote_server/rule.yml
+index b2177fc76e..bc8815b068 100644
+--- a/linux_os/guide/services/ntp/chronyd_specify_remote_server/rule.yml
++++ b/linux_os/guide/services/ntp/chronyd_specify_remote_server/rule.yml
+@@ -1,7 +1,7 @@
+ documentation_complete: true
+ 
+ 
+-title: 'A remote NTP server for Chrony is configured'
++title: 'A remote time server for Chrony is configured'
+ 
+ description: |-
+     <tt>Chrony</tt> is a daemon which implements the Network Time Protocol (NTP). It is designed to

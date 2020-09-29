@@ -3,32 +3,90 @@
 %global _pkgdocdir %{_docdir}/%{name}-%{version}
 
 Name:		scap-security-guide
-Version:	0.1.46
-Release:	11%{?dist}
+Version:	0.1.49
+Release:	13%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 
 Group:		System Environment/Base
 License:	BSD-3-Clause
 URL:		https://github.com/ComplianceAsCode/content
 Source0:	%{name}-%{version}.tar.bz2
-Patch1:	scap-security-guide-0.1.47-compare_suid_files_with_rpm.patch
-Patch2:	scap-security-guide-0.1.47-improve_bash_based_on_shellcheck.patch
-Patch3:	scap-security-guide-0.1.47-add_-t_parameter_to_fix_audit_syscall_rule.patch
-Patch4:	scap-security-guide-0.1.47-remove_slash_from_audit_rules_login_faillock.patch
-Patch5:	scap-security-guide-0.1.47-update_arufm_to_match_multiple_-S_args.patch
-Patch6:	scap-security-guide-0.1.47-first_occurence_mtab.patch
-Patch7:	scap-security-guide-0.1.48-fix_grub2_enable_fips_mode.patch
-Patch8:	scap-security-guide-0.1.47-remove_shell_module_from_playbooks.patch
-Patch9:	scap-security-guide-0.1.47-remove_directory_access_var_log_audit_from_ospp.patch
-Patch10:	scap-security-guide-0.1.48-fix_ansible_tasks_in_check_mode.patch
-Patch11:	scap-security-guide-0.1.47-e8.patch
-Patch12:	scap-security-guide-0.1.48-fix_sshd_use_strong.patch
-Patch13:	scap-security-guide-0.1.47-fix_missing_cce.patch
-Patch14:	scap-security-guide-0.1.48-add_e8_profile_kickstart.patch
-Patch15:	scap-security-guide-0.1.48-fix_aide_periodic_crontab_check.patch
-Patch16:	scap-security-guide-0.1.47-add_missing_cce_sudo_require_authentication.patch
-Patch17:	disable-not-in-good-shape-profiles.patch
-Patch999:       centos-debranding.patch
+Patch0:	disable-not-in-good-shape-profiles.patch
+Patch1:	scap-security-guide-0.1.50-simplify_login_banner.patch
+Patch2:	scap-security-guide-0.1.50-fix_sysctl_rules_description.patch
+Patch3:	scap-security-guide-0.1.50-parametrize_sshd_approved_ciphers.patch
+Patch4:	scap-security-guide-0.1.50-ansible_audit_sysadmin_actions_PR_5288.patch
+Patch5:	scap-security-guide-0.1.50-add_ntp_and_chrony_cpes_PR_5299.patch
+Patch6:	scap-security-guide-0.1.50-add_chrony_rules_PR_5273.patch
+# Changes present in 5299 removed from 5298
+Patch7:	scap-security-guide-0.1.50-run_chronyd_as_chrony_user_PR_5298.patch
+Patch8:	scap-security-guide-0.1.50-ssh_references_PR_5297.patch
+Patch9:	scap-security-guide-0.1.50-system_file_permissions_references_PR_5301.patch
+Patch10:	scap-security-guide-0.1.50-add_rhel7_cis_profile_PR_5306.patch
+Patch11:	scap-security-guide-0.1.50-add_service_rsyncd_disabled_PR_5318.patch
+Patch12:	scap-security-guide-0.1.50-fix_chronyd_rule_title_PR_5309.patch
+Patch13:	scap-security-guide-0.1.50-audit_data_retention_reference_PR_5294.patch
+Patch14:	scap-security-guide-0.1.50-audit_installed_reference_PR_5292.patch
+Patch15:	scap-security-guide-0.1.50-audit_login_events_references_PR_5296.patch
+Patch16:	scap-security-guide-0.1.50-banner_permissions_and_owners_PR_5302.patch
+Patch17:	scap-security-guide-0.1.50-add_package_libselinux_installed_PR_5312.patch
+Patch18:	scap-security-guide-0.1.50-add_package_openldap-clients_installed_PR_5316.patch
+Patch19:	scap-security-guide-0.1.50-chrony_references_PR_5331.patch
+Patch20:	scap-security-guide-0.1.50-add_configure_etc_hosts_deny_PR_5332.patch
+Patch21:	scap-security-guide-0.1.50-check_banner_owners_and_groupowners_PR_5335.patch
+Patch22:	scap-security-guide-0.1.50-add_rules_etc_hosts_file_permissions_PR_5323.patch
+Patch23:	scap-security-guide-0.1.50-add_rules_accounts_backup_files_PR_5317.patch
+Patch24:	scap-security-guide-0.1.50-fix_typo_in_cce_assignment_PR_5340.patch
+Patch25:	scap-security-guide-0.1.50-fix_banner_etc_motd_PR_5319.patch
+Patch26:	scap-security-guide-0.1.50-fix_typo_in_ocil_clause_PR_5342.patch
+Patch27:	scap-security-guide-0.1.50-add_grub2_disable_ipv6_PR_5324.patch
+Patch28:	scap-security-guide-0.1.50-fix_ipv6_disable_rule_PR_5547.patch
+Patch29:	scap-security-guide-0.1.50-add_rules_legacy_plus_in_passwd_PR_5339.patch
+Patch30:	scap-security-guide-0.1.50-add_missing_cces_PR_5546.patch
+Patch31:	scap-security-guide-0.1.50-add_etc_hosts_deny_to_unselect_list_PR_5348.patch
+Patch32:	scap-security-guide-0.1.50-add_rhel7_cis_kickstart_PR_5545.patch
+Patch33:	scap-security-guide-0.1.50-update_cis_profile_PR_5349.patch
+Patch35:	scap-security-guide-0.1.50-removable_media_PR_5278.patch
+Patch36:	scap-security-guide-0.1.50-warn_nonlocal_users_groups.patch
+Patch37:	scap-security-guide-0.1.50-sshd_allow_p2.patch
+Patch38:	scap-security-guide-0.1.50-fix_audit_rules_privileged_commands.patch
+Patch39:	scap-security-guide-0.1.50-fix_ansible_postfix_listening_PR_5353.patch
+Patch40:	scap-security-guide-0.1.50-add_rule_sshd_disable_x11_forwarding_PR_5554.patch
+Patch41:	scap-security-guide-0.1.50-fix_rule_rsyslog_nolisten_regex_PR_5557.patch
+Patch42:	scap-security-guide-0.1.50-change_disable_ipv6_rule_PR_5574.patch
+Patch43:	scap-security-guide-0.1.50-add_ansible_audit_rules_media_export_PR_5590.patch
+Patch44:	scap-security-guide-0.1.50-add_ansible_audit_rules_kernel_module_loading_PR_5594.patch
+Patch45:	scap-security-guide-0.1.50-add_ansible_sshd_set_max_auth_tries_PR_5597.patch
+Patch46:	scap-security-guide-0.1.50-fix_service_chronyd_enabled_PR_5325.patch
+Patch47:	scap-security-guide-0.1.50-fix_permissions_backup_etc_passwd_PR_5619.patch
+Patch48:	scap-security-guide-0.1.50-update_sshd_disable_x11_forwarding_PR_5610.patch
+Patch49:	scap-security-guide-0.1.50-drop_configure_etc_hosts_deny_remediation_PR_5652.patch
+Patch50:	scap-security-guide-0.1.50-ansible_audit_avoid_duplicates_PR_5650.patch
+Patch51:	scap-security-guide-0.1.50-add_ansible_audit_rules_mac_modification_PR_5638.patch
+Patch52:	scap-security-guide-0.1.50-add_ansible_macro_watch_rule_PR_5658.patch
+Patch53:	scap-security-guide-0.1.50-add_ansible_macro_syscall_rule_PR_5709.patch
+Patch54:	scap-security-guide-0.1.50-fix_ansible_macro_watch_rule_PR_5716.patch
+Patch55:	scap-security-guide-0.1.50-add_ansible_audit_rules_session_events_PR_5721.patch
+Patch56:	scap-security-guide-0.1.50-add_arch_support_macro_syscall_PR_5723.patch
+Patch57:	scap-security-guide-0.1.50-add_ansible_audit_time_rules_PR_5720.patch
+Patch58:	scap-security-guide-0.1.50-add_field_support_macro_syscall_PR_5724.patch
+Patch59:	scap-security-guide-0.1.50-add_ansible_audit_networkconfig_mod_PR_5719.patch
+Patch60:	scap-security-guide-0.1.50-add_missing_cces_for_cis_PR_5329.patch
+Patch61:	scap-security-guide-0.1.50-fix_audit_privileged_commands_test_metadata_PR_5739.patch
+Patch62:	scap-security-guide-0.1.50-add_ansible_ipv6_option_disabled_PR_5737.patch
+Patch63:	scap-security-guide-0.1.50-add_audit_rules_immutable_PR_5609.patch
+Patch64:	scap-security-guide-0.1.50-add_missing_cces_kernel_modules_PR_5236.patch
+Patch65:	scap-security-guide-0.1.50-add_ansible_ensure_logrotate_activated_PR_5753.patch
+Patch66:	scap-security-guide-0.1.50-fix_ansible_template_mount_options_PR_5752.patch
+Patch67:	scap-security-guide-0.1.50-add_rpm_verify_warnings_PR_5755.patch
+Patch68:	scap-security-guide-0.1.51-fix_ansible_template_mount_options_PR_5765.patch
+Patch69:	scap-security-guide-0.1.51-fix_rpm_verify_permissions_conflict_PR_5770.patch
+Patch70:	scap-security-guide-0.1.51-add_ansible_system_shutdown_PR_5761.patch
+Patch71:	scap-security-guide-0.1.50-fix_boot_target_after_xorg_removed_PR_5625.patch
+Patch72:	scap-security-guide-0.1.51-add_cis_attributions_PR_5779.patch
+Patch73:	scap-security-guide-0.1.51-add_hipaa_kickstarts_PR_5783.patch
+Patch74:	scap-security-guide-0.1.50-fix_test_suite_on_python3_PR_5711.patch
+
 BuildArch:	noarch
 
 BuildRequires:	libxslt, expat, python, openscap-scanner >= 1.2.16, python-jinja2, cmake >= 2.8, PyYAML
@@ -56,6 +114,7 @@ been generated from XCCDF benchmarks present in %{name} package.
 
 %prep
 %setup -q -n %{name}-%{version}
+%patch0 -p1
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
@@ -73,7 +132,63 @@ been generated from XCCDF benchmarks present in %{name} package.
 %patch15 -p1
 %patch16 -p1
 %patch17 -p1
-%patch999 -p1
+%patch18 -p1
+%patch19 -p1
+%patch20 -p1
+%patch21 -p1
+%patch22 -p1
+%patch23 -p1
+%patch24 -p1
+%patch25 -p1
+%patch26 -p1
+%patch27 -p1
+%patch28 -p1
+%patch29 -p1
+%patch30 -p1
+%patch31 -p1
+%patch32 -p1
+%patch33 -p1
+%patch35 -p1
+%patch36 -p1
+%patch37 -p1
+%patch38 -p1
+%patch39 -p1
+%patch40 -p1
+%patch41 -p1
+%patch42 -p1
+%patch43 -p1
+%patch44 -p1
+%patch45 -p1
+%patch46 -p1
+%patch47 -p1
+%patch48 -p1
+%patch49 -p1
+%patch50 -p1
+%patch51 -p1
+%patch52 -p1
+%patch53 -p1
+%patch54 -p1
+%patch55 -p1
+%patch56 -p1
+%patch57 -p1
+%patch58 -p1
+%patch59 -p1
+%patch60 -p1
+%patch61 -p1
+%patch62 -p1
+%patch63 -p1
+%patch64 -p1
+%patch65 -p1
+%patch66 -p1
+%patch67 -p1
+%patch68 -p1
+%patch69 -p1
+%patch70 -p1
+%patch71 -p1
+%patch72 -p1
+%patch73 -p1
+%patch74 -p1
+
 # Workaround to remove Python byte cache files from the upstream sources
 # See https://github.com/ComplianceAsCode/content/issues/4042
 find . -name '*.pyc' -exec rm -f {} ';'
@@ -88,7 +203,7 @@ mkdir -p build && cd build
 -DSSG_PRODUCT_RHEL6:BOOL=ON \
 -DSSG_PRODUCT_RHEL7:BOOL=ON \
 -DSSG_PRODUCT_RHEL8:BOOL=ON \
--DSSG_CENTOS_DERIVATIVES_ENABLED:BOOL=ON \
+-DSSG_CENTOS_DERIVATIVES_ENABLED:BOOL=OFF \
 -DSSG_SCIENTIFIC_LINUX_DERIVATIVES_ENABLED:BOOL=OFF \
 ../
 make %{?_smp_mflags}
@@ -115,6 +230,62 @@ cd build
 %doc build/guides/ssg-*-guide-*.html
 
 %changelog
+* Tue May 26 2020 Watson Sato <wsato@redhat.com> - 0.1.49-13
+- Add example kickstart for RHEL7 HIPAA (RHBZ#1513087)
+- Fix Test Suite to run on Python3
+
+* Thu May 21 2020 Watson Sato <wsato@redhat.com> - 0.1.49-12
+- CIS Profile (RHBZ#1821633)
+  - Make sure boot target is multi-user.target when xorg package is removed
+  - Add CIS Profile content attribution to Center for Internet Security
+
+* Wed May 20 2020 Watson Sato <wsato@redhat.com> - 0.1.49-11
+- HIPAA Profile improvement (RHBZ#1513087)
+  - Add Ansible remediation for audit_rules_system_shutdown
+
+* Tue May 19 2020 Watson Sato <wsato@redhat.com> - 0.1.49-10
+- CIS Profile fixes (RHBZ#1821633)
+  - Fix Ansible mount_option template
+  - Re-order rpm_verify_permissions to avoid file permission conflicts
+
+* Tue May 12 2020 Watson Sato <wsato@redhat.com> - 0.1.49-9
+- CIS Profile fixes (RHBZ#1821633)
+  - Fix Ansible mount_option template
+  - Add Ansible for ensure_logrotate_activated
+  - Add warnings to rpm_verify_permissions and ownership about findindings that may need further inspection
+
+* Mon May 11 2020 Watson Sato <wsato@redhat.com> - 0.1.49-8
+- Fix specfile to apply patch (RHBZ#1691877)
+
+* Mon May 04 2020 Watson Sato <wsato@redhat.com> - 0.1.49-7
+- Bug fixes on CIS profile (RHBZ#1821633)
+  Added Ansible remediations
+  Fixed CIS references
+  Fixed integration issues with CIS profile
+
+* Mon May 04 2020 Vojtech Polasek <vpolasek@redhat.com> - 0.1.49-6
+- Added a patch fixing audit_rules_privileged_commands (RHBZ#1691877)
+
+* Thu Apr 30 2020 Matěj Týč <matyc@redhat.com> - 0.1.49-5
+- Added a patch fix for sshd_allow_protocol_2 (RHBZ#1823576)
+
+* Mon Apr 27 2020 Matěj Týč <matyc@redhat.com> - 0.1.49-5
+- Added a patch warning about non-local users/groups are not considered by some rules (RHBZ#1721439, RHBZ#1544765, RHBZ#1829743)
+
+* Thu Apr 23 2020 Jan Černý <jcerny@redhat.com> - 0.1.49-4
+- Fix removable media options rules (RHBZ#1691579)
+
+* Mon Apr 06 2020 Watson Sato <wsato@redhat.com> - 0.1.49-3
+- Add new rules and references for RHEL7 CIS (RHBZ#1821633)
+
+* Tue Mar 31 2020 Watson Sato <wsato@redhat.com> - 0.1.49-2
+- Fix remediation of dconf_gnome_login_banner_text (RHBZ#1776780)
+- Fix misleading sysctl rules description (RHBZ#1494606)
+- Update STIG FIPS approved SSHD ciphers (RHBZ#1781244)
+
+* Thu Mar 19 2020 Gabriel Becker <ggasparb@redhat.com> - 0.1.49-1
+- Update to the latest upstream release (RHBZ#1815008)
+
 * Thu Nov 28 2019 Jan Černý <jcerny@redhat.com> - 0.1.46-11
 - Ship RHEL 8 content (RHBZ#1777862)
 

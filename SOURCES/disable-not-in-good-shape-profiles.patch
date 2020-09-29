@@ -1,34 +1,37 @@
-From c6c4eae7d085adb1571e5c45edb4bd982c242f4d Mon Sep 17 00:00:00 2001
-From: Gabriel Becker <ggasparb@redhat.com>
-Date: Mon, 17 Dec 2018 13:30:06 +0100
-Subject: [PATCH] Disable profiles that are not in good shape for RHEL8.
+From 2dfbfa76867db56ee90f168b478437d916e0cd4e Mon Sep 17 00:00:00 2001
+From: Watson Sato <wsato@redhat.com>
+Date: Fri, 17 Jan 2020 19:01:22 +0100
+Subject: [PATCH] Disable profiles that are not in good shape for RHEL8
 
 They raise too many errors and fails.
+Also disable tables for profiles that are not built.
 ---
- rhel8/CMakeLists.txt            | 3 ++-
- rhel8/profiles/cjis.profile     | 2 +-
- rhel8/profiles/cui.profile      | 2 +-
- rhel8/profiles/hipaa.profile    | 2 +-
- rhel8/profiles/rht-ccp.profile  | 2 +-
- rhel8/profiles/standard.profile | 2 +-
- 6 files changed, 7 insertions(+), 6 deletions(-)
+ rhel8/CMakeLists.txt              | 2 --
+ rhel8/profiles/cjis.profile       | 2 +-
+ rhel8/profiles/cui.profile        | 2 +-
+ rhel8/profiles/hipaa.profile      | 2 +-
+ rhel8/profiles/rhelh-stig.profile | 2 +-
+ rhel8/profiles/rhelh-vpp.profile  | 2 +-
+ rhel8/profiles/rht-ccp.profile    | 2 +-
+ rhel8/profiles/standard.profile   | 2 +-
+ 9 files changed, 8 insertions(+), 10 deletions(-)
 
 diff --git a/rhel8/CMakeLists.txt b/rhel8/CMakeLists.txt
-index 99bccbed7..77f8ccaec 100644
+index 40f2b2b0f..492a8dae1 100644
 --- a/rhel8/CMakeLists.txt
 +++ b/rhel8/CMakeLists.txt
-@@ -14,7 +14,8 @@ ssg_build_html_table_by_ref(${PRODUCT} "cis")
+@@ -14,9 +14,8 @@ ssg_build_html_table_by_ref(${PRODUCT} "cis")
  ssg_build_html_table_by_ref(${PRODUCT} "pcidss")
  ssg_build_html_table_by_ref(${PRODUCT} "anssi")
  
 -ssg_build_html_nistrefs_table(${PRODUCT} "standard")
-+# Standard profile is disabled for RHEL8 as it is not in good shape
-+#ssg_build_html_nistrefs_table(${PRODUCT} "standard")
  ssg_build_html_nistrefs_table(${PRODUCT} "ospp")
+ ssg_build_html_nistrefs_table(${PRODUCT} "stig")
  
  # Uncomment when anssi profiles are marked documentation_complete: true
+ #ssg_build_html_anssirefs_table(${PRODUCT} "nt28_minimal")
 diff --git a/rhel8/profiles/cjis.profile b/rhel8/profiles/cjis.profile
-index a7f8c0b16..c460793be 100644
+index 05ea9cdd6..9c55ac5b1 100644
 --- a/rhel8/profiles/cjis.profile
 +++ b/rhel8/profiles/cjis.profile
 @@ -1,4 +1,4 @@
@@ -48,7 +51,7 @@ index eb62252a4..e8f369708 100644
  title: 'Unclassified Information in Non-federal Information Systems and Organizations (NIST 800-171)'
  
 diff --git a/rhel8/profiles/hipaa.profile b/rhel8/profiles/hipaa.profile
-index feb98007c..0667f65ed 100644
+index 8d20f9019..d641b56fe 100644
 --- a/rhel8/profiles/hipaa.profile
 +++ b/rhel8/profiles/hipaa.profile
 @@ -1,4 +1,4 @@
@@ -57,8 +60,28 @@ index feb98007c..0667f65ed 100644
  
  title: 'Health Insurance Portability and Accountability Act (HIPAA)'
  
+diff --git a/rhel8/profiles/rhelh-stig.profile b/rhel8/profiles/rhelh-stig.profile
+index 1efca5f44..c3d0b0964 100644
+--- a/rhel8/profiles/rhelh-stig.profile
++++ b/rhel8/profiles/rhelh-stig.profile
+@@ -1,4 +1,4 @@
+-documentation_complete: true
++documentation_complete: false
+ 
+ title: '[DRAFT] DISA STIG for Red Hat Enterprise Linux Virtualization Host (RHELH)'
+ 
+diff --git a/rhel8/profiles/rhelh-vpp.profile b/rhel8/profiles/rhelh-vpp.profile
+index 2baee6d66..8592d7aaf 100644
+--- a/rhel8/profiles/rhelh-vpp.profile
++++ b/rhel8/profiles/rhelh-vpp.profile
+@@ -1,4 +1,4 @@
+-documentation_complete: true
++documentation_complete: false
+ 
+ title: 'VPP - Protection Profile for Virtualization v. 1.0 for Red Hat Enterprise Linux Hypervisor (RHELH)'
+ 
 diff --git a/rhel8/profiles/rht-ccp.profile b/rhel8/profiles/rht-ccp.profile
-index 023663b21..8b22bc711 100644
+index c84579592..164ec98c4 100644
 --- a/rhel8/profiles/rht-ccp.profile
 +++ b/rhel8/profiles/rht-ccp.profile
 @@ -1,4 +1,4 @@
@@ -78,5 +101,5 @@ index a63ae2cf3..da669bb84 100644
  title: 'Standard System Security Profile for Red Hat Enterprise Linux 8'
  
 -- 
-2.19.2
+2.21.1
 
