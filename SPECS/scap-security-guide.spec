@@ -86,6 +86,7 @@ Patch71:	scap-security-guide-0.1.50-fix_boot_target_after_xorg_removed_PR_5625.p
 Patch72:	scap-security-guide-0.1.51-add_cis_attributions_PR_5779.patch
 Patch73:	scap-security-guide-0.1.51-add_hipaa_kickstarts_PR_5783.patch
 Patch74:	scap-security-guide-0.1.50-fix_test_suite_on_python3_PR_5711.patch
+Patch999:       centos-debranding.patch
 
 BuildArch:	noarch
 
@@ -188,6 +189,7 @@ been generated from XCCDF benchmarks present in %{name} package.
 %patch72 -p1
 %patch73 -p1
 %patch74 -p1
+%patch999 -p1
 
 # Workaround to remove Python byte cache files from the upstream sources
 # See https://github.com/ComplianceAsCode/content/issues/4042
