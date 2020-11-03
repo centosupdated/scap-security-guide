@@ -1,6 +1,6 @@
 Name:		scap-security-guide
-Version:	0.1.48
-Release:	7%{?dist}
+Version:	0.1.50
+Release:	14%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 Group:		Applications/System
 License:	BSD
@@ -8,23 +8,34 @@ URL:		https://github.com/ComplianceAsCode/content/
 Source0:	https://github.com/ComplianceAsCode/content/releases/download/v%{version}/scap-security-guide-%{version}.tar.bz2
 # Patch allows only OSPP, PCI-DSS, E8 and STIG profiles in RHEL8 datastream
 Patch0:		disable-not-in-good-shape-profiles.patch
-Patch1:		scap-security-guide-0.1.49-update-crypto-policy-test-scenarios.patch
-Patch2:		scap-security-guide-0.1.49-max-path-len-skip-logs.patch
-Patch3:		scap-security-guide-0.1.49-drop-rsyslog-rules.patch
-Patch4:		scap-security-guide-0.1.49-update-cobit-uri.patch
-Patch5:		scap-security-guide-0.1.49-ssh-use-strong-rng.patch
-Patch6:		scap-security-guide-0.1.49-openssl-strong-entropy-wrap.patch
-Patch7:		scap-security-guide-0.1.49-add-stig-kickstart.patch
-Patch8:		scap-security-guide-0.1.49-add-rsyslog-to-stig.patch
-Patch9:		scap-security-guide-0.1.49-add-few-srg-mappings.patch
-# Patch10 was generated from squashed commit to prevent 'cannot find file to patch' situations
-# from https://github.com/ComplianceAsCode/content/pull/5110
-# HEAD 210ee56aab3f831c96810ca42189642274bd735f
-Patch10:	scap-security-guide-0.1.49-split-audit-rules.patch
-Patch11:	scap-security-guide-0.1.49-fix-remaining-srgs.patch
-# Patch 12 and 13 had changes to file cce-redhat-avail.txt stripped out, to ease application of patch
-Patch12:	scap-security-guide-0.1.49-update-ospp-baseline-package-list.patch
-Patch13:	scap-security-guide-0.1.49-add-cce-openssh-server.patch
+Patch1:		scap-security-guide-0.1.51-update_rhel8_cis_PR_5771.patch
+Patch2:		scap-security-guide-0.1.51-cis_hipaa_ansible_fixes_PR_5777.patch
+Patch3:		scap-security-guide-0.1.51-add_missing_cis_cces_PR_5781.patch
+Patch4:		scap-security-guide-0.1.51-add_hipaa_kickstarts_PR_5783.patch
+Patch5:		scap-security-guide-0.1.51-add_ansible_sshd_set_max_sessions_PR_5757.patch
+# Patch6 already contains typo fix
+Patch6:		scap-security-guide-0.1.51-add_cis_attributions_PR_5779.patch
+Patch7:		scap-security-guide-0.1.51-add_ansible_ensure_logrotate_activated_PR_5753.patch
+Patch8:		scap-security-guide-0.1.51-fix_ansible_template_mount_options_PR_5765.patch
+Patch9:		scap-security-guide-0.1.51-fix_rpm_verify_permissions_conflict_PR_5770.patch
+Patch10:		scap-security-guide-0.1.51-add_ansible_system_shutdown_PR_5761.patch
+Patch11:		scap-security-guide-0.1.51-create_macro_selinux_remediation_PR_5785.patch
+Patch12:		scap-security-guide-0.1.51-fix_rsyslog_rules_PR_5763.patch
+Patch13:		scap-security-guide-0.1.51-openssl_crypto_PR_5885.patch
+Patch14:		scap-security-guide-0.1.52-harden-openssl-crypto-policy_PR_5925.patch
+Patch15:		scap-security-guide-0.1.52-fix_hipaa_description.patch
+Patch16:		scap-security-guide-0.1.52-fix_scapval_call_PR_6005.patch
+Patch17:		scap-security-guide-0.1.52-ospp_missing_ssh_PR_6007.patch
+Patch18:		scap-security-guide-0.1.52-ospp_missing_ssh_srg-PR_6008.patch
+Patch19:		scap-security-guide-0.1.51-parametrize-ssh-PR5772.patch
+Patch20:		scap-security-guide-0.1.51-parametrize-ssh-PR5782.patch
+Patch21:		scap-security-guide-0.1.51-parametrize-ssh-PR5788.patch
+Patch22:		scap-security-guide-0.1.52-selinux_all_devicefiles_labeled_fix-PR_5911.patch
+Patch23:		scap-security-guide-0.1.51-no_shelllogin_for_systemaccounts_ubi8-PR_5810.patch
+Patch24:		scap-security-guide-0.1.51-grub2_doc_fix-PR_5890.patch
+Patch25:		scap-security-guide-0.1.51-remove_grub_doc_links-PR_5851.patch
+Patch26:		scap-security-guide-0.1.53-cui_kickstart-PR_6035.patch
+
 BuildArch:	noarch
 
 # To get python3 inside the buildroot require its path explicitly in BuildRequires
@@ -72,6 +83,19 @@ present in %{name} package.
 %patch11 -p1
 %patch12 -p1
 %patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
+%patch19 -p1
+%patch20 -p1
+%patch21 -p1
+%patch22 -p1
+%patch23 -p1
+%patch24 -p1
+%patch25 -p1
+%patch26 -p1
 mkdir build
 
 %build
@@ -106,6 +130,68 @@ cd build
 %doc %{_docdir}/%{name}/tables/*.html
 
 %changelog
+* Wed Sep 02 2020 Matěj Týč <matyc@redhat.com> - 0.1.50-14
+- Added a kickstart for the RHEL-8 CUI Profile (RHBZ#1762962)
+
+* Tue Aug 25 2020 Watson Sato <wsato@redhat.com> - 0.1.50-13
+- Enable build of RHEL-8 CUI Profile (RHBZ#1762962)
+
+* Fri Aug 21 2020 Matěj Týč <matyc@redhat.com> - 0.1.50-12
+- remove rationale from rules that contain defective links (rhbz#1854854)
+
+* Thu Aug 20 2020 Matěj Týč <matyc@redhat.com> - 0.1.50-11
+- fixed link in a grub2 rule description (rhbz#1854854)
+- fixed selinux_all_devicefiles_labeled rule (rhbz#1852367)
+- fixed no_shelllogin_for_systemaccounts on ubi8 (rhbz#1836873)
+
+* Mon Aug 17 2020 Matěj Týč <matyc@redhat.com> - 0.1.50-10
+- Update the scapval invocation (RHBZ#1815007)
+- Re-added the SSH Crypto Policy rule to OSPP, and added an SRG to the rule (RHBZ#1815007)
+- Change the spec file macro invocation from patch to Patch
+- Fix the rekey limit in ssh/sshd rules (RHBZ#1813066)
+
+* Wed Aug 05 2020 Vojtech Polasek <vpolasek@redhat.com> - 0.1.50-9
+- fix description of HIPAA profile (RHBZ#1867559)
+
+* Fri Jul 17 2020 Watson Sato <wsato@redhat.com> - 0.1.50-8
+- Add rule to harden OpenSSL crypto-policy (RHBZ#1852928)
+  - Remove CCM from TLS Ciphersuites
+
+* Mon Jun 29 2020 Matěj Týč <matyc@redhat.com> - 0.1.50-7
+- Fix the OpenSSL Crypto Policy rule (RHBZ#1850543)
+
+* Mon Jun 22 2020 Gabriel Becker <ggasparb@redhat.com> - 0.1.50-6
+- Fix rsyslog permissions/ownership rules (RHBZ#1781606)
+
+* Thu May 28 2020 Gabriel Becker <ggasparb@redhat.com> - 0.1.50-5
+- Fix SELinux remediation to detect properly current configuration. (RHBZ#1750526)
+
+* Tue May 26 2020 Watson Sato <wsato@redhat.com> - 0.1.50-4
+- CIS Ansible fixes (RHBZ#1760734)
+- HIPAA Ansible fixes (RHBZ#1832760)
+
+* Mon May 25 2020 Watson Sato <wsato@redhat.com> - 0.1.50-3
+ - HIPAA Profile (RHBZ#1832760)
+  - Enable build of RHEL8 HIPAA Profile
+  - Add kickstarts for HIPAA
+- CIS Profile (RHBZ#1760734)
+  - Add Ansible fix for sshd_set_max_sessions
+  - Add CIS Profile content attribution to Center for Internet Security
+
+* Fri May 22 2020 Watson Sato <wsato@redhat.com> - 0.1.50-2
+- Fix Ansible for no_direct_root_logins
+- Fix Ansible template for SELinux booleans
+- Add CCEs to rules in RHEL8 CIS Profile (RHBZ#1760734)
+
+* Wed May 20 2020 Watson Sato <wsato@redhat.com> - 0.1.50-2
+- Update selections in RHEL8 CIS Profile (RHBZ#1760734)
+
+* Tue May 19 2020 Watson Sato <wsato@redhat.com> - 0.1.50-1
+- Update to the latest upstream release (RHBZ#1815007)
+
+* Thu Mar 19 2020 Gabriel Becker <ggasparb@redhat.com> - 0.1.49-1
+- Update to the latest upstream release (RHBZ#1815007)
+
 * Tue Feb 11 2020 Watson Sato <wsato@redhat.com> - 0.1.48-7
 - Update baseline package list of OSPP profile
 

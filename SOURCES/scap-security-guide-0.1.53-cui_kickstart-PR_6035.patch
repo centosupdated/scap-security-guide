@@ -1,21 +1,20 @@
-From 3d061cb6cb61ef8dc7bccc873bf338041687842e Mon Sep 17 00:00:00 2001
-From: Watson Sato <wsato@redhat.com>
-Date: Mon, 3 Feb 2020 21:23:59 +0100
-Subject: [PATCH] Add Kickstart file for STIG profile
+From 8a6e3fcbe387e6b5476375448964dab198d94959 Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek <vpolasek@redhat.com>
+Date: Wed, 2 Sep 2020 10:01:45 +0200
+Subject: [PATCH] add CUI kickstart for rhel8
 
-Based on OSPP KS
 ---
- rhel8/kickstart/ssg-rhel8-stig-ks.cfg | 167 ++++++++++++++++++++++++++
+ rhel8/kickstart/ssg-rhel8-cui-ks.cfg | 167 +++++++++++++++++++++++++++
  1 file changed, 167 insertions(+)
- create mode 100644 rhel8/kickstart/ssg-rhel8-stig-ks.cfg
+ create mode 100644 rhel8/kickstart/ssg-rhel8-cui-ks.cfg
 
-diff --git a/rhel8/kickstart/ssg-rhel8-stig-ks.cfg b/rhel8/kickstart/ssg-rhel8-stig-ks.cfg
+diff --git a/rhel8/kickstart/ssg-rhel8-cui-ks.cfg b/rhel8/kickstart/ssg-rhel8-cui-ks.cfg
 new file mode 100644
-index 0000000000..8c970dd6ff
+index 0000000000..0957fded96
 --- /dev/null
-+++ b/rhel8/kickstart/ssg-rhel8-stig-ks.cfg
++++ b/rhel8/kickstart/ssg-rhel8-cui-ks.cfg
 @@ -0,0 +1,167 @@
-+# SCAP Security Guide STIG profile kickstart for Red Hat Enterprise Linux 8
++# SCAP Security Guide CUI profile kickstart for Red Hat Enterprise Linux 8
 +#
 +# Based on:
 +# http://fedoraproject.org/wiki/Anaconda/Kickstart
@@ -168,7 +167,7 @@ index 0000000000..8c970dd6ff
 +#  scap-security-guide on the installation media: 
 +%addon org_fedora_oscap
 +	content-type = scap-security-guide
-+	profile = xccdf_org.ssgproject.content_profile_stig
++	profile = xccdf_org.ssgproject.content_profile_cui
 +%end
 +
 +# Packages selection (%packages section is required)
