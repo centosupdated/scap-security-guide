@@ -1,6 +1,6 @@
 Name:		scap-security-guide
 Version:	0.1.50
-Release:	14%{?dist}
+Release:	16%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 Group:		Applications/System
 License:	BSD
@@ -35,6 +35,23 @@ Patch23:		scap-security-guide-0.1.51-no_shelllogin_for_systemaccounts_ubi8-PR_58
 Patch24:		scap-security-guide-0.1.51-grub2_doc_fix-PR_5890.patch
 Patch25:		scap-security-guide-0.1.51-remove_grub_doc_links-PR_5851.patch
 Patch26:		scap-security-guide-0.1.53-cui_kickstart-PR_6035.patch
+Patch27:		scap-security-guide-0.1.51-add-zipl-rules_PR_5784.patch
+Patch28:		scap-security-guide-0.1.51-add-zipl-and-grub2-cpes_PR_5905.patch
+Patch29:		scap-security-guide-0.1.51-fix-zipl-cpe-dictionary_PR_5912.patch
+Patch30:		scap-security-guide-0.1.51-fix-rhel6-cpe-dictionary_PR_5928.patch
+Patch31:		scap-security-guide-0.1.52-reorganize-zipl-rules_PR_5888.patch
+Patch32:		scap-security-guide-0.1.52-add-zipl-boot-options-template_PR_5908.patch
+Patch33:		scap-security-guide-0.1.52-add-grub2-platform-to-more-rules_PR_5952.patch
+# To ease backport, patch 33 also includes changes from #5995
+Patch34:		scap-security-guide-0.1.53-add-ansible-platform_PR_6025.patch
+Patch35:		scap-security-guide-0.1.53-add-platform-to-package-mapping_PR_6047.patch
+Patch36:		scap-security-guide-0.1.53-fix-platform-to-package-mapping_PR_6059.patch
+Patch37:		scap-security-guide-0.1.53-add-bash-platform_PR_6061.patch
+Patch38:		scap-security-guide-0.1.53-drop-zipl-pti-rule_PR_6065.patch
+Patch39:		scap-security-guide-0.1.53-move-grub2-vsyscall-rule_PR_6129.patch
+Patch40:		scap-security-guide-0.1.53-fix-zipl-package-mapping_PR_6130.patch
+Patch41:		scap-security-guide-0.1.53-fix-grub2-applicability-in-aarch64-ppc64le-PR_6153.patch
+Patch42:		scap-security-guide-0.1.53-fix-empty-bash-wrapping-PR_6173.patch
 
 BuildArch:	noarch
 
@@ -96,6 +113,22 @@ present in %{name} package.
 %patch24 -p1
 %patch25 -p1
 %patch26 -p1
+%patch27 -p1
+%patch28 -p1
+%patch29 -p1
+%patch30 -p1
+%patch31 -p1
+%patch32 -p1
+%patch33 -p1
+%patch34 -p1
+%patch35 -p1
+%patch36 -p1
+%patch37 -p1
+%patch38 -p1
+%patch39 -p1
+%patch40 -p1
+%patch41 -p1
+%patch42 -p1
 mkdir build
 
 %build
@@ -130,6 +163,13 @@ cd build
 %doc %{_docdir}/%{name}/tables/*.html
 
 %changelog
+* Fri Oct 09 2020 Watson Sato <wsato@redhat.com> - 0.1.50-16
+- Fix Bash platform in empty remediations (rhbz#1886318)
+
+* Tue Oct 06 2020 Watson Sato <wsato@redhat.com> - 0.1.50-15
+- Add and select zIPL bootloader rules in OSPP (rhbz#1886318)
+- Add support for remediation platforms
+
 * Wed Sep 02 2020 Matěj Týč <matyc@redhat.com> - 0.1.50-14
 - Added a kickstart for the RHEL-8 CUI Profile (RHBZ#1762962)
 
