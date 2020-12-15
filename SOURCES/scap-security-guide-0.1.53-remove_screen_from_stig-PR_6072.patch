@@ -1,0 +1,21 @@
+From 9e0e70ef9f38bc8b44f873b3d731ca253e60ffd8 Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek <vpolasek@redhat.com>
+Date: Fri, 11 Sep 2020 14:11:00 +0200
+Subject: [PATCH] remove package_screen_installed from rhel7 stig
+
+---
+ rhel7/profiles/stig.profile | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/rhel7/profiles/stig.profile b/rhel7/profiles/stig.profile
+index 3d8647de70..bb4af878a7 100644
+--- a/rhel7/profiles/stig.profile
++++ b/rhel7/profiles/stig.profile
+@@ -66,7 +66,6 @@ selections:
+     - dconf_gnome_screensaver_lock_locked
+     - dconf_gnome_enable_smartcard_auth
+     - dconf_gnome_screensaver_idle_delay
+-    - package_screen_installed
+     - dconf_gnome_screensaver_idle_activation_enabled
+     - dconf_gnome_screensaver_idle_activation_locked
+     - dconf_gnome_screensaver_lock_delay

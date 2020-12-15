@@ -1,0 +1,21 @@
+From 3224a958477cda26e302bcc310ffac755938948a Mon Sep 17 00:00:00 2001
+From: Gabriel Becker <ggasparb@redhat.com>
+Date: Wed, 25 Nov 2020 12:29:04 +0100
+Subject: [PATCH] Add xwindows_runlevel_target to RHEL7 STIG profile.
+
+---
+ rhel7/profiles/stig.profile | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/rhel7/profiles/stig.profile b/rhel7/profiles/stig.profile
+index 0d723117a5..4698785a49 100644
+--- a/rhel7/profiles/stig.profile
++++ b/rhel7/profiles/stig.profile
+@@ -287,6 +287,7 @@ selections:
+     - sshd_enable_x11_forwarding
+     - tftpd_uses_secure_mode
+     - package_xorg-x11-server-common_removed
++    - xwindows_runlevel_target
+     - sysctl_net_ipv4_ip_forward
+     - mount_option_krb_sec_remote_filesystems
+     - snmpd_not_default_password

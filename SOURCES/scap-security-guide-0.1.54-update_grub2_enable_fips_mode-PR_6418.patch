@@ -1,0 +1,35 @@
+From 48e3c05ea2bdf769700aa1059293e61122cc3798 Mon Sep 17 00:00:00 2001
+From: Gabriel Becker <ggasparb@redhat.com>
+Date: Wed, 25 Nov 2020 12:27:50 +0100
+Subject: [PATCH] Add test to grub2_enable_fips_mode to check if
+ /etc/system-fips exists.
+
+---
+ .../software/integrity/fips/etc_system_fips_exists/rule.yml     | 2 +-
+ .../integrity/fips/grub2_enable_fips_mode/oval/shared.xml       | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/linux_os/guide/system/software/integrity/fips/etc_system_fips_exists/rule.yml b/linux_os/guide/system/software/integrity/fips/etc_system_fips_exists/rule.yml
+index 2bc0abb631..7b2076df40 100644
+--- a/linux_os/guide/system/software/integrity/fips/etc_system_fips_exists/rule.yml
++++ b/linux_os/guide/system/software/integrity/fips/etc_system_fips_exists/rule.yml
+@@ -1,6 +1,6 @@
+ documentation_complete: true
+ 
+-prodtype: fedora,rhcos4,ol8,rhel8,rhv4
++prodtype: fedora,rhcos4,ol7,ol8,rhel7,rhel8,rhv4,wrlinux1019
+ 
+ title: Ensure '/etc/system-fips' exists
+ 
+diff --git a/linux_os/guide/system/software/integrity/fips/grub2_enable_fips_mode/oval/shared.xml b/linux_os/guide/system/software/integrity/fips/grub2_enable_fips_mode/oval/shared.xml
+index dcd668d97c..31997d844e 100644
+--- a/linux_os/guide/system/software/integrity/fips/grub2_enable_fips_mode/oval/shared.xml
++++ b/linux_os/guide/system/software/integrity/fips/grub2_enable_fips_mode/oval/shared.xml
+@@ -6,6 +6,7 @@
+       <extend_definition comment="prelink disabled" definition_ref="disable_prelink" />
+       <extend_definition comment="package dracut-fips installed" definition_ref="package_dracut-fips_installed" />
+       <extend_definition comment="package dracut-fips-aesni installed" definition_ref="package_dracut-fips-aesni_installed" />
++      <extend_definition comment="check /etc/system-fips exists" definition_ref="etc_system_fips_exists" />
+       <criteria operator="OR">
+         <criterion test_ref="test_grub2_enable_fips_mode" comment="check for fips=1 in /etc/default/grub via GRUB_CMDLINE_LINUX" />
+         <criteria operator="AND">

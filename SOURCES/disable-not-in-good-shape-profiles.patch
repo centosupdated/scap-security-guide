@@ -1,26 +1,23 @@
-From 2dfbfa76867db56ee90f168b478437d916e0cd4e Mon Sep 17 00:00:00 2001
-From: Watson Sato <wsato@redhat.com>
-Date: Fri, 17 Jan 2020 19:01:22 +0100
-Subject: [PATCH] Disable profiles that are not in good shape for RHEL8
+From ca6ddb178dd89fde3fc2d3e6dd6e6d30a0e1f023 Mon Sep 17 00:00:00 2001
+From: Gabriel Becker <ggasparb@redhat.com>
+Date: Fri, 9 Oct 2020 18:08:26 +0200
+Subject: [PATCH] Disable profiles that are not in good shape for RHEL8.
 
-They raise too many errors and fails.
-Also disable tables for profiles that are not built.
 ---
- rhel8/CMakeLists.txt              | 2 --
+ rhel8/CMakeLists.txt              | 1 -
  rhel8/profiles/cjis.profile       | 2 +-
- rhel8/profiles/cui.profile        | 2 +-
- rhel8/profiles/hipaa.profile      | 2 +-
+ rhel8/profiles/ism_o.profile      | 2 +-
  rhel8/profiles/rhelh-stig.profile | 2 +-
  rhel8/profiles/rhelh-vpp.profile  | 2 +-
  rhel8/profiles/rht-ccp.profile    | 2 +-
  rhel8/profiles/standard.profile   | 2 +-
- 9 files changed, 8 insertions(+), 10 deletions(-)
+ 7 files changed, 6 insertions(+), 7 deletions(-)
 
 diff --git a/rhel8/CMakeLists.txt b/rhel8/CMakeLists.txt
-index 40f2b2b0f..492a8dae1 100644
+index 40f2b2b..bbdecba 100644
 --- a/rhel8/CMakeLists.txt
 +++ b/rhel8/CMakeLists.txt
-@@ -14,9 +14,8 @@ ssg_build_html_table_by_ref(${PRODUCT} "cis")
+@@ -14,7 +14,6 @@ ssg_build_html_table_by_ref(${PRODUCT} "cis")
  ssg_build_html_table_by_ref(${PRODUCT} "pcidss")
  ssg_build_html_table_by_ref(${PRODUCT} "anssi")
  
@@ -28,10 +25,8 @@ index 40f2b2b0f..492a8dae1 100644
  ssg_build_html_nistrefs_table(${PRODUCT} "ospp")
  ssg_build_html_nistrefs_table(${PRODUCT} "stig")
  
- # Uncomment when anssi profiles are marked documentation_complete: true
- #ssg_build_html_anssirefs_table(${PRODUCT} "nt28_minimal")
 diff --git a/rhel8/profiles/cjis.profile b/rhel8/profiles/cjis.profile
-index 05ea9cdd6..9c55ac5b1 100644
+index 05ea9cd..9c55ac5 100644
 --- a/rhel8/profiles/cjis.profile
 +++ b/rhel8/profiles/cjis.profile
 @@ -1,4 +1,4 @@
@@ -40,28 +35,18 @@ index 05ea9cdd6..9c55ac5b1 100644
  
  title: 'Criminal Justice Information Services (CJIS) Security Policy'
  
-diff --git a/rhel8/profiles/cui.profile b/rhel8/profiles/cui.profile
-index eb62252a4..e8f369708 100644
---- a/rhel8/profiles/cui.profile
-+++ b/rhel8/profiles/cui.profile
+diff --git a/rhel8/profiles/ism_o.profile b/rhel8/profiles/ism_o.profile
+index d044376..10b0eae 100644
+--- a/rhel8/profiles/ism_o.profile
++++ b/rhel8/profiles/ism_o.profile
 @@ -1,4 +1,4 @@
 -documentation_complete: true
 +documentation_complete: false
  
- title: 'Unclassified Information in Non-federal Information Systems and Organizations (NIST 800-171)'
- 
-diff --git a/rhel8/profiles/hipaa.profile b/rhel8/profiles/hipaa.profile
-index 8d20f9019..d641b56fe 100644
---- a/rhel8/profiles/hipaa.profile
-+++ b/rhel8/profiles/hipaa.profile
-@@ -1,4 +1,4 @@
--documentation_complete: True
-+documentation_complete: false
- 
- title: 'Health Insurance Portability and Accountability Act (HIPAA)'
+ title: 'Australian Cyber Security Centre (ACSC) Information Security Manual (ISM) Official'
  
 diff --git a/rhel8/profiles/rhelh-stig.profile b/rhel8/profiles/rhelh-stig.profile
-index 1efca5f44..c3d0b0964 100644
+index 1efca5f..c3d0b09 100644
 --- a/rhel8/profiles/rhelh-stig.profile
 +++ b/rhel8/profiles/rhelh-stig.profile
 @@ -1,4 +1,4 @@
@@ -71,7 +56,7 @@ index 1efca5f44..c3d0b0964 100644
  title: '[DRAFT] DISA STIG for Red Hat Enterprise Linux Virtualization Host (RHELH)'
  
 diff --git a/rhel8/profiles/rhelh-vpp.profile b/rhel8/profiles/rhelh-vpp.profile
-index 2baee6d66..8592d7aaf 100644
+index 2baee6d..8592d7a 100644
 --- a/rhel8/profiles/rhelh-vpp.profile
 +++ b/rhel8/profiles/rhelh-vpp.profile
 @@ -1,4 +1,4 @@
@@ -81,7 +66,7 @@ index 2baee6d66..8592d7aaf 100644
  title: 'VPP - Protection Profile for Virtualization v. 1.0 for Red Hat Enterprise Linux Hypervisor (RHELH)'
  
 diff --git a/rhel8/profiles/rht-ccp.profile b/rhel8/profiles/rht-ccp.profile
-index c84579592..164ec98c4 100644
+index c845795..164ec98 100644
 --- a/rhel8/profiles/rht-ccp.profile
 +++ b/rhel8/profiles/rht-ccp.profile
 @@ -1,4 +1,4 @@
@@ -91,7 +76,7 @@ index c84579592..164ec98c4 100644
  title: 'Red Hat Corporate Profile for Certified Cloud Providers (RH CCP)'
  
 diff --git a/rhel8/profiles/standard.profile b/rhel8/profiles/standard.profile
-index a63ae2cf3..da669bb84 100644
+index a63ae2c..da669bb 100644
 --- a/rhel8/profiles/standard.profile
 +++ b/rhel8/profiles/standard.profile
 @@ -1,4 +1,4 @@
@@ -101,5 +86,5 @@ index a63ae2cf3..da669bb84 100644
  title: 'Standard System Security Profile for Red Hat Enterprise Linux 8'
  
 -- 
-2.21.1
+2.26.2
 

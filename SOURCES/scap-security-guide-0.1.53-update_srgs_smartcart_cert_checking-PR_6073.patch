@@ -1,0 +1,22 @@
+From 1d3a9f62ca953523423e5a374adf23f00ee016d1 Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek <vpolasek@redhat.com>
+Date: Fri, 11 Sep 2020 14:36:10 +0200
+Subject: [PATCH] change wrong srg
+
+---
+ .../smart_card_login/smartcard_configure_cert_checking/rule.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/smart_card_login/smartcard_configure_cert_checking/rule.yml b/linux_os/guide/system/accounts/accounts-physical/screen_locking/smart_card_login/smartcard_configure_cert_checking/rule.yml
+index 199721051a..1088282c27 100644
+--- a/linux_os/guide/system/accounts/accounts-physical/screen_locking/smart_card_login/smartcard_configure_cert_checking/rule.yml
++++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/smart_card_login/smartcard_configure_cert_checking/rule.yml
+@@ -31,7 +31,7 @@ identifiers:
+ references:
+     stigid@ol7: OL07-00-041003
+     disa: CCI-001948,CCI-001953,CCI-001954
+-    srg: SRG-OS-000375-GPOS-00160,SRG-OS-000375-GPOS-00161,SRG-OS-000377-GPOS-00162,SRG-OS-000384-GPOS-00167
++    srg: SRG-OS-000375-GPOS-00160,SRG-OS-000376-GPOS-00161,SRG-OS-000377-GPOS-00162,SRG-OS-000384-GPOS-00167
+     stigid@rhel7: RHEL-07-041003
+ 
+ ocil_clause: 'ocsp_on is not configured'

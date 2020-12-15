@@ -1,0 +1,23 @@
+From 772f2708abe00e3fa80fe17859f4b39517cc0b8b Mon Sep 17 00:00:00 2001
+From: Milan Lysonek <mlysonek@redhat.com>
+Date: Mon, 14 Sep 2020 17:13:43 +0200
+Subject: [PATCH] Fix wrong type of var_tftpd_secure_directory in
+ tftpd_uses_secure_mode rule
+
+---
+ .../obsolete/tftp/tftpd_uses_secure_mode/oval/shared.xml        | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/linux_os/guide/services/obsolete/tftp/tftpd_uses_secure_mode/oval/shared.xml b/linux_os/guide/services/obsolete/tftp/tftpd_uses_secure_mode/oval/shared.xml
+index 2268a49467..8d105244f4 100644
+--- a/linux_os/guide/services/obsolete/tftp/tftpd_uses_secure_mode/oval/shared.xml
++++ b/linux_os/guide/services/obsolete/tftp/tftpd_uses_secure_mode/oval/shared.xml
+@@ -26,7 +26,7 @@
+   </ind:textfilecontent54_object>
+ 
+   <ind:textfilecontent54_state id="state_tftpd_uses_secure_mode" version="1">
+-    <ind:subexpression datatype="int" operation="equals" var_check="all"
++    <ind:subexpression datatype="string" operation="equals" var_check="all"
+     var_ref="var_tftpd_secure_directory" />
+   </ind:textfilecontent54_state>
+ 

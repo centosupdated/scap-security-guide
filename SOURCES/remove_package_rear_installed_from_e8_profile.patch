@@ -1,0 +1,29 @@
+commit f59046ca26f86978fa5086914c0faf75850062ac
+Author: Gabriel Becker <ggasparb@redhat.com>
+Date:   Wed Nov 11 16:08:44 2020 +0100
+
+    Remove package_rear_installed from RHEL7 E8 profile.
+
+diff --git a/rhel7/profiles/e8.profile b/rhel7/profiles/e8.profile
+index be1351d..cf53741 100644
+--- a/rhel7/profiles/e8.profile
++++ b/rhel7/profiles/e8.profile
+@@ -131,6 +131,3 @@ selections:
+   - sshd_disable_user_known_hosts
+   - sshd_enable_strictmodes
+   - sshd_use_strong_macs
+-
+-  ### Backup
+-  - package_rear_installed
+diff --git a/tests/data/profile_stability/rhel7/e8.profile b/tests/data/profile_stability/rhel7/e8.profile
+index 23d226e..3b6ca01 100644
+--- a/tests/data/profile_stability/rhel7/e8.profile
++++ b/tests/data/profile_stability/rhel7/e8.profile
+@@ -59,7 +59,6 @@ selections:
+ - no_empty_passwords
+ - package_firewalld_installed
+ - package_quagga_removed
+-- package_rear_installed
+ - package_rsh-server_removed
+ - package_rsh_removed
+ - package_rsyslog_installed

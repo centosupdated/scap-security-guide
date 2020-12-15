@@ -1,0 +1,23 @@
+From 7d1c18187b8bd74a384ca1ed2fc1768cdf2cca16 Mon Sep 17 00:00:00 2001
+From: Gabriel Becker <ggasparb@redhat.com>
+Date: Tue, 15 Sep 2020 18:07:25 +0200
+Subject: [PATCH] Remove accounts_user_interactive_home_directory_defined from
+ RHEL7 STIG.
+
+Rule has been removed from latest release (v2r8).
+---
+ rhel7/profiles/stig.profile | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/rhel7/profiles/stig.profile b/rhel7/profiles/stig.profile
+index bb4af878a7..30d7b4b4cd 100644
+--- a/rhel7/profiles/stig.profile
++++ b/rhel7/profiles/stig.profile
+@@ -127,7 +127,6 @@ selections:
+     - accounts_no_uid_except_zero
+     - no_files_unowned_by_user
+     - file_permissions_ungroupowned
+-    - accounts_user_interactive_home_directory_defined
+     - accounts_have_homedir_login_defs
+     - accounts_user_interactive_home_directory_exists
+     - file_permissions_home_directories
