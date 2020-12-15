@@ -67,7 +67,7 @@ Patch50:	scap-security-guide-0.1.54-update_RHEL_07_910055-PR_6430.patch
 Patch51:	scap-security-guide-0.1.54-update_grub2_enable_fips_mode-PR_6418.patch
 Patch52:	scap-security-guide-0.1.54-add_dir_perms_world_writable_system_owned_group-PR_6421.patch
 Patch53:	scap-security-guide-0.1.54-update_stig_v3r1-PR_6438.patch
-
+Patch999:       centos-debranding.patch
 BuildArch:	noarch
 
 BuildRequires:	libxslt, expat, python, openscap-scanner >= 1.2.16, python-jinja2, cmake >= 2.8, PyYAML
@@ -149,7 +149,7 @@ been generated from XCCDF benchmarks present in %{name} package.
 %patch51 -p1
 %patch52 -p1
 %patch53 -p1
-
+%patch999 -p1
 # Workaround to remove Python byte cache files from the upstream sources
 # See https://github.com/ComplianceAsCode/content/issues/4042
 find . -name '*.pyc' -exec rm -f {} ';'
