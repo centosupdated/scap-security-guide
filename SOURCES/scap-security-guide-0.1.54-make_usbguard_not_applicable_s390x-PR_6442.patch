@@ -1,0 +1,18 @@
+From 22bca4fc47160181133a9c85ab360b6acb8d768d Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek <vpolasek@redhat.com>
+Date: Tue, 1 Dec 2020 09:32:58 +0100
+Subject: [PATCH 4/4] add new platform to usbguard group
+
+---
+ linux_os/guide/services/usbguard/group.yml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/linux_os/guide/services/usbguard/group.yml b/linux_os/guide/services/usbguard/group.yml
+index 1669bb7a6d..d386dd5f4f 100644
+--- a/linux_os/guide/services/usbguard/group.yml
++++ b/linux_os/guide/services/usbguard/group.yml
+@@ -5,3 +5,4 @@ title: 'USBGuard daemon'
+ description: |-
+     The USBGuard daemon enforces the USB device authorization policy for all USB devices.
+ 
++platform: not_s390x_arch

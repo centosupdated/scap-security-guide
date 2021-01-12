@@ -1,6 +1,6 @@
 Name:		scap-security-guide
 Version:	0.1.53
-Release:	2%{?dist}
+Release:	3%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 Group:		Applications/System
 License:	BSD
@@ -8,6 +8,18 @@ URL:		https://github.com/ComplianceAsCode/content/
 Source0:	https://github.com/ComplianceAsCode/content/releases/download/v%{version}/scap-security-guide-%{version}.tar.bz2
 # Patch allows only OSPP, PCI-DSS, E8 and STIG profiles in RHEL8 datastream
 Patch0:		disable-not-in-good-shape-profiles.patch
+Patch1:		scap-security-guide-0.1.54-add_rhel8_ospp_pam_whell-PR_6256.patch
+Patch2:		scap-security-guide-0.1.54-rsyslog_case_insensitive-PR_6396.patch
+Patch3:		scap-security-guide-0.1.54-pwquality_update-PR_6370.patch
+Patch4:		scap-security-guide-0.1.54-kernel_trust_rng_make_grub-PR_6415.diff
+Patch5:		scap-security-guide-0.1.54-add_rhel8_ospp_ssh_client_strong_entropy-PR_6404.diff
+Patch6:		scap-security-guide-0.1.54-fix-oval-kernel-trust-cpu-rng-PR_6444.patch
+# Patches 7, 8 and 9 were stripped down to a build system without dynamically generated CPEs
+Patch7:		scap-security-guide-0.1.54-make_usbguard_not_applicable_s390x-PR_6442.patch
+Patch8:		scap-security-guide-0.1.54-use_osrelease_check_system_arch-PR_6458.patch
+Patch9:		scap-security-guide-0.1.54-set_package_not_s390x_arch_to_none-PR_6462.patch
+# Patch 10 adds platform not_s390_arch to the CPE dictionary manually
+Patch10:		add_not_s390x_cpe_dictionary.diff
 
 BuildArch:	noarch
 
@@ -43,6 +55,16 @@ present in %{name} package.
 %prep
 %setup -q
 %patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
 mkdir build
 
 %build
@@ -77,6 +99,13 @@ cd build
 %doc %{_docdir}/%{name}/tables/*.html
 
 %changelog
+* Tue Dec 15 2020 Gabriel Becker <ggasparb@redhat.com> - 0.1.53-3
+- Enforce pam_wheel for "su" in the OSPP profile (RHBZ#1884062)
+- Fix case insensitive checking in rsyslog_remote_tls (RHBZ#1899032)
+- Exclude kernel_trust_cpu_rng related rules on s390x (RHBZ#1899041)
+- Create a SSH_USE_STRONG_RNG rule for SSH client and select it in OSPP profile (RHBZ#1884067)
+- Disable usbguard rules on s390x architecture (RHBZ#1899059)
+
 * Thu Dec 03 2020 Watson Sato <wsato@redhat.com> - 0.1.53-2
 - Update list of profiles built (RHBZ#1889344)
 
