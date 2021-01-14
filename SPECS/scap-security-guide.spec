@@ -1,6 +1,6 @@
 Name:		scap-security-guide
 Version:	0.1.53
-Release:	3%{?dist}
+Release:	4%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 Group:		Applications/System
 License:	BSD
@@ -20,6 +20,9 @@ Patch8:		scap-security-guide-0.1.54-use_osrelease_check_system_arch-PR_6458.patc
 Patch9:		scap-security-guide-0.1.54-set_package_not_s390x_arch_to_none-PR_6462.patch
 # Patch 10 adds platform not_s390_arch to the CPE dictionary manually
 Patch10:		add_not_s390x_cpe_dictionary.diff
+Patch11:		scap-security-guide-0.1.54-fix_jinja_expansion-PR_6511.patch
+Patch12:		scap-security-guide-0.1.54-use_pam_wheel_srg-PR_6356.patch
+Patch13:		scap-security-guide-0.1.54-srg_ssh_client_rekey-PR_6409.patch
 
 BuildArch:	noarch
 
@@ -65,6 +68,9 @@ present in %{name} package.
 %patch8 -p1
 %patch9 -p1
 %patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
 mkdir build
 
 %build
@@ -99,6 +105,11 @@ cd build
 %doc %{_docdir}/%{name}/tables/*.html
 
 %changelog
+* Fri Jan 08 2021 Gabriel Becker <ggasparb@redhat.com> - 0.1.53-4
+- Fix description of rule installed_OS_is_vendor_supported (RHBZ#1914193)
+- Fix RHEL6 CPE dictionary (RHBZ#1899059)
+- Fix SRG mapping references for ssh_client_rekey_limit and use_pam_wheel_for_su (RHBZ#1914853)
+
 * Tue Dec 15 2020 Gabriel Becker <ggasparb@redhat.com> - 0.1.53-3
 - Enforce pam_wheel for "su" in the OSPP profile (RHBZ#1884062)
 - Fix case insensitive checking in rsyslog_remote_tls (RHBZ#1899032)

@@ -1,0 +1,21 @@
+From ec2854ef669615dcee91ec8532b04f27553de4ea Mon Sep 17 00:00:00 2001
+From: Milan Lysonek <mlysonek@redhat.com>
+Date: Tue, 10 Nov 2020 09:47:06 +0100
+Subject: [PATCH] Add SRG references for use_pam_wheel_for_su rule
+
+---
+ .../root_logins/use_pam_wheel_for_su/rule.yml                    | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/linux_os/guide/system/accounts/accounts-restrictions/root_logins/use_pam_wheel_for_su/rule.yml b/linux_os/guide/system/accounts/accounts-restrictions/root_logins/use_pam_wheel_for_su/rule.yml
+index 260cbd3344..4cd0aaa842 100644
+--- a/linux_os/guide/system/accounts/accounts-restrictions/root_logins/use_pam_wheel_for_su/rule.yml
++++ b/linux_os/guide/system/accounts/accounts-restrictions/root_logins/use_pam_wheel_for_su/rule.yml
+@@ -22,6 +22,7 @@ identifiers:
+ 
+ references:
+     ospp: FMT_SMF_EXT.1.1
++    srg: 'SRG-OS-000373-GPOS-00156,SRG-OS-000312-GPOS-00123'
+ 
+ ocil_clause: 'the line is not in the file or it is commented'
+ 

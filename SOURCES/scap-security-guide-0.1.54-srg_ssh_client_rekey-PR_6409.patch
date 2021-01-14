@@ -1,0 +1,21 @@
+From 3fcd002082b8af57cba5dc56b1403abda6957aa3 Mon Sep 17 00:00:00 2001
+From: Milan Lysonek <mlysonek@redhat.com>
+Date: Mon, 23 Nov 2020 14:08:12 +0100
+Subject: [PATCH] Add SRG to ssh_client_rekey_limit
+
+---
+ .../software/integrity/crypto/ssh_client_rekey_limit/rule.yml    | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/linux_os/guide/system/software/integrity/crypto/ssh_client_rekey_limit/rule.yml b/linux_os/guide/system/software/integrity/crypto/ssh_client_rekey_limit/rule.yml
+index 735a68b264..1ff99481d2 100644
+--- a/linux_os/guide/system/software/integrity/crypto/ssh_client_rekey_limit/rule.yml
++++ b/linux_os/guide/system/software/integrity/crypto/ssh_client_rekey_limit/rule.yml
+@@ -30,6 +30,7 @@ identifiers:
+ 
+ references:
+     ospp: FCS_SSHS_EXT.1
++    srg: SRG-OS-000423-GPOS-00187
+ 
+ ocil_clause: 'it is commented out or is not set'
+ 
