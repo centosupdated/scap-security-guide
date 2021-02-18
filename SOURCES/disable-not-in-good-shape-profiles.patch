@@ -5,10 +5,7 @@ Subject: [PATCH] Disable profiles that are not in good shape for RHEL8
 
 ---
  rhel8/CMakeLists.txt                           | 6 ------
- rhel8/profiles/anssi_bp28_enhanced.profile     | 2 +-
  rhel8/profiles/anssi_bp28_high.profile         | 2 +-
- rhel8/profiles/anssi_bp28_intermediary.profile | 2 +-
- rhel8/profiles/anssi_bp28_minimal.profile      | 2 +-
  rhel8/profiles/cjis.profile                    | 2 +-
  rhel8/profiles/ism_o.profile                   | 2 +-
  rhel8/profiles/rhelh-stig.profile              | 2 +-
@@ -37,16 +34,6 @@ index d61689c97..5e444a101 100644
  ssg_build_html_cce_table(${PRODUCT})
  
  ssg_build_html_srgmap_tables(${PRODUCT} "stig" ${DISA_SRG_TYPE})
-diff --git a/rhel8/profiles/anssi_bp28_enhanced.profile b/rhel8/profiles/anssi_bp28_enhanced.profile
-index e7e2f2875..75b1f4153 100644
---- a/rhel8/profiles/anssi_bp28_enhanced.profile
-+++ b/rhel8/profiles/anssi_bp28_enhanced.profile
-@@ -1,4 +1,4 @@
--documentation_complete: true
-+documentation_complete: false
- 
- title: 'ANSSI BP-028 (enhanced)'
- 
 diff --git a/rhel8/profiles/anssi_bp28_high.profile b/rhel8/profiles/anssi_bp28_high.profile
 index ccad93d67..6a854378c 100644
 --- a/rhel8/profiles/anssi_bp28_high.profile
@@ -56,26 +43,6 @@ index ccad93d67..6a854378c 100644
 +documentation_complete: false
  
  title: 'ANSSI BP-028 (high)'
- 
-diff --git a/rhel8/profiles/anssi_bp28_intermediary.profile b/rhel8/profiles/anssi_bp28_intermediary.profile
-index 638e60e0e..55ef4d680 100644
---- a/rhel8/profiles/anssi_bp28_intermediary.profile
-+++ b/rhel8/profiles/anssi_bp28_intermediary.profile
-@@ -1,4 +1,4 @@
--documentation_complete: true
-+documentation_complete: false
- 
- title: 'ANSSI BP-028 (intermediary)'
- 
-diff --git a/rhel8/profiles/anssi_bp28_minimal.profile b/rhel8/profiles/anssi_bp28_minimal.profile
-index 45cbba8f3..468c20adf 100644
---- a/rhel8/profiles/anssi_bp28_minimal.profile
-+++ b/rhel8/profiles/anssi_bp28_minimal.profile
-@@ -1,4 +1,4 @@
--documentation_complete: true
-+documentation_complete: false
- 
- title: 'ANSSI BP-028 (minimal)'
  
 diff --git a/rhel8/profiles/cjis.profile b/rhel8/profiles/cjis.profile
 index 035d2705b..c6475f33e 100644
