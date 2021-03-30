@@ -1,25 +1,24 @@
-From 2dfbfa76867db56ee90f168b478437d916e0cd4e Mon Sep 17 00:00:00 2001
+From 48e959ebf2b892fefa642f19bc8cc1d2d639fb29 Mon Sep 17 00:00:00 2001
 From: Watson Sato <wsato@redhat.com>
-Date: Fri, 17 Jan 2020 19:01:22 +0100
+Date: Thu, 3 Dec 2020 14:35:47 +0100
 Subject: [PATCH] Disable profiles that are not in good shape for RHEL8
 
-They raise too many errors and fails.
-Also disable tables for profiles that are not built.
 ---
- rhel8/CMakeLists.txt              | 2 --
- rhel8/profiles/cjis.profile       | 2 +-
- rhel8/profiles/cui.profile        | 2 +-
- rhel8/profiles/rhelh-stig.profile | 2 +-
- rhel8/profiles/rhelh-vpp.profile  | 2 +-
- rhel8/profiles/rht-ccp.profile    | 2 +-
- rhel8/profiles/standard.profile   | 2 +-
- 9 files changed, 8 insertions(+), 10 deletions(-)
+ rhel8/CMakeLists.txt                           | 6 ------
+ rhel8/profiles/anssi_bp28_high.profile         | 2 +-
+ rhel8/profiles/cjis.profile                    | 2 +-
+ rhel8/profiles/ism_o.profile                   | 2 +-
+ rhel8/profiles/rhelh-stig.profile              | 2 +-
+ rhel8/profiles/rhelh-vpp.profile               | 2 +-
+ rhel8/profiles/rht-ccp.profile                 | 2 +-
+ rhel8/profiles/standard.profile                | 2 +-
+ 11 files changed, 10 insertions(+), 16 deletions(-)
 
 diff --git a/rhel8/CMakeLists.txt b/rhel8/CMakeLists.txt
-index 40f2b2b0f..492a8dae1 100644
+index d61689c97..5e444a101 100644
 --- a/rhel8/CMakeLists.txt
 +++ b/rhel8/CMakeLists.txt
-@@ -14,9 +14,8 @@ ssg_build_html_table_by_ref(${PRODUCT} "cis")
+@@ -14,15 +14,9 @@ ssg_build_html_table_by_ref(${PRODUCT} "cis")
  ssg_build_html_table_by_ref(${PRODUCT} "pcidss")
  ssg_build_html_table_by_ref(${PRODUCT} "anssi")
  
@@ -27,28 +26,44 @@ index 40f2b2b0f..492a8dae1 100644
  ssg_build_html_nistrefs_table(${PRODUCT} "ospp")
  ssg_build_html_nistrefs_table(${PRODUCT} "stig")
  
- # Uncomment when anssi profiles are marked documentation_complete: true
- #ssg_build_html_anssirefs_table(${PRODUCT} "nt28_minimal")
+-ssg_build_html_anssirefs_table(${PRODUCT} "bp28_minimal")
+-ssg_build_html_anssirefs_table(${PRODUCT} "bp28_intermediary")
+-ssg_build_html_anssirefs_table(${PRODUCT} "bp28_enhanced")
+-ssg_build_html_anssirefs_table(${PRODUCT} "bp28_high")
+-
+ ssg_build_html_cce_table(${PRODUCT})
+ 
+ ssg_build_html_srgmap_tables(${PRODUCT} "stig" ${DISA_SRG_TYPE})
+diff --git a/rhel8/profiles/anssi_bp28_high.profile b/rhel8/profiles/anssi_bp28_high.profile
+index ccad93d67..6a854378c 100644
+--- a/rhel8/profiles/anssi_bp28_high.profile
++++ b/rhel8/profiles/anssi_bp28_high.profile
+@@ -1,4 +1,4 @@
+-documentation_complete: true
++documentation_complete: false
+ 
+ title: 'ANSSI BP-028 (high)'
+ 
 diff --git a/rhel8/profiles/cjis.profile b/rhel8/profiles/cjis.profile
-index 05ea9cdd6..9c55ac5b1 100644
+index 035d2705b..c6475f33e 100644
 --- a/rhel8/profiles/cjis.profile
 +++ b/rhel8/profiles/cjis.profile
 @@ -1,4 +1,4 @@
 -documentation_complete: true
 +documentation_complete: false
  
- title: 'Criminal Justice Information Services (CJIS) Security Policy'
- 
-diff --git a/rhel8/profiles/cui.profile b/rhel8/profiles/cui.profile
-index eb62252a4..e8f369708 100644
---- a/rhel8/profiles/cui.profile
-+++ b/rhel8/profiles/cui.profile
+ metadata:
+     version: 5.4
+diff --git a/rhel8/profiles/ism_o.profile b/rhel8/profiles/ism_o.profile
+index a3c427c01..4605dea3b 100644
+--- a/rhel8/profiles/ism_o.profile
++++ b/rhel8/profiles/ism_o.profile
 @@ -1,4 +1,4 @@
 -documentation_complete: true
 +documentation_complete: false
  
- title: 'Unclassified Information in Non-federal Information Systems and Organizations (NIST 800-171)'
- 
+ metadata:
+     SMEs:
 diff --git a/rhel8/profiles/rhelh-stig.profile b/rhel8/profiles/rhelh-stig.profile
 index 1efca5f44..c3d0b0964 100644
 --- a/rhel8/profiles/rhelh-stig.profile
@@ -90,5 +105,5 @@ index a63ae2cf3..da669bb84 100644
  title: 'Standard System Security Profile for Red Hat Enterprise Linux 8'
  
 -- 
-2.21.1
+2.26.2
 
