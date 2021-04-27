@@ -45,6 +45,8 @@ Patch21:	scap-security-guide-0.1.55-update_nodev_nonroot_mount_option-PR_6606.pa
 Patch22:		remove-ANSSI-high-ks.patch
 Patch23:		scap-security-guide-0.1.55-fix_stigid_reference-PR_6628.patch
 
+Patch999:       centos-debranding.patch
+
 BuildArch:	noarch
 
 BuildRequires:	libxslt, expat, python, openscap-scanner >= 1.2.16, python-jinja2, cmake >= 2.8, PyYAML
@@ -96,6 +98,8 @@ been generated from XCCDF benchmarks present in %{name} package.
 %patch21 -p1
 %patch22 -p1
 %patch23 -p1
+
+%patch999 -p1
 
 # Workaround to remove Python byte cache files from the upstream sources
 # See https://github.com/ComplianceAsCode/content/issues/4042
