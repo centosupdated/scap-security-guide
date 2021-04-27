@@ -2,72 +2,49 @@
 # RHEL 7.X uses versioned docs dir, hence the definition below
 %global _pkgdocdir %{_docdir}/%{name}-%{version}
 
+# Base name of static rhel6 content tarball
+%global _static_rhel6_content %{name}-0.1.52-2.el7_9-rhel6
+
 Name:		scap-security-guide
-Version:	0.1.52
-Release:	2%{?dist}
+Version:	0.1.54
+Release:	3%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 
 Group:		System Environment/Base
 License:	BSD-3-Clause
 URL:		https://github.com/ComplianceAsCode/content
 Source0:	%{name}-%{version}.tar.bz2
+# Include tarball with last shipped rhel6 content
+Source1:	%{_static_rhel6_content}.tar.bz2
 Patch0:	disable-not-in-good-shape-profiles.patch
-Patch1:	scap-security-guide-0.1.53-update_rule_max_pass_life-PR_6027.patch
-Patch2:	scap-security-guide-0.1.53-update_rule_disable_ctrlaltdel_reboot-PR_6043.patch
-Patch3:	scap-security-guide-0.1.53-remove_srg_accounts_pam_retry-PR_6045.patch
-Patch4:	scap-security-guide-0.1.53-update_severity_fail_delay-PR_6040.patch
-Patch5:	scap-security-guide-0.1.53-update_stig_RHEL_07_040180-PR_6032.diff
-Patch6:	scap-security-guide-0.1.53-fix_srg_mapping_2-PR_6068.patch
-Patch7:	scap-security-guide-0.1.53-update_tftpd_uses_secure_mode-PR_6051.patch
-Patch8:	scap-security-guide-0.1.53-update_stig_RHEL_07_010320_2-PR_6067.patch
-Patch9:	scap-security-guide-0.1.53-update_stig_RHEL_07_040000-PR_6063.patch
-Patch10:	scap-security-guide-0.1.53-update_stig_RHEL_07_010340-PR_6049.patch
-Patch11:	scap-security-guide-0.1.53-value_macros-PR_6048.patch
-Patch12:	scap-security-guide-0.1.53-update_stig_RHEL_07_020310-PR_6060.patch
-Patch13:	scap-security-guide-0.1.53-update_srgs_smartcart_cert_checking-PR_6073.patch
-Patch14:	scap-security-guide-0.1.53-remove_screen_from_stig-PR_6072.patch
-Patch15:	scap-security-guide-0.1.53-tftpd_fix_variable_type-PR_6077.patch
-Patch16:	scap-security-guide-0.1.53-update_stig_RHEL_07_010310-PR_6084.patch
-Patch17:	scap-security-guide-0.1.53-remove_stig_rule-PR_6086.patch
-Patch18:	scap-security-guide-0.1.53-clean_boilerplate-PR_6042.patch
-Patch19:	scap-security-guide-0.1.53-update_stig_RHEL_07_040160-PR_6085.patch
-Patch20:	scap-security-guide-0.1.53-add_ocil_rsyslog_nolisten-PR_6074.patch
-Patch21:	scap-security-guide-0.1.53-update_stig_references-PR_6104.patch
-Patch22:	scap-security-guide-0.1.53-update_snmpd_no_default_password-PR_6050.patch
-Patch23:	scap-security-guide-0.1.53-update_stig_RHEL_07_041001-PR_6083.diff
-Patch24:	scap-security-guide-0.1.53-add_stig_RHEL_07_040190-PR_6044.patch
-Patch25:	scap-security-guide-0.1.53-update_audisp_network_failure_action-PR_6071.patch
-Patch26:	scap-security-guide-0.1.53-ansible_platforms-PR_6025.patch
-Patch27:	scap-security-guide-0.1.53-introduce_package_platform_name_overrides-PR_6047.patch
-Patch28:	scap-security-guide-0.1.53-remove_eap6-PR_6119.patch
-Patch29:	scap-security-guide-0.1.53-fix_ansible_remediation-PR_6116.patch
-Patch30:	scap-security-guide-0.1.53-fix_severity_stig-PR_6110.patch
-Patch31:	scap-security-guide-0.1.53-update_rule_install_hips-PR_6039.diff
-Patch32:	scap-security-guide-0.1.53-fix_aide_rules-PR_6152.patch
-Patch33:	scap-security-guide-0.1.53-fix_scap_val-PR_6166.patch
-Patch34:	scap-security-guide-0.1.53-remove_ub1404-PR_6154.patch
-Patch35:	scap-security-guide-0.1.53-correct_templates-PR_6162.patch
-Patch36:	scap-security-guide-0.1.53-fix_efi_grub_rule-PR_6276.patch
-Patch37:	scap-security-guide-0.1.53-fix_audit_rules_privileged_commands_duplicate_rules-PR_6279.patch
-Patch38:	scap-security-guide-0.1.53-bash_platforms-PR_6061.patch
-Patch39:	scap-security-guide-0.1.53-fix_emtpy_wrapping-PR_6173.patch
-Patch40:	scap-security-guide-0.1.53-fix_platform_bash_shellcheck_warning-PR_6184.patch
-Patch41:	scap-security-guide-0.1.53-fix_zipl_package_mapping-PR_6130.patch
-Patch42:	scap-security-guide-0.1.53-handle_non_package_cpes-PR_6292.patch
 # make other profiles than STIG stable in regards to the rule set.
 # The z-stream for STIG update is not supposed to touch any other RHEL7 profiles than the STIG itself.
-Patch43:	remove_package_rear_installed_from_e8_profile.patch
-Patch44:	scap-security-guide-0.1.54-split-dconf-automount-rule-PR_5961.patch
-Patch45:	scap-security-guide-0.1.54-fix-bash_dconf_settings-macro-PR_6364.patch
-Patch46:	scap-security-guide-0.1.53-fix-extended-definition-PR_6186.patch
-Patch47:	scap-security-guide-0.1.54-update_stig_reference-PR_6422.patch
-Patch48:	scap-security-guide-0.1.54-select_xwindows_runlevel_target_stig-PR_6420.patch
-Patch49:	scap-security-guide-0.1.54-update_stig_severity-PR_6417.patch
-Patch50:	scap-security-guide-0.1.54-update_RHEL_07_910055-PR_6430.patch
-Patch51:	scap-security-guide-0.1.54-update_grub2_enable_fips_mode-PR_6418.patch
-Patch52:	scap-security-guide-0.1.54-add_dir_perms_world_writable_system_owned_group-PR_6421.patch
-Patch53:	scap-security-guide-0.1.54-update_stig_v3r1-PR_6438.patch
-Patch999:       centos-debranding.patch
+Patch1:	remove_package_rear_installed_from_e8_profile.patch
+# Keep profiles stable through the z-stream, only ANSSI and STIG are to be changed
+Patch2: profile-stability-rebase-0.1.54.patch
+Patch3:	scap-security-guide-0.1.55-add_sshd_x11_proxy_localhost-PR_6534.patch
+Patch4:	scap-security-guide-0.1.55-update_RHEL_07_040710-PR_6537.patch
+Patch5:	scap-security-guide-0.1.55-sshd_approved_ciphers_ordered-PR_6541.diff
+Patch6:	scap-security-guide-0.1.55-sshd_use_approved_macs_stig-PR_6546.patch
+Patch7:	scap-security-guide-0.1.55-fix_cce_rhel7_mac-PR_6564.patch
+Patch8:	scap-security-guide-0.1.55-bump_rhel7_stig_version_to-PR_6576.patch
+Patch9:	scap-security-guide-0.1.55-add_sudoers_explicit_command_args-PR_6525.diff
+Patch10:	scap-security-guide-0.1.55-add_rule_sysctl_kernel_modules_disabled-PR_6533.patch
+Patch11:	scap-security-guide-0.1.55-supress_lint_errors-PR_6542.patch
+Patch12:	scap-security-guide-0.1.55-add_notes_and_rule_for_R35-PR_6548.patch
+Patch13:	scap-security-guide-0.1.55-update_metadata_for_minimal_intermediary-PR_6549.patch
+Patch14:	scap-security-guide-0.1.55-add_rules_for_R18-PR_6539.patch
+Patch15:	scap-security-guide-0.1.55-add_rules_for_R37-PR_6540.patch
+Patch16:	scap-security-guide-0.1.55-drop_fix_sysctl_kernel_modules_disabled-PR_6586.patch
+Patch17:	scap-security-guide-0.1.55-add_selector_for_R29-PR_6553.patch
+Patch18:	scap-security-guide-0.1.55-update_anssi_profile_title-PR_6592.patch
+Patch19:	scap-security-guide-0.1.55-adjust_ks_partion_sizes-PR_6600.patch
+Patch20:	scap-security-guide-0.1.55-better_align_anssi_ks-PR_6589.patch
+Patch21:	scap-security-guide-0.1.55-update_nodev_nonroot_mount_option-PR_6606.patch
+# Until ANSSI High profile is shipped we drop the ks too
+Patch22:		remove-ANSSI-high-ks.patch
+Patch23:		scap-security-guide-0.1.55-fix_stigid_reference-PR_6628.patch
+
 BuildArch:	noarch
 
 BuildRequires:	libxslt, expat, python, openscap-scanner >= 1.2.16, python-jinja2, cmake >= 2.8, PyYAML
@@ -94,7 +71,7 @@ The %{name}-doc package contains HTML formatted documents containing security gu
 been generated from XCCDF benchmarks present in %{name} package.
 
 %prep
-%setup -q -n %{name}-%{version}
+%setup -q -n %{name}-%{version} -b 1
 %patch0 -p1
 %patch1 -p1
 %patch2 -p1
@@ -119,37 +96,7 @@ been generated from XCCDF benchmarks present in %{name} package.
 %patch21 -p1
 %patch22 -p1
 %patch23 -p1
-%patch24 -p1
-%patch25 -p1
-%patch26 -p1
-%patch27 -p1
-%patch28 -p1
-%patch29 -p1
-%patch30 -p1
-%patch31 -p1
-%patch32 -p1
-%patch33 -p1
-%patch34 -p1
-%patch35 -p1
-%patch36 -p1
-%patch37 -p1
-%patch38 -p1
-%patch39 -p1
-%patch40 -p1
-%patch41 -p1
-%patch42 -p1
-%patch43 -p1
-%patch44 -p1
-%patch45 -p1
-%patch46 -p1
-%patch47 -p1
-%patch48 -p1
-%patch49 -p1
-%patch50 -p1
-%patch51 -p1
-%patch52 -p1
-%patch53 -p1
-%patch999 -p1
+
 # Workaround to remove Python byte cache files from the upstream sources
 # See https://github.com/ComplianceAsCode/content/issues/4042
 find . -name '*.pyc' -exec rm -f {} ';'
@@ -161,7 +108,6 @@ mkdir -p build && cd build
 -DSSG_PRODUCT_DEFAULT:BOOL=OFF \
 -DSSG_PRODUCT_FIREFOX:BOOL=ON \
 -DSSG_PRODUCT_JRE:BOOL=ON \
--DSSG_PRODUCT_RHEL6:BOOL=ON \
 -DSSG_PRODUCT_RHEL7:BOOL=ON \
 -DSSG_PRODUCT_RHEL8:BOOL=ON \
 -DSSG_CENTOS_DERIVATIVES_ENABLED:BOOL=OFF \
@@ -172,6 +118,11 @@ make %{?_smp_mflags}
 %install
 cd build
 %make_install
+# Manually install pre-built rhel6 content
+cp -r %{_builddir}/%{_static_rhel6_content}/usr %{buildroot}
+cp -r %{_builddir}/%{_static_rhel6_content}/tables %{buildroot}%{_docdir}/%{name}-%{version}
+# The guide files need to be put in the build system directory for the files section below
+cp -r %{_builddir}/%{_static_rhel6_content}/guides %{_builddir}/%{name}-%{version}/build
 
 %files
 %defattr(-,root,root,-)
@@ -188,9 +139,23 @@ cd build
 
 %files doc
 %defattr(-,root,root,-)
+# Installing guide files from cmake install doens't work because of versioned docs
+# So we take them from the build directory
 %doc build/guides/ssg-*-guide-*.html
 
 %changelog
+* Wed Feb 24 2021 Watson Sato <wsato@redhat.com> - 0.1.54-3
+- Realign PCI-DSS rules selection to v0.1.54 (RHBZ#1497415)
+
+* Wed Feb 17 2021 Watson Sato <wsato@redhat.com> - 0.1.54-2
+- Remove Kickstart for not shipped profile (RHBZ#1497415)
+- Fix STIG id reference format for sshd_x11_use_localhost (RHBZ#1921643)
+
+* Wed Feb 03 2021 Watson Sato <wsato@redhat.com> - 0.1.54-1
+- Rebase to incorporate ANSSI Profile (RHBZ#1497415)
+- Update RHEL7 STIG profile to V3R2 (RHBZ#1921643)
+- Add Minimal, Intermediary and Enhanced ANSSI Profiles (RHBZ#1497415)
+
 * Fri Nov 27 2020 Gabriel Becker <ggasparb@redhat.com> - 0.1.52-2
 - Update RHEL7 DISA STIG to V3R1 (RHBZ#1665233)
 
