@@ -5,7 +5,6 @@ Subject: [PATCH] Disable profiles that are not in good shape for RHEL8
 
 ---
  rhel8/CMakeLists.txt                           | 6 ------
- rhel8/profiles/anssi_bp28_high.profile         | 2 +-
  rhel8/profiles/cjis.profile                    | 2 +-
  rhel8/profiles/ism_o.profile                   | 2 +-
  rhel8/profiles/rhelh-stig.profile              | 2 +-
@@ -34,16 +33,6 @@ index d61689c97..5e444a101 100644
  ssg_build_html_cce_table(${PRODUCT})
  
  ssg_build_html_srgmap_tables(${PRODUCT} "stig" ${DISA_SRG_TYPE})
-diff --git a/rhel8/profiles/anssi_bp28_high.profile b/rhel8/profiles/anssi_bp28_high.profile
-index ccad93d67..6a854378c 100644
---- a/rhel8/profiles/anssi_bp28_high.profile
-+++ b/rhel8/profiles/anssi_bp28_high.profile
-@@ -1,4 +1,4 @@
--documentation_complete: true
-+documentation_complete: false
- 
- title: 'ANSSI BP-028 (high)'
- 
 diff --git a/rhel8/profiles/cjis.profile b/rhel8/profiles/cjis.profile
 index 035d2705b..c6475f33e 100644
 --- a/rhel8/profiles/cjis.profile

@@ -2,8 +2,8 @@
 %global _static_rhel6_content %{name}-0.1.52-2.el7_9-rhel6
 
 Name:		scap-security-guide
-Version:	0.1.54
-Release:	5%{?dist}
+Version:	0.1.56
+Release:	1%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 Group:		Applications/System
 License:	BSD
@@ -13,35 +13,9 @@ Source0:	https://github.com/ComplianceAsCode/content/releases/download/v%{versio
 Source1:	%{_static_rhel6_content}.tar.bz2
 # Patch allows only OSPP, PCI-DSS, E8 and STIG profiles in RHEL8 datastream
 Patch0:		disable-not-in-good-shape-profiles.patch
-Patch1:		scap-security-guide-0.1.55-add_sudoers_explicit_command_args-PR_6525.diff
-Patch2:		scap-security-guide-0.1.55-add_rule_sysctl_kernel_modules_disabled-PR_6533.patch
-Patch3:		scap-security-guide-0.1.55-supress_lint_errors-PR_6542.patch
-Patch4:		scap-security-guide-0.1.55-add_notes_and_rule_for_R35-PR_6548.patch
-Patch5:		scap-security-guide-0.1.55-update_metadata_for_minimal_intermediary-PR_6549.patch
-Patch6:		scap-security-guide-0.1.55-add_rules_for_R18-PR_6539.patch
-Patch7:		scap-security-guide-0.1.55-add_rules_for_R37-PR_6540.patch
-Patch8:		scap-security-guide-0.1.55-drop_fix_sysctl_kernel_modules_disabled-PR_6586.patch
-Patch9:		scap-security-guide-0.1.55-add_selector_for_R29-PR_6553.patch
-Patch10:		scap-security-guide-0.1.55-update_anssi_profile_title-PR_6592.patch
-Patch11:		scap-security-guide-0.1.55-adjust_ks_partion_sizes-PR_6600.patch
-Patch12:		scap-security-guide-0.1.55-better_align_anssi_ks-PR_6589.patch
-Patch13:		scap-security-guide-0.1.55-update_nodev_nonroot_mount_option-PR_6606.patch
-Patch14:		scap-security-guide-0.1.55-add_sshd_x11_proxy_localhost-PR_6534.patch
-Patch15:		scap-security-guide-0.1.55-sles12_stigs-PR_6524.patch
-Patch16:		scap-security-guide-0.1.55-remove_pam_rule_from_rhel8_stig-PR_6528.patch
-Patch17:		scap-security-guide-0.1.55-sles12_stigs_2-PR_6561.patch
-Patch18:		scap-security-guide-0.1.55-update_RHEL_07_040710-PR_6537.patch
-Patch19:		scap-security-guide-0.1.55-sshd_approved_ciphers_ordered-PR_6541.patch
-Patch20:		scap-security-guide-0.1.55-sshd_use_approved_macs_stig-PR_6546.patch
-Patch21:		scap-security-guide-0.1.55-fix_cce_rhel7_mac-PR_6564.patch
-Patch22:		scap-security-guide-0.1.55-OL7_DISA_STIG_v2r1_update-PR_6538.patch
-Patch23:		scap-security-guide-0.1.55-OL7_DISA_STIG_v2r2_update-PR_6607.patch
-Patch24:		scap-security-guide-0.1.55-upstream_sles12_stigs_3-PR_6599.patch
-Patch25:		scap-security-guide-0.1.55-rhel8_stig_v1r1-PR_6579.patch
-Patch26:		scap-security-guide-0.1.55-drop_kernel_module_vfat_disabled-PR_6613.patch
-Patch27:		scap-security-guide-0.1.55-remove_auditd_data_retention_space_left_from_RHEL8_STIG-PR_6615.patch
-# Untill ANSSI High profile is shipped we drop the ks too
-Patch28:		remove-ANSSI-high-ks.patch
+Patch1:		scap-security-guide-0.1.57-select_seboolean_rules_for_ANSSI-PR_6988.patch
+Patch2:		scap-security-guide-0.1.57-add_rule_sudo_add_passwd_timeout-PR_6984.patch
+Patch3:		scap-security-guide-0.1.57-update_ANSSI_profiles_metadata-PR_6997.patch
 
 BuildArch:	noarch
 
@@ -80,31 +54,6 @@ present in %{name} package.
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
-%patch10 -p1
-%patch11 -p1
-%patch12 -p1
-%patch13 -p1
-%patch14 -p1
-%patch15 -p1
-%patch16 -p1
-%patch17 -p1
-%patch18 -p1
-%patch19 -p1
-%patch20 -p1
-%patch21 -p1
-%patch22 -p1
-%patch23 -p1
-%patch24 -p1
-%patch25 -p1
-%patch26 -p1
-%patch27 -p1
-%patch28 -p1
 mkdir build
 
 %build
@@ -115,7 +64,11 @@ cd build
 -DSSG_PRODUCT_RHEL8:BOOLEAN=TRUE \
 -DSSG_PRODUCT_FIREFOX:BOOLEAN=TRUE \
 -DSSG_PRODUCT_JRE:BOOLEAN=TRUE \
+%if %{defined centos}
+-DSSG_CENTOS_DERIVATIVES_ENABLED:BOOL=ON \
+%else
 -DSSG_CENTOS_DERIVATIVES_ENABLED:BOOL=OFF \
+%endif
 -DSSG_SCIENTIFIC_LINUX_DERIVATIVES_ENABLED:BOOL=OFF ../
 %make_build
 
@@ -143,6 +96,10 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 %doc %{_docdir}/%{name}/tables/*.html
 
 %changelog
+* Tue Jun 01 2021 Watson Sato <wsato@redhat.com> - 0.1.56-1
+- Update to the latest upstream release (RHBZ#1966577)
+- Add ANSSI High Profile (RHBZ#1955183)
+
 * Wed Feb 17 2021 Watson Sato <wsato@redhat.com> - 0.1.54-5
 - Remove Kickstart for not shipped profile (RHBZ#1778188)
 
