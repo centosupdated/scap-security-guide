@@ -3,7 +3,7 @@
 
 Name:		scap-security-guide
 Version:	0.1.56
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 Group:		Applications/System
 License:	BSD
@@ -16,6 +16,7 @@ Patch0:		disable-not-in-good-shape-profiles.patch
 Patch1:		scap-security-guide-0.1.57-select_seboolean_rules_for_ANSSI-PR_6988.patch
 Patch2:		scap-security-guide-0.1.57-add_rule_sudo_add_passwd_timeout-PR_6984.patch
 Patch3:		scap-security-guide-0.1.57-update_ANSSI_profiles_metadata-PR_6997.patch
+Patch4:		scap-security-guide-0.1.57-ansible-playbooks-per-rule-PR_7039.patch
 
 BuildArch:	noarch
 
@@ -48,12 +49,23 @@ The %{name}-doc package contains HTML formatted documents containing
 hardening guidances that have been generated from XCCDF benchmarks
 present in %{name} package.
 
+%if %{defined rhel}
+%package	rule-playbooks
+Summary:	Ansible playbooks per each rule.
+Group:		System Environment/Base
+Requires:	%{name} = %{version}-%{release}
+
+%description	rule-playbooks
+The %{name}-rule-playbooks package contains individual ansible playbooks per rule.
+%endif
+
 %prep
 %setup -q -b 1
 %patch0 -p1
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
+%patch4 -p1
 mkdir build
 
 %build
@@ -69,7 +81,11 @@ cd build
 %else
 -DSSG_CENTOS_DERIVATIVES_ENABLED:BOOL=OFF \
 %endif
--DSSG_SCIENTIFIC_LINUX_DERIVATIVES_ENABLED:BOOL=OFF ../
+-DSSG_SCIENTIFIC_LINUX_DERIVATIVES_ENABLED:BOOL=OFF \
+%if %{defined rhel}
+-DSSG_ANSIBLE_PLAYBOOKS_PER_RULE_ENABLED:BOOL=ON \
+%endif
+../
 %make_build
 
 %install
@@ -90,12 +106,24 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 %doc %{_docdir}/%{name}/LICENSE
 %doc %{_docdir}/%{name}/README.md
 %doc %{_docdir}/%{name}/Contributors.md
+%if %{defined rhel}
+%exclude %{_datadir}/%{name}/ansible/rule_playbooks
+%endif
 
 %files doc
 %doc %{_docdir}/%{name}/guides/*.html
 %doc %{_docdir}/%{name}/tables/*.html
 
+%if %{defined rhel}
+%files rule-playbooks
+%defattr(-,root,root,-)
+%{_datadir}/%{name}/ansible/rule_playbooks
+%endif
+
 %changelog
+* Tue Jun 8 2021 Gabriel Becker <ggasparb@redhat.com> - 0.1.56-2
+- Create subpackage to hold ansible playbooks per rule (RHBZ#1966604)
+
 * Tue Jun 01 2021 Watson Sato <wsato@redhat.com> - 0.1.56-1
 - Update to the latest upstream release (RHBZ#1966577)
 - Add ANSSI High Profile (RHBZ#1955183)
