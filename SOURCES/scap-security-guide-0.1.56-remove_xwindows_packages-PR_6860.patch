@@ -1,0 +1,496 @@
+From 3aec5dcf4b63134c40f8296cbbccc7bae6507f53 Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek <vpolasek@redhat.com>
+Date: Mon, 19 Apr 2021 15:11:43 +0200
+Subject: [PATCH 1/9] add rule
+
+---
+ .../rule.yml                                  | 66 +++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/rule.yml
+
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/rule.yml b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/rule.yml
+new file mode 100644
+index 00000000000..19e4dbacca6
+--- /dev/null
++++ b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/rule.yml
+@@ -0,0 +1,66 @@
++documentation_complete: true
++
++prodtype: ol7,ol8,rhel7,rhel8
++
++title: 'Disable graphical user interface'
++
++description: |-
++    By removing the following packages,  the system no longer has X Windows installed.
++    {{% if product in ["rhel7", "ol7"] %}}
++    <tt>xorg-x11-server-Xorg xorg-x11-server-common xorg-x11-server-utils</tt>
++    {{% else %}} 
++    <tt>xorg-x11-server-Xorg xorg-x11-server-common xorg-x11-server-utils xorg-x11-server-Xwayland</tt>
++    {{% endif %}}
++    If X Windows is not installed then the system cannot boot into graphical user mode.
++    This prevents the system from being accidentally or maliciously booted into a <tt>graphical.target</tt>
++    mode. To do so, run the following command:
++    {{% if product in ["rhel7", "ol7"] %}}
++    <pre>sudo {{{ pkg_manager }}} remove xorg-x11-server-Xorg xorg-x11-server-common xorg-x11-server-utils</pre>
++    {{% else %}} 
++    <pre>sudo {{{ pkg_manager }}} remove xorg-x11-server-Xorg xorg-x11-server-common xorg-x11-server-utils xorg-x11-server-Xwayland</pre>
++    {{% endif %}}
++    Additionally, setting the system's default target to
++    <tt>multi-user.target</tt> will prevent automatic startup of the X server.
++    To do so, run:
++    <pre>$ systemctl set-default multi-user.target</pre>
++    You should see the following output:
++    <pre>Removed symlink /etc/systemd/system/default.target.
++    Created symlink from /etc/systemd/system/default.target to /usr/lib/systemd/system/multi-user.target.</pre>
++
++
++rationale: |-
++    Unnecessary service packages must not be installed to decrease the attack surface of the system. X windows has a long history of security
++    vulnerabilities and should not be installed unless approved and documented.
++
++severity: medium
++
++identifiers:
++    cce@rhel7: CCE-83410-1
++    cce@rhel8: CCE-83411-9
++
++references:
++    disa: CCI-000366
++    nist: CM-6(b)
++    srg: SRG-OS-000480-GPOS-00227
++    stigid@rhel7: RHEL-07-040730
++    stigid@rhel8: RHEL-08-040320
++
++ocil_clause: 'xorg related packages are not removed and run level is not correctly configured'
++
++ocil: |-
++    To ensure the X Windows package group is removed, run the following command:
++    {{% if product in ["rhel7", "ol7"] %}}
++    <pre>$ rpm -qi xorg-x11-server-Xorg xorg-x11-server-common xorg-x11-server-utils</pre>
++    {{% else %}} 
++    <pre>$ rpm -qi xorg-x11-server-Xorg xorg-x11-server-common xorg-x11-server-utils xorg-x11-server-Xwayland</pre>
++    {{% endif %}}
++    For each <tt>package</tt> mentioned above you should receive following line:
++    <pre>package &lt;package&gt; is not installed</pre>
++
++warnings:
++    - functionality: |-
++        The installation and use of a Graphical User Interface (GUI) increases your attack vector and decreases your
++        overall security posture. Removing the package xorg-x11-server-common package will remove the graphical target
++        which might bring your system to an inconsistent state requiring additional configuration to access the system
++        again. If a GUI is an operational requirement, a tailored profile that removes this rule should used before
++        continuing installation.
+
+From 7a24ee6db1bed100737e1e21527ee1db9d8ca239 Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek <vpolasek@redhat.com>
+Date: Mon, 19 Apr 2021 15:12:03 +0200
+Subject: [PATCH 2/9] add check
+
+---
+ .../oval/shared.xml                           | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/oval/shared.xml
+
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/oval/shared.xml b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/oval/shared.xml
+new file mode 100644
+index 00000000000..3036556aa95
+--- /dev/null
++++ b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/oval/shared.xml
+@@ -0,0 +1,26 @@
++<def-group>
++  <definition class="compliance" id="xwindows_remove_packages_and_set_runlevel" version="1">
++    {{{ oval_metadata("Ensure that the default runlevel target is set to multi-user.target.") }}}
++    <criteria>
++      <extend_definition comment="system is configured to boot into multi-user.target"
++        definition_ref="xwindows_runlevel_target" />
++      <criterion comment="package xorg-x11-server-Xorg is not installed"
++        test_ref="package_xorg-x11-server-Xorg_removed" />
++      <extend_definition comment="package xorg-x11-server-common is removed"
++        definition_ref="package_xorg-x11-server-common_removed" />
++      <criterion comment="package xorg-x11-server-utils is removed"
++        test_ref="package_xorg-x11-server-utils_removed" />
++{{% if product not in ["rhel7", "ol7"] %}}
++      <criterion comment="package xorg-x11-server-Xwayland is removed"
++        test_ref="package_xorg-x11-server-Xwayland_removed" />
++{{% endif %}}
++    </criteria>
++  </definition>
++
++  {{{ oval_test_package_removed(package='xorg-x11-server-Xorg', test_id='package_xorg-x11-server-Xorg_removed') }}}
++  {{{ oval_test_package_removed(package='xorg-x11-server-utils', test_id='package_xorg-x11-server-utils_removed') }}}
++{{% if product not in ["rhel7", "ol7"] %}}
++  {{{ oval_test_package_removed(package='xorg-x11-server-Xwayland', test_id='package_xorg-x11-server-Xwayland_removed') }}}
++{{% endif %}}
++
++</def-group>
+
+From 58222598dbe0cccdeef718765ff59f20110dfc38 Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek <vpolasek@redhat.com>
+Date: Mon, 19 Apr 2021 15:12:26 +0200
+Subject: [PATCH 3/9] add remediations
+
+---
+ .../ansible/shared.yml                        | 25 +++++++++++++++++++
+ .../bash/shared.sh                            | 17 +++++++++++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/ansible/shared.yml
+ create mode 100644 linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/bash/shared.sh
+
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/ansible/shared.yml b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/ansible/shared.yml
+new file mode 100644
+index 00000000000..3c8bc8224af
+--- /dev/null
++++ b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/ansible/shared.yml
+@@ -0,0 +1,25 @@
++# platform = Red Hat Enterprise Linux 7,Red Hat Enterprise Linux 8,multi_platform_ol
++# reboot = true
++# strategy = restrict
++# complexity = low
++# disruption = low
++
++- name: Ensure xorg packages are removed
++  package:
++    name: "{{ item }}"
++    state: absent
++  loop:
++    - xorg-x11-server-Xorg
++    - xorg-x11-server-common
++    - xorg-x11-server-utils
++{{% if product not in ["rhel7", "ol7"] %}}
++    - xorg-x11-server-Xwayland
++{{% endif %}}
++
++- name: Switch to multi-user runlevel
++  file:
++    src: /usr/lib/systemd/system/multi-user.target
++    dest: /etc/systemd/system/default.target
++    state: link
++    force: yes
++
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/bash/shared.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/bash/shared.sh
+new file mode 100644
+index 00000000000..157712a3ab8
+--- /dev/null
++++ b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/bash/shared.sh
+@@ -0,0 +1,17 @@
++# platform = Red Hat Enterprise Linux 7,Red Hat Enterprise Linux 8,multi_platform_ol
++# reboot = true
++# strategy = restrict
++# complexity = low
++# disruption = low
++
++
++# remove packages
++{{{ bash_package_remove("xorg-x11-server-Xorg") }}}
++{{{ bash_package_remove("xorg-x11-server-utils") }}}
++{{{ bash_package_remove("xorg-x11-server-common") }}}
++{{% if product not in ["rhel7", "ol7"] %}}
++{{{ bash_package_remove("xorg-x11-server-Xwayland") }}}
++{{% endif %}}
++
++# configure run level
++systemctl set-default multi-user.target
+\ No newline at end of file
+
+From a8862018d448dc221e8412c4784c903af4090015 Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek <vpolasek@redhat.com>
+Date: Mon, 19 Apr 2021 15:12:45 +0200
+Subject: [PATCH 4/9] add tests
+
+---
+ .../tests/correct_target.pass.sh                             | 5 +++++
+ .../tests/correct_target_under_lib.pass.sh                   | 5 +++++
+ .../tests/rhel7_packages_installed_correct_target.fail.sh    | 4 ++++
+ .../tests/rhel7_packages_installed_wrong_target.fail.sh      | 5 +++++
+ .../tests/rhel8_packages_installed_correct_target.fail.sh    | 4 ++++
+ .../tests/rhel8_packages_installed_wrong_target.fail.sh      | 5 +++++
+ .../tests/wrong_target.fail.sh                               | 5 +++++
+ .../tests/wrong_target_under_lib.fail.sh                     | 5 +++++
+ 8 files changed, 38 insertions(+)
+ create mode 100644 linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/correct_target.pass.sh
+ create mode 100644 linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/correct_target_under_lib.pass.sh
+ create mode 100644 linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel7_packages_installed_correct_target.fail.sh
+ create mode 100644 linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel7_packages_installed_wrong_target.fail.sh
+ create mode 100644 linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel8_packages_installed_correct_target.fail.sh
+ create mode 100644 linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel8_packages_installed_wrong_target.fail.sh
+ create mode 100644 linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/wrong_target.fail.sh
+ create mode 100644 linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/wrong_target_under_lib.fail.sh
+
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/correct_target.pass.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/correct_target.pass.sh
+new file mode 100644
+index 00000000000..9bf62a42d28
+--- /dev/null
++++ b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/correct_target.pass.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++
++yum -y remove xorg-x11-server-Xorg xorg-x11-server-common xorg-x11-server-utils xorg-x11-server-Xwayland
++
++systemctl set-default multi-user.target
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/correct_target_under_lib.pass.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/correct_target_under_lib.pass.sh
+new file mode 100644
+index 00000000000..4eeb6971486
+--- /dev/null
++++ b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/correct_target_under_lib.pass.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++
++yum -y remove xorg-x11-server-Xorg xorg-x11-server-common xorg-x11-server-utils xorg-x11-server-Xwayland
++
++ln -sf /lib/systemd/system/multi-user.target /etc/systemd/system/default.target
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel7_packages_installed_correct_target.fail.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel7_packages_installed_correct_target.fail.sh
+new file mode 100644
+index 00000000000..ff7d0efda29
+--- /dev/null
++++ b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel7_packages_installed_correct_target.fail.sh
+@@ -0,0 +1,4 @@
++#!/bin/bash
++# platform = Red Hat Enterprise Linux 7
++# packages = xorg-x11-server-Xorg,xorg-x11-server-common,xorg-x11-server-utils
++
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel7_packages_installed_wrong_target.fail.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel7_packages_installed_wrong_target.fail.sh
+new file mode 100644
+index 00000000000..d8ecd8c7361
+--- /dev/null
++++ b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel7_packages_installed_wrong_target.fail.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++# platform = Red Hat Enterprise Linux 7
++# packages = xorg-x11-server-Xorg,xorg-x11-server-common,xorg-x11-server-utils
++
++systemctl set-default graphical.target
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel8_packages_installed_correct_target.fail.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel8_packages_installed_correct_target.fail.sh
+new file mode 100644
+index 00000000000..14f1a97bc4f
+--- /dev/null
++++ b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel8_packages_installed_correct_target.fail.sh
+@@ -0,0 +1,4 @@
++#!/bin/bash
++# platform = Red Hat Enterprise Linux 8
++# packages = xorg-x11-server-Xorg,xorg-x11-server-common,xorg-x11-server-utils,xorg-x11-server-Xwayland
++
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel8_packages_installed_wrong_target.fail.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel8_packages_installed_wrong_target.fail.sh
+new file mode 100644
+index 00000000000..c678ef711d9
+--- /dev/null
++++ b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel8_packages_installed_wrong_target.fail.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++# platform = Red Hat Enterprise Linux 8
++# packages = xorg-x11-server-Xorg,xorg-x11-server-common,xorg-x11-server-utils,xorg-x11-server-Xwayland
++
++systemctl set-default graphical.target
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/wrong_target.fail.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/wrong_target.fail.sh
+new file mode 100644
+index 00000000000..bf8a615b1dc
+--- /dev/null
++++ b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/wrong_target.fail.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++
++yum -y remove xorg-x11-server-Xorg xorg-x11-server-common xorg-x11-server-utils xorg-x11-server-Xwayland
++
++systemctl set-default graphical.target
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/wrong_target_under_lib.fail.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/wrong_target_under_lib.fail.sh
+new file mode 100644
+index 00000000000..652088b85ae
+--- /dev/null
++++ b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/wrong_target_under_lib.fail.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++
++yum -y remove xorg-x11-server-Xorg xorg-x11-server-common xorg-x11-server-utils xorg-x11-server-Xwayland
++
++ln -sf /lib/systemd/system/graphical.target /etc/systemd/system/default.target
+
+From bf162875841d5525443d1c9d0c6da2d4ca8348bf Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek <vpolasek@redhat.com>
+Date: Mon, 19 Apr 2021 15:13:17 +0200
+Subject: [PATCH 5/9] add rule into stig profiles
+
+---
+ rhel7/profiles/stig.profile | 3 +--
+
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/rhel7/profiles/stig.profile b/rhel7/profiles/stig.profile
+index a0705199a06..4b7969417bb 100644
+--- a/rhel7/profiles/stig.profile
++++ b/rhel7/profiles/stig.profile
+@@ -287,8 +287,7 @@ selections:
+     - sshd_disable_x11_forwarding
+     - sshd_x11_use_localhost
+     - tftpd_uses_secure_mode
+-    - package_xorg-x11-server-common_removed
+-    - xwindows_runlevel_target
++    - xwindows_remove_packages_and_set_runlevel
+     - sysctl_net_ipv4_ip_forward
+     - mount_option_krb_sec_remote_filesystems
+     - snmpd_not_default_password
+
+From d405914c40172d11ba39dcc312c4e374d1236266 Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek <vpolasek@redhat.com>
+Date: Mon, 19 Apr 2021 15:13:51 +0200
+Subject: [PATCH 6/9] remove cces from references
+
+---
+ shared/references/cce-redhat-avail.txt | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/shared/references/cce-redhat-avail.txt b/shared/references/cce-redhat-avail.txt
+index 764b1c7c82c..052baff8c60 100644
+--- a/shared/references/cce-redhat-avail.txt
++++ b/shared/references/cce-redhat-avail.txt
+@@ -5,8 +5,6 @@
+ CCE-83405-1
+ CCE-83406-9
+ CCE-83407-7
+-CCE-83410-1
+-CCE-83411-9
+ CCE-83421-8
+ CCE-83422-6
+ CCE-83423-4
+
+
+From 0becf067b88e8e1ecc4de14463eb51ff7b40ff15 Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek <vpolasek@redhat.com>
+Date: Mon, 19 Apr 2021 16:21:56 +0200
+Subject: [PATCH 8/9] rename rule
+
+---
+ .../ansible/shared.yml                                          | 0
+ .../bash/shared.sh                                              | 0
+ .../oval/shared.xml                                             | 2 +-
+ .../rule.yml                                                    | 0
+ .../tests/correct_target.pass.sh                                | 0
+ .../tests/correct_target_under_lib.pass.sh                      | 0
+ .../tests/rhel7_packages_installed_correct_target.fail.sh       | 0
+ .../tests/rhel7_packages_installed_wrong_target.fail.sh         | 0
+ .../tests/rhel8_packages_installed_correct_target.fail.sh       | 0
+ .../tests/rhel8_packages_installed_wrong_target.fail.sh         | 0
+ .../tests/wrong_target.fail.sh                                  | 0
+ .../tests/wrong_target_under_lib.fail.sh                        | 0
+ rhel7/profiles/stig.profile                                     | 2 +-
+ 15 files changed, 4 insertions(+), 4 deletions(-)
+ rename linux_os/guide/services/xwindows/disabling_xwindows/{xwindows_remove_packages_and_set_runlevel => xwindows_remove_packages}/ansible/shared.yml (100%)
+ rename linux_os/guide/services/xwindows/disabling_xwindows/{xwindows_remove_packages_and_set_runlevel => xwindows_remove_packages}/bash/shared.sh (100%)
+ rename linux_os/guide/services/xwindows/disabling_xwindows/{xwindows_remove_packages_and_set_runlevel => xwindows_remove_packages}/oval/shared.xml (93%)
+ rename linux_os/guide/services/xwindows/disabling_xwindows/{xwindows_remove_packages_and_set_runlevel => xwindows_remove_packages}/rule.yml (100%)
+ rename linux_os/guide/services/xwindows/disabling_xwindows/{xwindows_remove_packages_and_set_runlevel => xwindows_remove_packages}/tests/correct_target.pass.sh (100%)
+ rename linux_os/guide/services/xwindows/disabling_xwindows/{xwindows_remove_packages_and_set_runlevel => xwindows_remove_packages}/tests/correct_target_under_lib.pass.sh (100%)
+ rename linux_os/guide/services/xwindows/disabling_xwindows/{xwindows_remove_packages_and_set_runlevel => xwindows_remove_packages}/tests/rhel7_packages_installed_correct_target.fail.sh (100%)
+ rename linux_os/guide/services/xwindows/disabling_xwindows/{xwindows_remove_packages_and_set_runlevel => xwindows_remove_packages}/tests/rhel7_packages_installed_wrong_target.fail.sh (100%)
+ rename linux_os/guide/services/xwindows/disabling_xwindows/{xwindows_remove_packages_and_set_runlevel => xwindows_remove_packages}/tests/rhel8_packages_installed_correct_target.fail.sh (100%)
+ rename linux_os/guide/services/xwindows/disabling_xwindows/{xwindows_remove_packages_and_set_runlevel => xwindows_remove_packages}/tests/rhel8_packages_installed_wrong_target.fail.sh (100%)
+ rename linux_os/guide/services/xwindows/disabling_xwindows/{xwindows_remove_packages_and_set_runlevel => xwindows_remove_packages}/tests/wrong_target.fail.sh (100%)
+ rename linux_os/guide/services/xwindows/disabling_xwindows/{xwindows_remove_packages_and_set_runlevel => xwindows_remove_packages}/tests/wrong_target_under_lib.fail.sh (100%)
+
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/ansible/shared.yml b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/ansible/shared.yml
+similarity index 100%
+rename from linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/ansible/shared.yml
+rename to linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/ansible/shared.yml
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/bash/shared.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/bash/shared.sh
+similarity index 100%
+rename from linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/bash/shared.sh
+rename to linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/bash/shared.sh
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/oval/shared.xml b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/oval/shared.xml
+similarity index 93%
+rename from linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/oval/shared.xml
+rename to linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/oval/shared.xml
+index 3036556aa95..61a59ed3649 100644
+--- a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/oval/shared.xml
++++ b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/oval/shared.xml
+@@ -1,5 +1,5 @@
+ <def-group>
+-  <definition class="compliance" id="xwindows_remove_packages_and_set_runlevel" version="1">
++  <definition class="compliance" id="xwindows_remove_packages" version="1">
+     {{{ oval_metadata("Ensure that the default runlevel target is set to multi-user.target.") }}}
+     <criteria>
+       <extend_definition comment="system is configured to boot into multi-user.target"
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/rule.yml b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/rule.yml
+similarity index 100%
+rename from linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/rule.yml
+rename to linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/rule.yml
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/correct_target.pass.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/correct_target.pass.sh
+similarity index 100%
+rename from linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/correct_target.pass.sh
+rename to linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/correct_target.pass.sh
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/correct_target_under_lib.pass.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/correct_target_under_lib.pass.sh
+similarity index 100%
+rename from linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/correct_target_under_lib.pass.sh
+rename to linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/correct_target_under_lib.pass.sh
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel7_packages_installed_correct_target.fail.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/rhel7_packages_installed_correct_target.fail.sh
+similarity index 100%
+rename from linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel7_packages_installed_correct_target.fail.sh
+rename to linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/rhel7_packages_installed_correct_target.fail.sh
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel7_packages_installed_wrong_target.fail.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/rhel7_packages_installed_wrong_target.fail.sh
+similarity index 100%
+rename from linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel7_packages_installed_wrong_target.fail.sh
+rename to linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/rhel7_packages_installed_wrong_target.fail.sh
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel8_packages_installed_correct_target.fail.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/rhel8_packages_installed_correct_target.fail.sh
+similarity index 100%
+rename from linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel8_packages_installed_correct_target.fail.sh
+rename to linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/rhel8_packages_installed_correct_target.fail.sh
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel8_packages_installed_wrong_target.fail.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/rhel8_packages_installed_wrong_target.fail.sh
+similarity index 100%
+rename from linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/rhel8_packages_installed_wrong_target.fail.sh
+rename to linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/rhel8_packages_installed_wrong_target.fail.sh
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/wrong_target.fail.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/wrong_target.fail.sh
+similarity index 100%
+rename from linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/wrong_target.fail.sh
+rename to linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/wrong_target.fail.sh
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/wrong_target_under_lib.fail.sh b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/wrong_target_under_lib.fail.sh
+similarity index 100%
+rename from linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages_and_set_runlevel/tests/wrong_target_under_lib.fail.sh
+rename to linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/tests/wrong_target_under_lib.fail.sh
+diff --git a/rhel7/profiles/stig.profile b/rhel7/profiles/stig.profile
+index 4b7969417bb..1ea19bc4d8a 100644
+--- a/rhel7/profiles/stig.profile
++++ b/rhel7/profiles/stig.profile
+@@ -287,7 +287,7 @@ selections:
+     - sshd_disable_x11_forwarding
+     - sshd_x11_use_localhost
+     - tftpd_uses_secure_mode
+-    - xwindows_remove_packages_and_set_runlevel
++    - xwindows_remove_packages
+     - sysctl_net_ipv4_ip_forward
+     - mount_option_krb_sec_remote_filesystems
+     - snmpd_not_default_password
+
+
+From 502462a61a4331a1773bb1066ef1a13c0bed5d71 Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek <vpolasek@redhat.com>
+Date: Mon, 19 Apr 2021 16:37:07 +0200
+Subject: [PATCH 9/9] rewrite ansible loop to list of packages
+
+---
+ .../xwindows_remove_packages/ansible/shared.yml    | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/ansible/shared.yml b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/ansible/shared.yml
+index 3c8bc8224af..5b3afb324df 100644
+--- a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/ansible/shared.yml
++++ b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_remove_packages/ansible/shared.yml
+@@ -6,15 +6,15 @@
+ 
+ - name: Ensure xorg packages are removed
+   package:
+-    name: "{{ item }}"
+-    state: absent
+-  loop:
+-    - xorg-x11-server-Xorg
+-    - xorg-x11-server-common
+-    - xorg-x11-server-utils
++    name:
++      - xorg-x11-server-Xorg
++      - xorg-x11-server-common
++      - xorg-x11-server-utils
+ {{% if product not in ["rhel7", "ol7"] %}}
+-    - xorg-x11-server-Xwayland
++      - xorg-x11-server-Xwayland
+ {{% endif %}}
++    state: absent
++
+ 
+ - name: Switch to multi-user runlevel
+   file:

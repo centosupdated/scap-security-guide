@@ -1,0 +1,25 @@
+From ef37b7b582c7113d75b7f2c13e2d19cdb50a9f87 Mon Sep 17 00:00:00 2001
+From: Federico Ramirez <federico.r.ramirez@oracle.com>
+Date: Tue, 11 May 2021 17:42:16 -0500
+Subject: [PATCH] Fix dconf_gnome_login_retries bash remediation
+
+Missing commas on bash_dconf_settings call resulted
+in a faulty but executable remediation script, which
+in turn caused "dconf update" command to fail
+
+Signed-off-by: Federico Ramirez <federico.r.ramirez@oracle.com>
+---
+ .../gnome_login_screen/dconf_gnome_login_retries/bash/shared.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/linux_os/guide/system/software/gnome/gnome_login_screen/dconf_gnome_login_retries/bash/shared.sh b/linux_os/guide/system/software/gnome/gnome_login_screen/dconf_gnome_login_retries/bash/shared.sh
+index 36df8ad6592..f70c383dc0f 100644
+--- a/linux_os/guide/system/software/gnome/gnome_login_screen/dconf_gnome_login_retries/bash/shared.sh
++++ b/linux_os/guide/system/software/gnome/gnome_login_screen/dconf_gnome_login_retries/bash/shared.sh
+@@ -1,5 +1,5 @@
+ # platform = Red Hat Enterprise Linux 7,Red Hat Enterprise Linux 8,multi_platform_fedora,multi_platform_ol
+ 
+ 
+-{{{ bash_dconf_settings("org/gnome/login-screen", "allowed-failures" "3" "gdm.d", "00-security-settings") }}}
++{{{ bash_dconf_settings("org/gnome/login-screen", "allowed-failures", "3", "gdm.d", "00-security-settings") }}}
+ {{{ bash_dconf_lock("org/gnome/login-screen", "allowed-failures", "gdm.d", "00-security-settings-lock") }}}

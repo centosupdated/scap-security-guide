@@ -5,7 +5,6 @@ Subject: [PATCH] Disable profiles that are not in good shape for RHEL8
 
 ---
  rhel8/CMakeLists.txt                           | 6 ------
- rhel8/profiles/anssi_bp28_high.profile         | 2 +-
  rhel8/profiles/cjis.profile                    | 2 +-
  rhel8/profiles/ism_o.profile                   | 2 +-
  rhel8/profiles/rhelh-stig.profile              | 2 +-
@@ -18,7 +17,7 @@ diff --git a/rhel8/CMakeLists.txt b/rhel8/CMakeLists.txt
 index d61689c97..5e444a101 100644
 --- a/rhel8/CMakeLists.txt
 +++ b/rhel8/CMakeLists.txt
-@@ -14,15 +14,13 @@ ssg_build_html_table_by_ref(${PRODUCT} "cis")
+@@ -14,8 +14,7 @@ ssg_build_html_table_by_ref(${PRODUCT} "cis")
  ssg_build_html_table_by_ref(${PRODUCT} "pcidss")
  ssg_build_html_table_by_ref(${PRODUCT} "anssi")
  
@@ -27,23 +26,6 @@ index d61689c97..5e444a101 100644
  ssg_build_html_nistrefs_table(${PRODUCT} "stig")
  
  ssg_build_html_anssirefs_table(${PRODUCT} "bp28_minimal")
- ssg_build_html_anssirefs_table(${PRODUCT} "bp28_intermediary")
- ssg_build_html_anssirefs_table(${PRODUCT} "bp28_enhanced")
--ssg_build_html_anssirefs_table(${PRODUCT} "bp28_high")
- 
- ssg_build_html_cce_table(${PRODUCT})
- 
- ssg_build_html_srgmap_tables(${PRODUCT} "stig" ${DISA_SRG_TYPE})
-diff --git a/rhel8/profiles/anssi_bp28_high.profile b/rhel8/profiles/anssi_bp28_high.profile
-index ccad93d67..6a854378c 100644
---- a/rhel8/profiles/anssi_bp28_high.profile
-+++ b/rhel8/profiles/anssi_bp28_high.profile
-@@ -1,4 +1,4 @@
--documentation_complete: true
-+documentation_complete: false
- 
- title: 'ANSSI BP-028 (high)'
- 
 diff --git a/rhel8/profiles/cjis.profile b/rhel8/profiles/cjis.profile
 index 035d2705b..c6475f33e 100644
 --- a/rhel8/profiles/cjis.profile

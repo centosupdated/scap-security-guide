@@ -7,7 +7,7 @@
 
 Name:		scap-security-guide
 Version:	0.1.54
-Release:	3%{?dist}
+Release:	7%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 
 Group:		System Environment/Base
@@ -42,10 +42,30 @@ Patch19:	scap-security-guide-0.1.55-adjust_ks_partion_sizes-PR_6600.patch
 Patch20:	scap-security-guide-0.1.55-better_align_anssi_ks-PR_6589.patch
 Patch21:	scap-security-guide-0.1.55-update_nodev_nonroot_mount_option-PR_6606.patch
 # Until ANSSI High profile is shipped we drop the ks too
-Patch22:		remove-ANSSI-high-ks.patch
 Patch23:		scap-security-guide-0.1.55-fix_stigid_reference-PR_6628.patch
-
-Patch999:       centos-debranding.patch
+Patch24:		scap-security-guide-0.1.56-add_sudo_restrict_privileges-PR_6734.patch
+Patch25:		scap-security-guide-0.1.56-use_profile_d_for_tmout-PR_6839.patch
+Patch26:		scap-security-guide-0.1.56-remove_xwindows_packages-PR_6860.patch
+Patch27:		scap-security-guide-0.1.56-add_stig_gui_profile-PR_6863.patch
+Patch28:		scap-security-guide-0.1.56-remove_irrelevant_rules-PR_6865.patch
+Patch29:		scap-security-guide-0.1.56-add_sudo_restrict_privileges_to_stig-PR_6866.patch
+Patch30:		scap-security-guide-0.1.56-anaconda_remediation_remove_xwindows_package-PR_6873.patch
+Patch31:		scap-security-guide-0.1.56-create_sudo_validate_passwd_rule-PR_6881.patch
+Patch32:		scap-security-guide-0.1.56-add_sudo_validate_passwd_into_stig-PR_6897.patch
+Patch33:		scap-security-guide-0.1.56-bump_version_to_v3r3-PR_6951.patch
+Patch34:		scap-security-guide-0.1.56-add_remediations_sudo_validate_passwd-PR_6963.patch
+Patch35:		scap-security-guide-0.1.56-remove_audit_rules_privileged_commands_from_stig-PR_7008.patch
+Patch36:		scap-security-guide-0.1.56-test_suite_supports_gui_install-PR_7004.patch
+Patch37:		scap-security-guide-0.1.56-implement_grub2_enable_iommu-PR_6956.patch
+Patch38:		scap-security-guide-0.1.56-clarify_aide_acl_xattrs-PR_6960.patch
+Patch39:		scap-security-guide-0.1.57-select_seboolean_rules_for_ANSSI-PR_6988.patch
+Patch40:		scap-security-guide-0.1.56-add_rules_for_selinux_packages_removed-PR_6969.patch
+Patch41:		scap-security-guide-0.1.57-add_rule_sudo_add_passwd_timeout-PR_6984.patch
+Patch42:		scap-security-guide-0.1.57-update_ANSSI_profiles_metadata-PR_6997.patch
+Patch43:		scap-security-guide-0.1.57-ansible-playbooks-per-rule-PR_7039.patch
+Patch44:		scap-security-guide-0.1.56-fix_dconf_gnome_login_retries-PR_6999.patch
+Patch45:		scap-security-guide-0.1.56-add_rhel7_stig_kickstarts-PR_7026.patch
+Patch46:		scap-security-guide-0.1.57-generate_html_stig_table_for_stig_gui-PR_7167.patch
 
 BuildArch:	noarch
 
@@ -72,6 +92,16 @@ Requires:	%{name} = %{version}-%{release}
 The %{name}-doc package contains HTML formatted documents containing security guides that have
 been generated from XCCDF benchmarks present in %{name} package.
 
+%if %{defined rhel}
+%package	rule-playbooks
+Summary:	Ansible playbooks per each rule.
+Group:		System Environment/Base
+Requires:	%{name} = %{version}-%{release}
+
+%description	rule-playbooks
+The %{name}-rule-playbooks package contains individual ansible playbooks per rule.
+%endif
+
 %prep
 %setup -q -n %{name}-%{version} -b 1
 %patch0 -p1
@@ -96,10 +126,30 @@ been generated from XCCDF benchmarks present in %{name} package.
 %patch19 -p1
 %patch20 -p1
 %patch21 -p1
-%patch22 -p1
 %patch23 -p1
-
-%patch999 -p1
+%patch24 -p1
+%patch25 -p1
+%patch26 -p1
+%patch27 -p1
+%patch28 -p1
+%patch29 -p1
+%patch30 -p1
+%patch31 -p1
+%patch32 -p1
+%patch33 -p1
+%patch34 -p1
+%patch35 -p1
+%patch36 -p1
+%patch37 -p1
+%patch38 -p1
+%patch39 -p1
+%patch40 -p1
+%patch41 -p1
+%patch42 -p1
+%patch43 -p1
+%patch44 -p1
+%patch45 -p1
+%patch46 -p1
 
 # Workaround to remove Python byte cache files from the upstream sources
 # See https://github.com/ComplianceAsCode/content/issues/4042
@@ -114,8 +164,15 @@ mkdir -p build && cd build
 -DSSG_PRODUCT_JRE:BOOL=ON \
 -DSSG_PRODUCT_RHEL7:BOOL=ON \
 -DSSG_PRODUCT_RHEL8:BOOL=ON \
+%if %{defined centos}
+-DSSG_CENTOS_DERIVATIVES_ENABLED:BOOL=ON \
+%else
 -DSSG_CENTOS_DERIVATIVES_ENABLED:BOOL=OFF \
+%endif
 -DSSG_SCIENTIFIC_LINUX_DERIVATIVES_ENABLED:BOOL=OFF \
+%if %{defined rhel}
+-DSSG_ANSIBLE_PLAYBOOKS_PER_RULE_ENABLED:BOOL=ON \
+%endif
 ../
 make %{?_smp_mflags}
 
@@ -140,6 +197,9 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{_builddir}/%{name}-%{versio
 # All files installed by cmake are automatically include in main package
 # We exclude the guides to here add them in doc package
 %exclude %{_pkgdocdir}/guides/
+%if %{defined rhel}
+%exclude %{_datadir}/%{name}/ansible/rule_playbooks
+%endif
 
 %files doc
 %defattr(-,root,root,-)
@@ -147,7 +207,27 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{_builddir}/%{name}-%{versio
 # So we take them from the build directory
 %doc build/guides/ssg-*-guide-*.html
 
+%if %{defined rhel}
+%files rule-playbooks
+%defattr(-,root,root,-)
+%{_datadir}/%{name}/ansible/rule_playbooks
+%endif
+
 %changelog
+* Wed Jun 30 2021 Vojtech Polasek <vpolasek@redhat.com> - 0.1.54-7
+- Generate HTML STIG reference tables also for stig_gui profile (RHBZ#1958789)
+
+* Fri Jun 11 2021 Vojtech Polasek <vpolasek@redhat.com> - 0.1.54-6
+- Add kickstart files for RHEL 7 stig and stig_gui profiles (RHBZ#1958789)
+
+* Tue Jun 8 2021 Gabriel Becker <ggasparb@redhat.com> - 0.1.54-5
+- Create subpackage to hold ansible playbooks per rule (RHBZ#1966589)
+- Fix Bash remediation of dconf_gnome_login_retries (RHBZ#1967566)
+
+* Mon May 10 2021 Vojtech Polasek <vpolasek@redhat.com> - 0.1.54-4
+- Update RHEL 7 STIG profile to V3R3 (RHBZ#1958789)
+- Update ANSSI High Profile (RHBZ#1955180)
+
 * Wed Feb 24 2021 Watson Sato <wsato@redhat.com> - 0.1.54-3
 - Realign PCI-DSS rules selection to v0.1.54 (RHBZ#1497415)
 

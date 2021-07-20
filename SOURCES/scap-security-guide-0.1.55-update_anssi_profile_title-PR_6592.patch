@@ -172,7 +172,7 @@ index 6b0489e0f1..2853f20607 100644
 --- a/rhel8/profiles/anssi_bp28_high.profile
 +++ b/rhel8/profiles/anssi_bp28_high.profile
 @@ -1,11 +1,15 @@
- documentation_complete: false
+ documentation_complete: true
  
 -title: 'ANSSI BP-028 (high)'
 +title: 'DRAFT - ANSSI BP-028 (high)'
@@ -376,7 +376,7 @@ index 2853f20607..d9147b2dd0 100644
 --- a/rhel8/profiles/anssi_bp28_high.profile
 +++ b/rhel8/profiles/anssi_bp28_high.profile
 @@ -1,14 +1,14 @@
- documentation_complete: false
+ documentation_complete: true
  
 -title: 'DRAFT - ANSSI BP-028 (high)'
 +title: 'DRAFT - ANSSI-BP-028 (high)'
@@ -526,7 +526,7 @@ diff --git a/rhel8/profiles/anssi_bp28_high.profile b/rhel8/profiles/anssi_bp28_
 index d9147b2dd0..e4db830291 100644
 --- a/rhel8/profiles/anssi_bp28_high.profile
 +++ b/rhel8/profiles/anssi_bp28_high.profile
-@@ -3,7 +3,7 @@ documentation_complete: false
+@@ -3,7 +3,7 @@ documentation_complete: true
  title: 'DRAFT - ANSSI-BP-028 (high)'
  
  description: |-
