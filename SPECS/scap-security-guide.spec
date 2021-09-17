@@ -5,7 +5,7 @@
 
 Name:		scap-security-guide
 Version:	0.1.57
-Release:	4%{?dist}
+Release:	5%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 License:	BSD-3-Clause
 Group:		Applications/System
@@ -73,6 +73,7 @@ Patch52:		scap-security-guide-0.1.58-mark_rule_as_machine_only-PR_7442.patch
 Patch53:		scap-security-guide-0.1.58-fix_rhel7_doc_link-PR_7443.patch
 Patch54:		scap-security-guide-0.1.58-disable_ctrlaltdel_reboot_fix_test_scenario-PR_7444.patch
 Patch55:		scap-security-guide-0.1.58-fix_cis_value_selector-PR_7452.patch
+Patch56:		scap-security-guide-0.1.58-ism_usb_hid-PR_7493.patch
 
 BuildRequires:	libxslt
 BuildRequires:	expat
@@ -176,6 +177,9 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 %endif
 
 %changelog
+* Thu Sep 02 2021 Matej Tyc <matyc@redhat.com> - 0.1.57-5
+- Add USB HID rules to the ISM profile, so it is usable after the installation (RHBZ#1999423).
+
 * Tue Aug 24 2021 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-4
 - Fix a value selector in RHEL8 CIS L1 profiles (RHBZ#1993197)
 
