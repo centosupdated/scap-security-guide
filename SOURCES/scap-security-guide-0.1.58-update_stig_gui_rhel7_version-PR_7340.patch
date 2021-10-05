@@ -1,0 +1,34 @@
+From f151a439ce9199a0a4496c0bc55811b47bfd8b78 Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek <vpolasek@redhat.com>
+Date: Thu, 5 Aug 2021 16:45:29 +0200
+Subject: [PATCH] update version of rhel7 stig_gui profile
+
+---
+ products/rhel7/profiles/stig_gui.profile | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/products/rhel7/profiles/stig_gui.profile b/products/rhel7/profiles/stig_gui.profile
+index d41d2ef4f80..6dd433d6c21 100644
+--- a/products/rhel7/profiles/stig_gui.profile
++++ b/products/rhel7/profiles/stig_gui.profile
+@@ -1,9 +1,9 @@
+ documentation_complete: true
+ 
+ metadata:
+-    version: V3R3
++    version: V3R4
+     SMEs:
+-        - carlosmmatos
++        - ggbecker
+ 
+ reference: https://public.cyber.mil/stigs/downloads/?_dl_facet_stigs=operating-systems%2Cunix-linux
+ 
+@@ -11,7 +11,7 @@ title: 'DISA STIG with GUI for Red Hat Enterprise Linux 7'
+ 
+ description: |-
+     This profile contains configuration checks that align to the
+-    DISA STIG with GUI for Red Hat Enterprise Linux V3R3.
++    DISA STIG with GUI for Red Hat Enterprise Linux V3R4.
+ 
+     In addition to being applicable to Red Hat Enterprise Linux 7, DISA recognizes this
+     configuration baseline as applicable to the operating system tier of
