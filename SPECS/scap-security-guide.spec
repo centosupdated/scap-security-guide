@@ -1,53 +1,91 @@
 # Base name of static rhel6 content tarball
 %global _static_rhel6_content %{name}-0.1.52-2.el7_9-rhel6
+# https://fedoraproject.org/wiki/Changes/CMake_to_do_out-of-source_builds
+%global _vpath_builddir build
 
 Name:		scap-security-guide
-Version:	0.1.54
-Release:	5%{?dist}
+Version:	0.1.57
+Release:	3%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
+License:	BSD-3-Clause
 Group:		Applications/System
-License:	BSD
 URL:		https://github.com/ComplianceAsCode/content/
 Source0:	https://github.com/ComplianceAsCode/content/releases/download/v%{version}/scap-security-guide-%{version}.tar.bz2
 # Include tarball with last released rhel6 content
 Source1:	%{_static_rhel6_content}.tar.bz2
-# Patch allows only OSPP, PCI-DSS, E8 and STIG profiles in RHEL8 datastream
-Patch0:		disable-not-in-good-shape-profiles.patch
-Patch1:		scap-security-guide-0.1.55-add_sudoers_explicit_command_args-PR_6525.diff
-Patch2:		scap-security-guide-0.1.55-add_rule_sysctl_kernel_modules_disabled-PR_6533.patch
-Patch3:		scap-security-guide-0.1.55-supress_lint_errors-PR_6542.patch
-Patch4:		scap-security-guide-0.1.55-add_notes_and_rule_for_R35-PR_6548.patch
-Patch5:		scap-security-guide-0.1.55-update_metadata_for_minimal_intermediary-PR_6549.patch
-Patch6:		scap-security-guide-0.1.55-add_rules_for_R18-PR_6539.patch
-Patch7:		scap-security-guide-0.1.55-add_rules_for_R37-PR_6540.patch
-Patch8:		scap-security-guide-0.1.55-drop_fix_sysctl_kernel_modules_disabled-PR_6586.patch
-Patch9:		scap-security-guide-0.1.55-add_selector_for_R29-PR_6553.patch
-Patch10:		scap-security-guide-0.1.55-update_anssi_profile_title-PR_6592.patch
-Patch11:		scap-security-guide-0.1.55-adjust_ks_partion_sizes-PR_6600.patch
-Patch12:		scap-security-guide-0.1.55-better_align_anssi_ks-PR_6589.patch
-Patch13:		scap-security-guide-0.1.55-update_nodev_nonroot_mount_option-PR_6606.patch
-Patch14:		scap-security-guide-0.1.55-add_sshd_x11_proxy_localhost-PR_6534.patch
-Patch15:		scap-security-guide-0.1.55-sles12_stigs-PR_6524.patch
-Patch16:		scap-security-guide-0.1.55-remove_pam_rule_from_rhel8_stig-PR_6528.patch
-Patch17:		scap-security-guide-0.1.55-sles12_stigs_2-PR_6561.patch
-Patch18:		scap-security-guide-0.1.55-update_RHEL_07_040710-PR_6537.patch
-Patch19:		scap-security-guide-0.1.55-sshd_approved_ciphers_ordered-PR_6541.patch
-Patch20:		scap-security-guide-0.1.55-sshd_use_approved_macs_stig-PR_6546.patch
-Patch21:		scap-security-guide-0.1.55-fix_cce_rhel7_mac-PR_6564.patch
-Patch22:		scap-security-guide-0.1.55-OL7_DISA_STIG_v2r1_update-PR_6538.patch
-Patch23:		scap-security-guide-0.1.55-OL7_DISA_STIG_v2r2_update-PR_6607.patch
-Patch24:		scap-security-guide-0.1.55-upstream_sles12_stigs_3-PR_6599.patch
-Patch25:		scap-security-guide-0.1.55-rhel8_stig_v1r1-PR_6579.patch
-Patch26:		scap-security-guide-0.1.55-drop_kernel_module_vfat_disabled-PR_6613.patch
-Patch27:		scap-security-guide-0.1.55-remove_auditd_data_retention_space_left_from_RHEL8_STIG-PR_6615.patch
-# Untill ANSSI High profile is shipped we drop the ks too
-Patch28:		remove-ANSSI-high-ks.patch
 
 BuildArch:	noarch
 
+# Patch allows only OSPP, PCI-DSS, E8 and STIG profiles in RHEL8 datastream
+Patch0:		disable-not-in-good-shape-profiles.patch
+Patch1:		scap-security-guide-0.1.58-fix_ansible_banner_remediation-PR_7228.patch
+Patch2:		scap-security-guide-0.1.58-tests_for_playbooks_that_change_banners-PR_7376.patch
+Patch3:		scap-security-guide-0.1.58-add_missing_unit_test_playbook-PR_7431.patch
+Patch4:		scap-security-guide-0.1.58-RHEL_08_010630-PR_7250.patch
+Patch5:		scap-security-guide-0.1.58-rhel8_stig_08_010350-PR_7231.patch
+Patch6:		scap-security-guide-0.1.58-RHEL_08_010360-PR_7209.patch
+Patch7:		scap-security-guide-0.1.58-RHEL_08_030610-PR_7256.patch
+Patch8:		scap-security-guide-0.1.58-RHEL_08_010420-PR_7227.patch
+Patch9:		scap-security-guide-0.1.58-rhel8_stig_08_010290-PR_7151.patch
+Patch10:		scap-security-guide-0.1.58-rhel8_stig_08_010291-PR_7169.patch
+Patch11:		scap-security-guide-0.1.58-split_file_ownership_var_log_audit-PR_7129.patch
+Patch12:		scap-security-guide-0.1.58-rhel8_stig_08_020270-PR_7276.patch
+Patch13:		scap-security-guide-0.1.58-add_rhel_minor_check-PR_7251.patch
+Patch14:		scap-security-guide-0.1.58-RHEL_08_030700-PR_7264.patch
+Patch15:		scap-security-guide-0.1.58-RHEL_08_030710-PR_7268.patch
+Patch16:		scap-security-guide-0.1.58-RHEL_08_020300-PR_7289.patch
+Patch17:		scap-security-guide-0.1.58-RHEL_08_020090-PR_7313.patch
+Patch18:		scap-security-guide-0.1.58-update_stig_benchmark-PR_7326.patch
+Patch19:		scap-security-guide-0.1.58-add_RHEL_08_020240-PR_7330.patch
+Patch20:		scap-security-guide-0.1.58-audit_rhel8_stig-PR_6910.patch
+Patch21:		scap-security-guide-0.1.58-bios_enable_execution_restrictions_srg-PR_7284.patch
+Patch22:		scap-security-guide-0.1.58-update_stig_references_for_servives_rhel8_v1r3-PR_7299.patch
+Patch23:		scap-security-guide-0.1.58-RHEL_08_040286-PR_7354.patch
+Patch24:		scap-security-guide-0.1.58-RHEL_08_030650-PR_7283.patch
+Patch25:		scap-security-guide-0.1.58-remove_RHEL_08_040162-PR_7369.patch
+Patch26:		scap-security-guide-0.1.58-fix_STIG_references-PR_7371.patch
+Patch27:		scap-security-guide-0.1.58-sshd_directory_config-PR_6926.patch
+Patch28:		scap-security-guide-0.1.58-RHEL_08_030720-PR_7288.patch
+Patch29:		scap-security-guide-0.1.58-RHEL_08_020320-PR_7303.patch
+Patch30:		scap-security-guide-0.1.58-fix_missing_srgs-PR_7362.patch
+Patch31:		scap-security-guide-0.1.58-update_rhel7_stig-PR_7217.patch
+Patch32:		scap-security-guide-0.1.58-RHEL_08_010001-PR_7344.patch
+Patch33:		scap-security-guide-0.1.58-RHEL_08_030730-PR_7323.patch
+Patch34:		scap-security-guide-0.1.58-update_stig_gui_rhel7_version-PR_7340.patch
+Patch35:		scap-security-guide-0.1.58-ansible_missing_metadata-PR_7357.patch
+Patch36:		scap-security-guide-0.1.58-ensure_test_helper_scripts_executable-PR_7302.patch
+Patch37:		scap-security-guide-0.1.58-update_stig_overlay-PR_7287.patch
+Patch38:		scap-security-guide-0.1.58-update_stig_mapping_table-PR_7327.patch
+Patch39:		scap-security-guide-0.1.58-update_stig_references-PR_7366.patch
+Patch40:		scap-security-guide-0.1.58-fix_stig_overlay_python2-PR_7317.patch
+Patch41:		scap-security-guide-0.1.58-group_audit_syscalls-PR_7329.patch
+Patch42:		scap-security-guide-0.1.58-rhel8_cis_identifier_update_1-PR_7356.patch
+Patch43:		scap-security-guide-0.1.58-audit_privileged_rhel_cis-PR_7353.patch
+Patch44:		scap-security-guide-0.1.58-cis_rhel7_updates-PR_7384.patch
+Patch45:		scap-security-guide-0.1.58-fix_handling_of_variables_in_levels-PR_7226.patch
+Patch46:		scap-security-guide-0.1.58-rhel_modular_cis-PR_6976.patch
+Patch47:		scap-security-guide-0.1.58-rhel7_cis_kickstarts-PR_7382.patch
+Patch48:		scap-security-guide-0.1.58-rhel8_cis_kickstarts-PR_7383.patch
+Patch49:		scap-security-guide-0.1.58-ism_ks-PR_7392.patch
+Patch50:		scap-security-guide-0.1.58-fix_rhel7_links-PR_7409.patch
+Patch51:		scap-security-guide-0.1.58-fix_audit_file_permissions-PR_7440.patch
+Patch52:		scap-security-guide-0.1.58-mark_rule_as_machine_only-PR_7442.patch
+Patch53:		scap-security-guide-0.1.58-fix_rhel7_doc_link-PR_7443.patch
+Patch54:		scap-security-guide-0.1.58-disable_ctrlaltdel_reboot_fix_test_scenario-PR_7444.patch
+Patch55:		scap-security-guide-0.1.58-fix_cis_value_selector-PR_7452.patch
+Patch56:		scap-security-guide-0.1.58-ism_usb_hid-PR_7493.patch
+Patch57:		revert_docker_selinux_enabled_to_rhel8.patch
+Patch58:		scap-security-guide-0.1.58-rhbz1958939_rear_not_s390x-PR_7261.patch
+
+BuildRequires:	libxslt
+BuildRequires:	expat
+BuildRequires:	openscap-scanner >= 1.2.5
+BuildRequires:	cmake >= 2.8
 # To get python3 inside the buildroot require its path explicitly in BuildRequires
 BuildRequires: /usr/bin/python3
-BuildRequires:	libxslt, expat, openscap-scanner >= 1.2.5, python3-lxml, cmake >= 2.8, python3-jinja2, python3-PyYAML
+BuildRequires:	python%{python3_pkgversion}
+BuildRequires:	python%{python3_pkgversion}-jinja2
+BuildRequires:	python%{python3_pkgversion}-PyYAML
 Requires:	xml-common, openscap-scanner >= 1.2.5
 Obsoletes:	openscap-content < 0:0.9.13
 Provides:	openscap-content
@@ -75,39 +113,10 @@ hardening guidances that have been generated from XCCDF benchmarks
 present in %{name} package.
 
 %prep
-%setup -q -b 1
-%patch0 -p1
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
-%patch10 -p1
-%patch11 -p1
-%patch12 -p1
-%patch13 -p1
-%patch14 -p1
-%patch15 -p1
-%patch16 -p1
-%patch17 -p1
-%patch18 -p1
-%patch19 -p1
-%patch20 -p1
-%patch21 -p1
-%patch22 -p1
-%patch23 -p1
-%patch24 -p1
-%patch25 -p1
-%patch26 -p1
-%patch27 -p1
-%patch28 -p1
-mkdir build
+%autosetup -p1 -b1
 
 %build
+mkdir -p build
 cd build
 %cmake \
 -DSSG_PRODUCT_DEFAULT:BOOLEAN=FALSE \
@@ -115,13 +124,18 @@ cd build
 -DSSG_PRODUCT_RHEL8:BOOLEAN=TRUE \
 -DSSG_PRODUCT_FIREFOX:BOOLEAN=TRUE \
 -DSSG_PRODUCT_JRE:BOOLEAN=TRUE \
+%if %{defined centos}
+-DSSG_CENTOS_DERIVATIVES_ENABLED:BOOL=ON \
+%else
 -DSSG_CENTOS_DERIVATIVES_ENABLED:BOOL=OFF \
--DSSG_SCIENTIFIC_LINUX_DERIVATIVES_ENABLED:BOOL=OFF ../
-%make_build
+%endif
+-DSSG_SCIENTIFIC_LINUX_DERIVATIVES_ENABLED:BOOL=OFF \
+../
+%cmake_build
 
 %install
 cd build
-%make_install
+%cmake_install
 
 # Manually install pre-built rhel6 content
 cp -r %{_builddir}/%{_static_rhel6_content}/usr %{buildroot}
@@ -143,6 +157,21 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 %doc %{_docdir}/%{name}/tables/*.html
 
 %changelog
+* Wed Oct 13 2021 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-3
+- Reintroduce docker_selinux_enabled rule to RHEL8.
+- Set package_rear_installed not applicable on s390x arch. (RHBZ#2013553)
+
+* Tue Oct 05 2021 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-2
+- Remove ansible playbooks per rule generation.
+
+* Fri Sep 17 2021 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-1
+- Update to the latest upstream release (RHBZ#1997634)
+- Update RHEL8 STIG profile to V1R3 (RHBZ#1997634)
+- Enable RHEL8 STIG with GUI profile (RHBZ#2005431)
+- Enable the ISM profile (RHBZ#2005891)
+- Reestructure RHEL7 and RHEL8 CIS profiles according to the policy (RHBZ#2005427)
+- Enable ANSSI High Profile (RHBZ#2005429)
+
 * Wed Feb 17 2021 Watson Sato <wsato@redhat.com> - 0.1.54-5
 - Remove Kickstart for not shipped profile (RHBZ#1778188)
 

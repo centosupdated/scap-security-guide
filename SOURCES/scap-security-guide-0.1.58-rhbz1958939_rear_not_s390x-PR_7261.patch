@@ -1,0 +1,23 @@
+From 272b1bb81fa0bb80be77ba23d4cb91ad36965520 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Jan=20=C4=8Cern=C3=BD?= <jcerny@redhat.com>
+Date: Tue, 20 Jul 2021 09:03:23 +0200
+Subject: [PATCH] Set package_rear_installed to notapplicable on s390x
+
+Resolves: RHBZ#1958939
+---
+ .../software/system-tools/package_rear_installed/rule.yml       | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/linux_os/guide/system/software/system-tools/package_rear_installed/rule.yml b/linux_os/guide/system/software/system-tools/package_rear_installed/rule.yml
+index 2396f5bb118..077a56c1ffb 100644
+--- a/linux_os/guide/system/software/system-tools/package_rear_installed/rule.yml
++++ b/linux_os/guide/system/software/system-tools/package_rear_installed/rule.yml
+@@ -22,6 +22,8 @@ ocil_clause: 'the package is not installed'
+ 
+ ocil: '{{{ ocil_package(package="rear") }}}'
+ 
++platform: not_s390x_arch
++
+ template:
+     name: package_installed
+     vars:
