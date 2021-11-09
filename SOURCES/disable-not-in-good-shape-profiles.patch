@@ -1,11 +1,5 @@
-commit 16a2f8d544019197b76aa572843a2f2dec390a8c
-Author: Gabriel Becker <ggasparb@redhat.com>
-Date:   Wed Sep 22 14:32:48 2021 +0200
-
-    Disable profiles that are not in good shape for products/rhel8
-
-diff --git a/products/rhel8/CMakeLists.txt b/products/rhel8/CMakeLists.txt
-index f0ce1eb..f1beaa2 100644
+diff --git a/rhel8/CMakeLists.txt b/rhel8/CMakeLists.txt
+index d61689c97..5e444a101 100644
 --- a/products/rhel8/CMakeLists.txt
 +++ b/products/rhel8/CMakeLists.txt
 @@ -14,15 +14,9 @@ ssg_build_html_table_by_ref(${PRODUCT} "cis")
@@ -24,8 +18,8 @@ index f0ce1eb..f1beaa2 100644
  ssg_build_html_cce_table(${PRODUCT})
  
  ssg_build_html_srgmap_tables(${PRODUCT} "stig" ${DISA_SRG_TYPE})
-diff --git a/products/rhel8/profiles/cjis.profile b/products/rhel8/profiles/cjis.profile
-index 1bd6df6..adeae4a 100644
+diff --git a/products/rhel8/profiles/cjis.profile b/rhel8/profiles/cjis.profile
+index 035d2705b..c6475f33e 100644
 --- a/products/rhel8/profiles/cjis.profile
 +++ b/products/rhel8/profiles/cjis.profile
 @@ -1,4 +1,4 @@
@@ -34,8 +28,8 @@ index 1bd6df6..adeae4a 100644
  
  metadata:
      version: 5.4
-diff --git a/products/rhel8/profiles/rht-ccp.profile b/products/rhel8/profiles/rht-ccp.profile
-index 15abd98..d76bb38 100644
+diff --git a/products/rhel8/profiles/rht-ccp.profile b/rhel8/profiles/rht-ccp.profile
+index c84579592..164ec98c4 100644
 --- a/products/rhel8/profiles/rht-ccp.profile
 +++ b/products/rhel8/profiles/rht-ccp.profile
 @@ -1,4 +1,4 @@
@@ -44,8 +38,8 @@ index 15abd98..d76bb38 100644
  
  title: 'Red Hat Corporate Profile for Certified Cloud Providers (RH CCP)'
  
-diff --git a/products/rhel8/profiles/standard.profile b/products/rhel8/profiles/standard.profile
-index a63ae2c..da669bb 100644
+diff --git a/products/rhel8/profiles/standard.profile b/rhel8/profiles/standard.profile
+index a63ae2cf3..da669bb84 100644
 --- a/products/rhel8/profiles/standard.profile
 +++ b/products/rhel8/profiles/standard.profile
 @@ -1,4 +1,4 @@
@@ -54,3 +48,6 @@ index a63ae2c..da669bb 100644
  
  title: 'Standard System Security Profile for Red Hat Enterprise Linux 8'
  
+-- 
+2.26.2
+
