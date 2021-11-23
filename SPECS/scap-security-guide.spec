@@ -6,8 +6,8 @@
 %global _static_rhel6_content %{name}-0.1.52-2.el7_9-rhel6
 
 Name:		scap-security-guide
-Version:	0.1.54
-Release:	7%{?dist}
+Version:	0.1.57
+Release:	4%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 
 Group:		System Environment/Base
@@ -17,55 +17,82 @@ Source0:	%{name}-%{version}.tar.bz2
 # Include tarball with last shipped rhel6 content
 Source1:	%{_static_rhel6_content}.tar.bz2
 Patch0:	disable-not-in-good-shape-profiles.patch
-# make other profiles than STIG stable in regards to the rule set.
-# The z-stream for STIG update is not supposed to touch any other RHEL7 profiles than the STIG itself.
-Patch1:	remove_package_rear_installed_from_e8_profile.patch
-# Keep profiles stable through the z-stream, only ANSSI and STIG are to be changed
-Patch2: profile-stability-rebase-0.1.54.patch
-Patch3:	scap-security-guide-0.1.55-add_sshd_x11_proxy_localhost-PR_6534.patch
-Patch4:	scap-security-guide-0.1.55-update_RHEL_07_040710-PR_6537.patch
-Patch5:	scap-security-guide-0.1.55-sshd_approved_ciphers_ordered-PR_6541.diff
-Patch6:	scap-security-guide-0.1.55-sshd_use_approved_macs_stig-PR_6546.patch
-Patch7:	scap-security-guide-0.1.55-fix_cce_rhel7_mac-PR_6564.patch
-Patch8:	scap-security-guide-0.1.55-bump_rhel7_stig_version_to-PR_6576.patch
-Patch9:	scap-security-guide-0.1.55-add_sudoers_explicit_command_args-PR_6525.diff
-Patch10:	scap-security-guide-0.1.55-add_rule_sysctl_kernel_modules_disabled-PR_6533.patch
-Patch11:	scap-security-guide-0.1.55-supress_lint_errors-PR_6542.patch
-Patch12:	scap-security-guide-0.1.55-add_notes_and_rule_for_R35-PR_6548.patch
-Patch13:	scap-security-guide-0.1.55-update_metadata_for_minimal_intermediary-PR_6549.patch
-Patch14:	scap-security-guide-0.1.55-add_rules_for_R18-PR_6539.patch
-Patch15:	scap-security-guide-0.1.55-add_rules_for_R37-PR_6540.patch
-Patch16:	scap-security-guide-0.1.55-drop_fix_sysctl_kernel_modules_disabled-PR_6586.patch
-Patch17:	scap-security-guide-0.1.55-add_selector_for_R29-PR_6553.patch
-Patch18:	scap-security-guide-0.1.55-update_anssi_profile_title-PR_6592.patch
-Patch19:	scap-security-guide-0.1.55-adjust_ks_partion_sizes-PR_6600.patch
-Patch20:	scap-security-guide-0.1.55-better_align_anssi_ks-PR_6589.patch
-Patch21:	scap-security-guide-0.1.55-update_nodev_nonroot_mount_option-PR_6606.patch
-# Until ANSSI High profile is shipped we drop the ks too
-Patch23:		scap-security-guide-0.1.55-fix_stigid_reference-PR_6628.patch
-Patch24:		scap-security-guide-0.1.56-add_sudo_restrict_privileges-PR_6734.patch
-Patch25:		scap-security-guide-0.1.56-use_profile_d_for_tmout-PR_6839.patch
-Patch26:		scap-security-guide-0.1.56-remove_xwindows_packages-PR_6860.patch
-Patch27:		scap-security-guide-0.1.56-add_stig_gui_profile-PR_6863.patch
-Patch28:		scap-security-guide-0.1.56-remove_irrelevant_rules-PR_6865.patch
-Patch29:		scap-security-guide-0.1.56-add_sudo_restrict_privileges_to_stig-PR_6866.patch
-Patch30:		scap-security-guide-0.1.56-anaconda_remediation_remove_xwindows_package-PR_6873.patch
-Patch31:		scap-security-guide-0.1.56-create_sudo_validate_passwd_rule-PR_6881.patch
-Patch32:		scap-security-guide-0.1.56-add_sudo_validate_passwd_into_stig-PR_6897.patch
-Patch33:		scap-security-guide-0.1.56-bump_version_to_v3r3-PR_6951.patch
-Patch34:		scap-security-guide-0.1.56-add_remediations_sudo_validate_passwd-PR_6963.patch
-Patch35:		scap-security-guide-0.1.56-remove_audit_rules_privileged_commands_from_stig-PR_7008.patch
-Patch36:		scap-security-guide-0.1.56-test_suite_supports_gui_install-PR_7004.patch
-Patch37:		scap-security-guide-0.1.56-implement_grub2_enable_iommu-PR_6956.patch
-Patch38:		scap-security-guide-0.1.56-clarify_aide_acl_xattrs-PR_6960.patch
-Patch39:		scap-security-guide-0.1.57-select_seboolean_rules_for_ANSSI-PR_6988.patch
-Patch40:		scap-security-guide-0.1.56-add_rules_for_selinux_packages_removed-PR_6969.patch
-Patch41:		scap-security-guide-0.1.57-add_rule_sudo_add_passwd_timeout-PR_6984.patch
-Patch42:		scap-security-guide-0.1.57-update_ANSSI_profiles_metadata-PR_6997.patch
-Patch43:		scap-security-guide-0.1.57-ansible-playbooks-per-rule-PR_7039.patch
-Patch44:		scap-security-guide-0.1.56-fix_dconf_gnome_login_retries-PR_6999.patch
-Patch45:		scap-security-guide-0.1.56-add_rhel7_stig_kickstarts-PR_7026.patch
-Patch46:		scap-security-guide-0.1.57-generate_html_stig_table_for_stig_gui-PR_7167.patch
+Patch1:		scap-security-guide-0.1.58-fix_ansible_banner_remediation-PR_7228.patch
+Patch2:		scap-security-guide-0.1.58-tests_for_playbooks_that_change_banners-PR_7376.patch
+Patch3:		scap-security-guide-0.1.58-add_missing_unit_test_playbook-PR_7431.patch
+Patch4:		scap-security-guide-0.1.58-RHEL_08_010630-PR_7250.patch
+Patch5:		scap-security-guide-0.1.58-rhel8_stig_08_010350-PR_7231.patch
+Patch6:		scap-security-guide-0.1.58-RHEL_08_010360-PR_7209.patch
+Patch7:		scap-security-guide-0.1.58-RHEL_08_030610-PR_7256.patch
+Patch8:		scap-security-guide-0.1.58-RHEL_08_010420-PR_7227.patch
+Patch9:		scap-security-guide-0.1.58-rhel8_stig_08_010290-PR_7151.patch
+Patch10:		scap-security-guide-0.1.58-rhel8_stig_08_010291-PR_7169.patch
+Patch11:		scap-security-guide-0.1.58-split_file_ownership_var_log_audit-PR_7129.patch
+Patch12:		scap-security-guide-0.1.58-rhel8_stig_08_020270-PR_7276.patch
+Patch13:		scap-security-guide-0.1.58-add_rhel_minor_check-PR_7251.patch
+Patch14:		scap-security-guide-0.1.58-RHEL_08_030700-PR_7264.patch
+Patch15:		scap-security-guide-0.1.58-RHEL_08_030710-PR_7268.patch
+Patch16:		scap-security-guide-0.1.58-RHEL_08_020300-PR_7289.patch
+Patch17:		scap-security-guide-0.1.58-RHEL_08_020090-PR_7313.patch
+Patch18:		scap-security-guide-0.1.58-update_stig_benchmark-PR_7326.patch
+Patch19:		scap-security-guide-0.1.58-add_RHEL_08_020240-PR_7330.patch
+Patch20:		scap-security-guide-0.1.58-audit_rhel8_stig-PR_6910.patch
+Patch21:		scap-security-guide-0.1.58-bios_enable_execution_restrictions_srg-PR_7284.patch
+Patch22:		scap-security-guide-0.1.58-update_stig_references_for_servives_rhel8_v1r3-PR_7299.patch
+Patch23:		scap-security-guide-0.1.58-RHEL_08_040286-PR_7354.patch
+Patch24:		scap-security-guide-0.1.58-RHEL_08_030650-PR_7283.patch
+Patch25:		scap-security-guide-0.1.58-remove_RHEL_08_040162-PR_7369.patch
+Patch26:		scap-security-guide-0.1.58-fix_STIG_references-PR_7371.patch
+Patch27:		scap-security-guide-0.1.58-sshd_directory_config-PR_6926.patch
+Patch28:		scap-security-guide-0.1.58-RHEL_08_030720-PR_7288.patch
+Patch29:		scap-security-guide-0.1.58-RHEL_08_020320-PR_7303.patch
+Patch30:		scap-security-guide-0.1.58-fix_missing_srgs-PR_7362.patch
+Patch31:		scap-security-guide-0.1.58-update_rhel7_stig-PR_7217.patch
+Patch32:		scap-security-guide-0.1.58-RHEL_08_010001-PR_7344.patch
+Patch33:		scap-security-guide-0.1.58-RHEL_08_030730-PR_7323.patch
+Patch34:		scap-security-guide-0.1.58-update_stig_gui_rhel7_version-PR_7340.patch
+Patch35:		scap-security-guide-0.1.58-ansible_missing_metadata-PR_7357.patch
+Patch36:		scap-security-guide-0.1.58-ensure_test_helper_scripts_executable-PR_7302.patch
+Patch37:		scap-security-guide-0.1.58-update_stig_overlay-PR_7287.patch
+Patch38:		scap-security-guide-0.1.58-update_stig_mapping_table-PR_7327.patch
+Patch39:		scap-security-guide-0.1.58-update_stig_references-PR_7366.patch
+Patch40:		scap-security-guide-0.1.58-fix_stig_overlay_python2-PR_7317.patch
+Patch41:		scap-security-guide-0.1.58-group_audit_syscalls-PR_7329.patch
+Patch42:		scap-security-guide-0.1.58-rhel8_cis_identifier_update_1-PR_7356.patch
+Patch43:		scap-security-guide-0.1.58-audit_privileged_rhel_cis-PR_7353.patch
+Patch44:		scap-security-guide-0.1.58-cis_rhel7_updates-PR_7384.patch
+Patch45:		scap-security-guide-0.1.58-fix_handling_of_variables_in_levels-PR_7226.patch
+Patch46:		scap-security-guide-0.1.58-rhel_modular_cis-PR_6976.patch
+Patch47:		scap-security-guide-0.1.58-rhel7_cis_kickstarts-PR_7382.patch
+Patch48:		scap-security-guide-0.1.58-rhel8_cis_kickstarts-PR_7383.patch
+Patch49:		scap-security-guide-0.1.58-ism_ks-PR_7392.patch
+Patch50:		scap-security-guide-0.1.58-fix_rhel7_links-PR_7409.patch
+Patch51:		scap-security-guide-0.1.58-fix_audit_file_permissions-PR_7440.patch
+Patch52:		scap-security-guide-0.1.58-mark_rule_as_machine_only-PR_7442.patch
+Patch53:		scap-security-guide-0.1.58-fix_rhel7_doc_link-PR_7443.patch
+Patch54:		scap-security-guide-0.1.58-disable_ctrlaltdel_reboot_fix_test_scenario-PR_7444.patch
+Patch55:		scap-security-guide-0.1.58-fix_cis_value_selector-PR_7452.patch
+Patch56:		scap-security-guide-0.1.58-ism_usb_hid-PR_7493.patch
+Patch57:		scap-security-guide-0.1.58-docs_controls_new_status_key-PR_7497.patch
+Patch58:		scap-security-guide-0.1.58-controls_new_status_key-PR_7506.patch
+Patch59:		scap-security-guide-0.1.59-remove_disable_prelink_from_rhel7_CIS-PR_7621.patch
+Patch60:		scap-security-guide-0.1.59-CIS_login_banner-PR_7624.patch
+Patch61:		scap-security-guide-0.1.59-new_rule_group_unique_name-PR_7676.patch
+Patch62:		scap-security-guide-0.1.59-new_rule_sshd_enable_pam-PR_7602.patch
+Patch63:		scap-security-guide-0.1.59-CIS_add_sshd_enable_pam-PR_7677.patch
+Patch64:		scap-security-guide-0.1.59-new_rule_sshd_set_login_grace_time-PR_7678.patch
+Patch65:		scap-security-guide-0.1.59-remove_stigid_sysctl_net_ipv4_tcp_invalid_ratelimit-PR_7674.patch
+Patch66:		scap-security-guide-0.1.58-add_some_rules_to_rhel7_stig-PR_7484.patch
+Patch67:		scap-security-guide-0.1.58-postfix_notapplicable-PR_7471.patch
+Patch68:		scap-security-guide-0.1.58-rhel7_stig_add_two_grub_rules-PR_7438.patch
+Patch69:		scap-security-guide-0.1.58-remove_stigid_audit_rules_privileged_commands_sudoedit-PR_7372.patch
+Patch70:		scap-security-guide-0.1.59-stig_rhel7_remove_package_MFEhiplsm_installed-PR_7710.patch
+Patch71:		scap-security-guide-0.1.59-return_rule_package_rsyslog-gnutls_installed-PR_7731.patch
+Patch72:		scap-security-guide-0.1.59-rhel7_add_rsyslog_tls_rules-PR_7733.patch
+Patch73:		scap-security-guide-0.1.59-fix_auditd_overflow_action.patch
+Patch74:		scap-security-guide-0.1.59-rhel_selinux_doc-PR_7724.patch
+Patch75:		scap-security-guide-0.1.59-sshd_priv_keys_600-PR_7742.patch
+Patch76:		scap-security-guide-0.1.59-stig_v3_r5_update-PR_7804.patch
 
 BuildArch:	noarch
 
@@ -103,53 +130,7 @@ The %{name}-rule-playbooks package contains individual ansible playbooks per rul
 %endif
 
 %prep
-%setup -q -n %{name}-%{version} -b 1
-%patch0 -p1
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
-%patch10 -p1
-%patch11 -p1
-%patch12 -p1
-%patch13 -p1
-%patch14 -p1
-%patch15 -p1
-%patch16 -p1
-%patch17 -p1
-%patch18 -p1
-%patch19 -p1
-%patch20 -p1
-%patch21 -p1
-%patch23 -p1
-%patch24 -p1
-%patch25 -p1
-%patch26 -p1
-%patch27 -p1
-%patch28 -p1
-%patch29 -p1
-%patch30 -p1
-%patch31 -p1
-%patch32 -p1
-%patch33 -p1
-%patch34 -p1
-%patch35 -p1
-%patch36 -p1
-%patch37 -p1
-%patch38 -p1
-%patch39 -p1
-%patch40 -p1
-%patch41 -p1
-%patch42 -p1
-%patch43 -p1
-%patch44 -p1
-%patch45 -p1
-%patch46 -p1
+%autosetup -p1 -b1
 
 # Workaround to remove Python byte cache files from the upstream sources
 # See https://github.com/ComplianceAsCode/content/issues/4042
@@ -214,6 +195,20 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{_builddir}/%{name}-%{versio
 %endif
 
 %changelog
+* Tue Nov 02 2021 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-4
+- Update RHEL7 DISA STIG profile to v3r5 (RHBZ#1996678)
+
+* Thu Oct 21 2021 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-3
+- Fix broken SELinux documentation links (RHBZ#1996678)
+
+* Wed Oct 20 2021 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-2
+- Fix auditd_overflow_action configuration path for RHEL7 (RHBZ#1996678)
+
+* Thu Oct 7 2021 Jan Černý <jcerny@redhat.com> - 0.1.57-1
+- Rebase to the 0.1.57 upstream release
+- Update RHEL7 DISA STIG profile to v3r4 (RHBZ#1996678)
+- Split CIS profile (RHBZ#1953787)
+
 * Wed Jun 30 2021 Vojtech Polasek <vpolasek@redhat.com> - 0.1.54-7
 - Generate HTML STIG reference tables also for stig_gui profile (RHBZ#1958789)
 

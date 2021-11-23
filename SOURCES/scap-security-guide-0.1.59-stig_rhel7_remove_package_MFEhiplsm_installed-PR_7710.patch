@@ -1,0 +1,36 @@
+From dd6950fdf6583032685ab8a243541d29a884a832 Mon Sep 17 00:00:00 2001
+From: Vojtech Polasek <vpolasek@redhat.com>
+Date: Thu, 7 Oct 2021 16:26:50 +0200
+Subject: [PATCH] the requirement checks for a different package now
+
+remove rule from the profile and stigid
+---
+ .../mcafee_hbss_software/package_MFEhiplsm_installed/rule.yml    | 1 -
+ products/rhel7/profiles/stig.profile                             | 1 -
+ 2 files changed, 2 deletions(-)
+
+diff --git a/linux_os/guide/system/software/integrity/endpoint_security_software/mcafee_security_software/mcafee_hbss_software/package_MFEhiplsm_installed/rule.yml b/linux_os/guide/system/software/integrity/endpoint_security_software/mcafee_security_software/mcafee_hbss_software/package_MFEhiplsm_installed/rule.yml
+index 86ccff0fe15..5a4e3974e3d 100644
+--- a/linux_os/guide/system/software/integrity/endpoint_security_software/mcafee_security_software/mcafee_hbss_software/package_MFEhiplsm_installed/rule.yml
++++ b/linux_os/guide/system/software/integrity/endpoint_security_software/mcafee_security_software/mcafee_hbss_software/package_MFEhiplsm_installed/rule.yml
+@@ -30,7 +30,6 @@ references:
+     pcidss: Req-11.4
+     srg: SRG-OS-000191-GPOS-00080,SRG-OS-000196,SRG-OS-000480-GPOS-00227
+     stigid@ol7: OL07-00-020019
+-    stigid@rhel7: RHEL-07-020019
+     stigid@sle12: SLES-12-010599
+
+ ocil_clause: 'the HBSS HIPS module is not installed'
+
+diff --git a/products/rhel7/profiles/stig.profile b/products/rhel7/profiles/stig.profile
+index 5c2ae21326f..a7b8f003b65 100644
+--- a/products/rhel7/profiles/stig.profile
++++ b/products/rhel7/profiles/stig.profile
+@@ -316,7 +316,6 @@ selections:
+     - mount_option_dev_shm_noexec
+     - mount_option_dev_shm_nosuid
+     - audit_rules_privileged_commands_mount
+-    - package_MFEhiplsm_installed
+     - file_ownership_var_log_audit
+     - file_permissions_var_log_audit
+     - sysctl_net_ipv4_conf_all_rp_filter
