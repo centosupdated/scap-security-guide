@@ -2,10 +2,11 @@
 %global _static_rhel6_content %{name}-0.1.52-2.el7_9-rhel6
 # https://fedoraproject.org/wiki/Changes/CMake_to_do_out-of-source_builds
 %global _vpath_builddir build
+%global _default_patch_fuzz 2
 
 Name:		scap-security-guide
 Version:	0.1.60
-Release:	1%{?dist}
+Release:	3%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 License:	BSD-3-Clause
 Group:		Applications/System
@@ -18,6 +19,45 @@ BuildArch:	noarch
 
 # Patch allows only OSPP, PCI-DSS, E8 and STIG profiles in RHEL8 datastream
 Patch0:		disable-not-in-good-shape-profiles.patch
+Patch1:		scap-security-guide-0.1.61-file_groupowner-PR_7791.patch
+Patch2:		scap-security-guide-0.1.61-file_owner-PR_7789.patch
+Patch3:		scap-security-guide-0.1.61-file_permissions-PR_7788.patch
+Patch4:		scap-security-guide-0.1.61-update_RHEL_08_010287-PR_8051.patch
+Patch5:		scap-security-guide-0.1.61-add_RHEL_08_010331-PR_8055.patch
+Patch6:		scap-security-guide-0.1.61-rhel8_stig_v1r5-PR_8050.patch
+Patch7:		scap-security-guide-0.1.61-RC_277_245-PR_8069.patch
+Patch8:		scap-security-guide-0.1.61-RC_248_249-PR_8071.patch
+Patch9:		scap-security-guide-0.1.61-RC_251-PR_8072.patch
+Patch10:		scap-security-guide-0.1.61-RC_246_250-PR_8070.patch
+Patch11:		scap-security-guide-0.1.61-RC_247-PR_8114.patch
+Patch12:		scap-security-guide-0.1.61-RC_254-PR_8113.patch
+Patch13:		scap-security-guide-0.1.61-RC_253-PR_8111.patch
+Patch14:		scap-security-guide-0.1.61-RC_255-PR_8112.patch
+Patch15:		scap-security-guide-0.1.61-add_RHEL_08_010359-PR_8131.patch
+Patch16:		scap-security-guide-0.1.61-RC_244-PR_8133.patch
+Patch17:		scap-security-guide-0.1.61-update_RHEL_STIG-PR_8130.patch
+Patch18:		scap-security-guide-0.1.61-update_RHEL_08_STIG-PR_8139.patch
+Patch19:		scap-security-guide-0.1.61-remove_RHEL_08_010560-PR_8145.patch
+Patch20:		scap-security-guide-0.1.61-add_RHEL_08_040321-PR_8169.patch
+Patch21:		scap-security-guide-0.1.61-add_RHEL_08_020221-PR_8173.patch
+Patch22:		scap-security-guide-0.1.61-update_RHEL_08_040320-PR_8170.patch
+Patch23:		scap-security-guide-0.1.61-rhel8_stig_audit_rules-PR_8174.patch
+Patch24:		scap-security-guide-0.1.61-update_RHEL_08_010030-PR_8183.patch
+Patch25:		scap-security-guide-0.1.61-selinux_state_rhel8_anssi_enhanced-PR_8182.patch
+Patch26:		scap-security-guide-0.1.61-update_accounts_password_template-PR_8164.patch
+Patch27:		scap-security-guide-0.1.61-update_RHEL_08_010383-PR_8138.patch
+Patch28:		scap-security-guide-0.1.61-remove_client_alive_max-PR_8197.patch
+Patch29:		scap-security-guide-0.1.61-pwquality-PR_8185.patch
+Patch30:		scap-security-guide-0.1.61-update_RHEL_08_020041-PR_8146.patch
+Patch31:		scap-security-guide-0.1.61-rhel86_ospp_fix_audit_ospp_general-PR_8152.patch
+Patch32:		scap-security-guide-0.1.61-chrony_maxpoll-PR_8187.patch
+Patch33:		scap-security-guide-0.1.61-add_missing_srgs-PR_8218.patch
+Patch34:		scap-security-guide-0.1.61-sudoers_timestamp_timeout-PR_8220.patch
+Patch35:		scap-security-guide-0.1.61-rhel9_ospp_remove_kernel_rules-PR_8092.patch
+Patch36:		scap-security-guide-0.1.61-grub2_rule_desc_update-PR_8184.patch
+Patch37:		scap-security-guide-0.1.61-grub2_template_fix-PR_8180.patch
+Patch38:		scap-security-guide-0.1.61-rear_not_applicable_aarch64-PR_8221.patch
+Patch39:		scap-security-guide-0.1.61-add_RHEL_08_0103789_include_sudoers-PR_8196.patch
 
 BuildRequires:	libxslt
 BuildRequires:	expat
@@ -122,6 +162,19 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 %endif
 
 %changelog
+* Mon Feb 14 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.60-3
+- Update sudoers rules in RHEL8 STIG V1R5 (RHBZ#2049555)
+- Add missing SRG references in RHEL8 STIG V1R5 rules (RHBZ#2049555)
+- Update chronyd_or_ntpd_set_maxpoll to disregard server and poll directives (RHBZ#2026301)
+- Fix GRUB2 rule template to configure the module correctly on RHEL8 (RHBZ#2030966)
+- Update GRUB2 rule descriptions (RHBZ#2014485)
+- Make package_rear_installed not applicable on AARCH64 (RHBZ#2014485)
+
+* Fri Feb 11 2022 Watson Sato <wsato@redhat.com> - 0.1.60-2
+- Update RHEL8 STIG profile to V1R5 (RHBZ#2049555)
+- Align audit rules for OSPP profile (RHBZ#2000264)
+- Fix rule selection in ANSSI Enhanced profile (RHBZ#2053587)
+
 * Thu Jan 27 2022 Watson Sato <wsato@redhat.com> - 0.1.60-1
 - Rebase to a new upstream release (RHBZ#2014485)
 
