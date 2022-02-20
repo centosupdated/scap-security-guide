@@ -6,7 +6,7 @@
 
 Name:		scap-security-guide
 Version:	0.1.60
-Release:	3%{?dist}
+Release:	4%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 License:	BSD-3-Clause
 Group:		Applications/System
@@ -58,6 +58,8 @@ Patch36:		scap-security-guide-0.1.61-grub2_rule_desc_update-PR_8184.patch
 Patch37:		scap-security-guide-0.1.61-grub2_template_fix-PR_8180.patch
 Patch38:		scap-security-guide-0.1.61-rear_not_applicable_aarch64-PR_8221.patch
 Patch39:		scap-security-guide-0.1.61-add_RHEL_08_0103789_include_sudoers-PR_8196.patch
+Patch40:		scap-security-guide-0.1.61-fix-ansible-service-disabled-task-PR_8226.patch
+Patch41:		scap-security-guide-0.1.61-dont-remove-krb5-workstation-on-ovirt-PR_8233.patch
 
 BuildRequires:	libxslt
 BuildRequires:	expat
@@ -162,6 +164,10 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 %endif
 
 %changelog
+* Wed Feb 16 2022 Watson Sato <wsato@redhat.com> - 0.1.60-4
+- Fix Ansible service disabled tasks (RHBZ#2014485)
+- Set rule package_krb5-workstation_removed as not applicable on RHV (RHBZ#2055149)
+
 * Mon Feb 14 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.60-3
 - Update sudoers rules in RHEL8 STIG V1R5 (RHBZ#2049555)
 - Add missing SRG references in RHEL8 STIG V1R5 rules (RHBZ#2049555)
