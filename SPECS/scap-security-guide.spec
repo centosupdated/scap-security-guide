@@ -6,7 +6,7 @@
 
 Name:		scap-security-guide
 Version:	0.1.60
-Release:	4%{?dist}
+Release:	7%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 License:	BSD-3-Clause
 Group:		Applications/System
@@ -60,6 +60,11 @@ Patch38:		scap-security-guide-0.1.61-rear_not_applicable_aarch64-PR_8221.patch
 Patch39:		scap-security-guide-0.1.61-add_RHEL_08_0103789_include_sudoers-PR_8196.patch
 Patch40:		scap-security-guide-0.1.61-fix-ansible-service-disabled-task-PR_8226.patch
 Patch41:		scap-security-guide-0.1.61-dont-remove-krb5-workstation-on-ovirt-PR_8233.patch
+Patch42:		scap-security-guide-0.1.61-remove_tmux_process_running_check-PR_8246.patch
+Patch43:		scap-security-guide-0.1.61-fix_bug_in_delta_tailering_script-PR_8245.patch
+Patch44:		scap-security-guide-0.1.61-fix_enable_fips_mode-PR_8255.patch
+Patch45:		scap-security-guide-0.1.61-delta_tailoring_fix-PR_8262.patch
+Patch46:		scap-security-guide-0.1.61-resize-anssi-kickstart-partitions-PR_8261.patch
 
 BuildRequires:	libxslt
 BuildRequires:	expat
@@ -164,6 +169,17 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 %endif
 
 %changelog
+* Thu Feb 24 2022 Watson Sato <wsato@redhat.com> - 0.1.60-7
+- Resize ANSSI kickstart partitions to accommodate GUI installs (RHBZ#2058033)
+
+* Wed Feb 23 2022 Matthew Burket <mburket@redhat.com> - 0.1.60-6
+- Fix another issue with getting STIG items in create_scap_delta_tailoring.py (RHBZ#2014485)
+
+* Mon Feb 21 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.60-5
+- Remove tmux process runinng check in configure_bashrc_exec_tmux (RHBZ#2055860)
+- Fix issue with getting STIG items in create_scap_delta_tailoring.py (RHBZ#2014485)
+- Update rule enable_fips_mode to check only for technical state (RHBZ#2014485)
+
 * Wed Feb 16 2022 Watson Sato <wsato@redhat.com> - 0.1.60-4
 - Fix Ansible service disabled tasks (RHBZ#2014485)
 - Set rule package_krb5-workstation_removed as not applicable on RHV (RHBZ#2055149)
