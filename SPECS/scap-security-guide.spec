@@ -7,7 +7,7 @@
 
 Name:		scap-security-guide
 Version:	0.1.57
-Release:	4%{?dist}
+Release:	6%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 
 Group:		System Environment/Base
@@ -93,6 +93,14 @@ Patch73:		scap-security-guide-0.1.59-fix_auditd_overflow_action.patch
 Patch74:		scap-security-guide-0.1.59-rhel_selinux_doc-PR_7724.patch
 Patch75:		scap-security-guide-0.1.59-sshd_priv_keys_600-PR_7742.patch
 Patch76:		scap-security-guide-0.1.59-stig_v3_r5_update-PR_7804.patch
+Patch77:		scap-security-guide-0.1.61-rhel8_stig_v1r5-PR_8050.patch
+Patch78:		scap-security-guide-0.1.61-update_RHEL_07_STIG-PR_8140.patch
+Patch79:		scap-security-guide-0.1.61-update_accounts_password_template-PR_8164.patch
+Patch80:		scap-security-guide-0.1.61-update_RHEL_08_010383-PR_8138.patch
+Patch81:		scap-security-guide-0.1.61-update_RHEL_08_010385-PR_8220.patch
+Patch82:		scap-security-guide-0.1.61-add_RHEL_08_0103789_include_sudoers-PR_8196.patch
+Patch83:		scap-security-guide-0.1.61-update_RHEL7_STIG-PR_8225.patch
+Patch84:		add-include-remediation-back-to-sudo_require_reauthentication.patch
 
 BuildArch:	noarch
 
@@ -195,6 +203,12 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{_builddir}/%{name}-%{versio
 %endif
 
 %changelog
+* Fri Feb 25 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-6
+- Fix bash remediation of sudo_require_reauthentication (RHBZ#2049532)
+
+* Thu Feb 17 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-5
+- Update RHEL7 DISA STIG profile to v3r6 (RHBZ#2049532)
+
 * Tue Nov 02 2021 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-4
 - Update RHEL7 DISA STIG profile to v3r5 (RHBZ#1996678)
 
