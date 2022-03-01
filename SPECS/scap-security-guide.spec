@@ -2,30 +2,64 @@
 # For more details see:
 # https://fedoraproject.org/wiki/Changes/CMake_to_do_out-of-source_builds
 %global _vpath_builddir build
+%global _default_patch_fuzz 2
 
 Name:		scap-security-guide
-Version:	0.1.57
-Release:	5%{?dist}
+Version:	0.1.60
+Release:	4%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 License:	BSD-3-Clause
 URL:		https://github.com/ComplianceAsCode/content/
 Source0:	https://github.com/ComplianceAsCode/content/releases/download/v%{version}/scap-security-guide-%{version}.tar.bz2
 BuildArch:	noarch
 
-Patch0:		scap-security-guide-0.1.58-fix_service_disabled-PR_7296.patch
-Patch1:		scap-security-guide-0.1.58-sshd_directory-PR_6926.patch
-Patch2:		scap-security-guide-0.1.58-sshd_config_basename-PR_7410.patch
-Patch3:		scap-security-guide-0.1.58-various_fixes-PR_7335.patch
-Patch4:		scap-security-guide-0.1.58-dont_remove_all_whitespace-PR_7393.patch
-Patch5:		scap-security-guide-0.1.58-fix_gpgkey-PR_7321.patch
-Patch6:		scap-security-guide-0.1.58-s390x_arch-PR_7385.patch
-Patch7:		scap-security-guide-0.1.58-ism_ks-PR_7392.patch
-Patch8:		scap-security-guide-0.1.58-cis_def-PR_6976.patch
-Patch9:		scap-security-guide-0.1.58-rhel9_cis_crypto_policy_default-PR_7452.patch
-Patch10:		scap-security-guide-0.1.58-fix_broken_link-PR_7409.patch
-Patch11:		scap-security-guide-0.1.58-cis_build_system_fix-PR_7226.patch
-Patch12:		scap-security-guide-0.1.58-rhel9_cis-PR_7415.patch
-Patch13:		scap-security-guide-0.1.58-zipl_remediation_applicability-PR_7458.patch
+# Patch allows only OSPP, PCI-DSS, E8 and STIG profiles in RHEL8 datastream
+Patch0:		scap-security-guide-0.1.61-file_groupowner-PR_7791.patch
+Patch1:		scap-security-guide-0.1.61-file_owner-PR_7789.patch
+Patch2:		scap-security-guide-0.1.61-file_permissions-PR_7788.patch
+Patch3:		scap-security-guide-0.1.61-update_RHEL_08_010287-PR_8051.patch
+Patch4:		scap-security-guide-0.1.61-add_RHEL_08_010331-PR_8055.patch
+Patch5:		scap-security-guide-0.1.61-rhel8_stig_v1r5-PR_8050.patch
+Patch6:		scap-security-guide-0.1.61-RC_277_245-PR_8069.patch
+Patch7:		scap-security-guide-0.1.61-RC_248_249-PR_8071.patch
+Patch8:		scap-security-guide-0.1.61-RC_251-PR_8072.patch
+Patch9:		scap-security-guide-0.1.61-RC_246_250-PR_8070.patch
+Patch10:	scap-security-guide-0.1.61-RC_247-PR_8114.patch
+Patch11:	scap-security-guide-0.1.61-RC_254-PR_8113.patch
+Patch12:	scap-security-guide-0.1.61-RC_253-PR_8111.patch
+Patch13:	scap-security-guide-0.1.61-RC_255-PR_8112.patch
+Patch14:	scap-security-guide-0.1.61-add_RHEL_08_010359-PR_8131.patch
+Patch15:	scap-security-guide-0.1.61-RC_244-PR_8133.patch
+Patch16:	scap-security-guide-0.1.61-update_RHEL_STIG-PR_8130.patch
+Patch17:	scap-security-guide-0.1.61-update_RHEL_08_STIG-PR_8139.patch
+Patch18:	scap-security-guide-0.1.61-remove_RHEL_08_010560-PR_8145.patch
+Patch19:	scap-security-guide-0.1.61-add_RHEL_08_040321-PR_8169.patch
+Patch20:	scap-security-guide-0.1.61-add_RHEL_08_020221-PR_8173.patch
+Patch21:	scap-security-guide-0.1.61-update_RHEL_08_040320-PR_8170.patch
+Patch22:	scap-security-guide-0.1.61-rhel8_stig_audit_rules-PR_8174.patch
+Patch23:	scap-security-guide-0.1.61-update_RHEL_08_010030-PR_8183.patch
+Patch24:	scap-security-guide-0.1.61-selinux_state_rhel8_anssi_enhanced-PR_8182.patch
+Patch25:	scap-security-guide-0.1.61-update_accounts_password_template-PR_8164.patch
+Patch26:	scap-security-guide-0.1.61-update_RHEL_08_010383-PR_8138.patch
+Patch27:	scap-security-guide-0.1.61-remove_client_alive_max-PR_8197.patch
+Patch28:	scap-security-guide-0.1.61-pwquality-PR_8185.patch
+Patch29:	scap-security-guide-0.1.61-update_RHEL_08_020041-PR_8146.patch
+Patch30:	scap-security-guide-0.1.61-rhel86_ospp_fix_audit_ospp_general-PR_8152.patch
+Patch31:	scap-security-guide-0.1.61-ospp-remove-kernel-disable-rules-PR_8093.patch
+Patch32:	scap-security-guide-0.1.61-ospp-boot-parametersb-PR_8092.patch
+Patch33:	scap-security-guide-0.1.61-ospp-audit.conf-rules-PR_8188.patch
+Patch34:	scap-security-guide-0.1.61-distributed-sshd-rekeylimit-PR_8148.patch
+Patch35:	scap-security-guide-0.1.61-supported-rhel9-PR_8202.patch
+Patch36:	scap-security-guide-0.1.61-chrony_maxpoll-PR_8187.patch
+Patch37:	scap-security-guide-0.1.61-add_missing_srgs-PR_8218.patch
+Patch38:	scap-security-guide-0.1.61-sudoers_timestamp_timeout-PR_8220.patch
+Patch39:	scap-security-guide-0.1.61-grub2_rule_desc_update-PR_8184.patch
+Patch40:	scap-security-guide-0.1.61-grub2_template_fix-PR_8180.patch
+Patch41:	scap-security-guide-0.1.61-rear_not_applicable_aarch64-PR_8221.patch
+Patch42:	scap-security-guide-0.1.61-add_RHEL_08_0103789_include_sudoers-PR_8196.patch
+Patch43:	scap-security-guide-0.1.61-fix-ansible-service-disabled-task-PR_8226.patch
+Patch44:	scap-security-guide-0.1.61-update-ospp-description-PR_8232.patch
+Patch45:	scap-security-guide-0.1.61-add-rule-page_alloc_shuffle_argument-PR_8234.patch
 
 BuildRequires:	libxslt
 BuildRequires:	expat
@@ -112,6 +146,34 @@ rm %{buildroot}/%{_docdir}/%{name}/Contributors.md
 %endif
 
 %changelog
+* Tue Feb 15 2022 Watson Sato <wsato@redhat.com> - 0.1.60-4
+- Fix Ansible service disabled tasks (RHBZ#2014561)
+- Update description of OSPP profile (RHBZ#2045386)
+- Add page_aloc.shuffle rules for OSPP profile (RHBZ#2055118)
+
+* Mon Feb 14 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.60-3
+- Update sudoers rules in RHEL8 STIG V1R5 (RHBZ#2045403)
+- Add missing SRG references in RHEL8 STIG V1R5 rules (RHBZ#2045403)
+- Update chronyd_or_ntpd_set_maxpoll to disregard server and poll directives (RHBZ#2045403)
+- Fix GRUB2 rule template to configure the module correctly on RHEL8 (RHBZ#2014561)
+- Update GRUB2 rule descriptions (RHBZ#2020623)
+- Make package_rear_installed not applicable on AARCH64 (RHBZ#2014561)
+
+* Fri Feb 11 2022 Watson Sato <wsato@redhat.com> - 0.1.60-2
+- Update OSPP profile (RHBZ#2016038, RHBZ#2043036, RHBZ#2020670, RHBZ#2046289)
+
+* Thu Jan 27 2022 Watson Sato <wsato@redhat.com> - 0.1.60-1
+- Rebase to a new upstream release (RHBZ#2014561)
+
+* Wed Dec 08 2021 Gabriel Becker <ggasparb@redhat.com> - 0.1.59-1
+- Rebase to a new upstream release (RHBZ#2014561)
+- Enable Centos Stream 9 content (RHBZ#2021284)
+
+* Fri Oct 15 2021 Matej Tyc <matyc@redhat.com> - 0.1.58-1
+- Rebase to a new upstream release (RHBZ#2014561)
+- Disable profiles that we disable in RHEL8
+- Add a VM wait handling to fix issues with tests.
+
 * Wed Aug 25 2021 Matej Tyc <matyc@redhat.com> - 0.1.57-5
 - Fix remediations applicability of zipl rules
   Resolves: rhbz#1996847
