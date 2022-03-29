@@ -1,23 +1,15 @@
-diff --git a/rhel8/CMakeLists.txt b/rhel8/CMakeLists.txt
-index d61689c97..5e444a101 100644
+diff --git a/products/rhel8/CMakeLists.txt b/products/rhel8/CMakeLists.txt
+index 5258591c7f..cc4b9c5720 100644
 --- a/products/rhel8/CMakeLists.txt
 +++ b/products/rhel8/CMakeLists.txt
-@@ -14,15 +14,9 @@ ssg_build_html_table_by_ref(${PRODUCT} "cis")
- ssg_build_html_table_by_ref(${PRODUCT} "pcidss")
- ssg_build_html_table_by_ref(${PRODUCT} "anssi")
+@@ -11,7 +11,6 @@ ssg_build_product(${PRODUCT})
+ ssg_build_html_ref_tables("${PRODUCT}" "table-${PRODUCT}-{ref_id}refs" "anssi;cis;cui;nist;pcidss")
  
--ssg_build_html_nistrefs_table(${PRODUCT} "standard")
- ssg_build_html_nistrefs_table(${PRODUCT} "ospp")
- ssg_build_html_nistrefs_table(${PRODUCT} "stig")
+ ssg_build_html_profile_table("table-${PRODUCT}-nistrefs-ospp" "${PRODUCT}" "ospp" "nist")
+-ssg_build_html_profile_table("table-${PRODUCT}-nistrefs-standard" "${PRODUCT}" "standard" "nist")
+ ssg_build_html_profile_table("table-${PRODUCT}-nistrefs-stig" "${PRODUCT}" "stig" "nist")
  
--ssg_build_html_anssirefs_table(${PRODUCT} "bp28_minimal")
--ssg_build_html_anssirefs_table(${PRODUCT} "bp28_intermediary")
--ssg_build_html_anssirefs_table(${PRODUCT} "bp28_enhanced")
--ssg_build_html_anssirefs_table(${PRODUCT} "bp28_high")
--
- ssg_build_html_cce_table(${PRODUCT})
- 
- ssg_build_html_srgmap_tables(${PRODUCT} "stig" ${DISA_SRG_TYPE})
+ ssg_build_html_profile_table("table-${PRODUCT}-anssirefs-bp28_minimal" "${PRODUCT}" "anssi_bp28_minimal" "anssi")
 diff --git a/products/rhel8/profiles/cjis.profile b/rhel8/profiles/cjis.profile
 index 035d2705b..c6475f33e 100644
 --- a/products/rhel8/profiles/cjis.profile
