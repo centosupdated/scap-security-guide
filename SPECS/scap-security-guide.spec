@@ -6,7 +6,7 @@
 
 Name:		scap-security-guide
 Version:	0.1.60
-Release:	4%{?dist}
+Release:	5%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 License:	BSD-3-Clause
 URL:		https://github.com/ComplianceAsCode/content/
@@ -60,6 +60,9 @@ Patch42:	scap-security-guide-0.1.61-add_RHEL_08_0103789_include_sudoers-PR_8196.
 Patch43:	scap-security-guide-0.1.61-fix-ansible-service-disabled-task-PR_8226.patch
 Patch44:	scap-security-guide-0.1.61-update-ospp-description-PR_8232.patch
 Patch45:	scap-security-guide-0.1.61-add-rule-page_alloc_shuffle_argument-PR_8234.patch
+Patch46:	scap-security-guide-0.1.61-remove_tmux_process_running_check-PR_8246.patch
+Patch47:	scap-security-guide-0.1.61-fix_bug_in_delta_tailering_script-PR_8245.patch
+Patch48:	scap-security-guide-0.1.61-fix_enable_fips_mode-PR_8255.patch
 
 BuildRequires:	libxslt
 BuildRequires:	expat
@@ -146,6 +149,11 @@ rm %{buildroot}/%{_docdir}/%{name}/Contributors.md
 %endif
 
 %changelog
+* Mon Feb 21 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.60-5
+- Remove tmux process runinng check in configure_bashrc_exec_tmux (RHBZ#2056847)
+- Fix issue with getting STIG items in create_scap_delta_tailoring.py (RHBZ#2014561)
+- Update rule enable_fips_mode to check only for technical state (RHBZ#2057457)
+
 * Tue Feb 15 2022 Watson Sato <wsato@redhat.com> - 0.1.60-4
 - Fix Ansible service disabled tasks (RHBZ#2014561)
 - Update description of OSPP profile (RHBZ#2045386)
