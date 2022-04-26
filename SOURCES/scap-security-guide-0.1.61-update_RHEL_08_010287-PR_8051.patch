@@ -1,0 +1,34 @@
+commit 35b2bc766287571aa1e826344730a41ae790c379
+Author: Gabriel Becker <ggasparb@redhat.com>
+Date:   Fri Feb 25 13:29:19 2022 +0100
+
+    Manual edited patch scap-security-guide-0.1.61-update_RHEL_08_010287-PR_8051.patch.
+
+diff --git a/linux_os/guide/system/software/integrity/crypto/configure_ssh_crypto_policy/rule.yml b/linux_os/guide/system/software/integrity/crypto/configure_ssh_crypto_policy/rule.yml
+index 729e478..caccb6c 100644
+--- a/linux_os/guide/system/software/integrity/crypto/configure_ssh_crypto_policy/rule.yml
++++ b/linux_os/guide/system/software/integrity/crypto/configure_ssh_crypto_policy/rule.yml
+@@ -28,7 +28,7 @@ references:
+     nerc-cip: CIP-003-3 R4.2,CIP-007-3 R5.1,CIP-007-3 R7.1
+     nist: AC-17(a),AC-17(2),CM-6(a),MA-4(6),SC-13
+     srg: SRG-OS-000250-GPOS-00093
+-    stigid@rhel8: RHEL-08-010020
++    stigid@rhel8: RHEL-08-010287
+ 
+ ocil_clause: 'the CRYPTO_POLICY variable is not set or is commented in the /etc/sysconfig/sshd'
+ 
+diff --git a/products/rhel8/profiles/stig.profile b/products/rhel8/profiles/stig.profile
+index 6b9d799..5d03125 100644
+--- a/products/rhel8/profiles/stig.profile
++++ b/products/rhel8/profiles/stig.profile
+@@ -189,9 +189,7 @@ selections:
+     # RHEL-08-010260
+     - file_groupowner_var_log
+ 
+-    # *** SHARED *** #
+-    # RHEL-08-010290 && RHEL-08-010291
+-    # *** SHARED *** #
++    # RHEL-08-010287
+     - configure_ssh_crypto_policy
+ 
+     # RHEL-08-010290

@@ -5,7 +5,7 @@
 
 Name:		scap-security-guide
 Version:	0.1.57
-Release:	5%{?dist}
+Release:	9%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 License:	BSD-3-Clause
 Group:		Applications/System
@@ -74,6 +74,49 @@ Patch53:		scap-security-guide-0.1.58-fix_rhel7_doc_link-PR_7443.patch
 Patch54:		scap-security-guide-0.1.58-disable_ctrlaltdel_reboot_fix_test_scenario-PR_7444.patch
 Patch55:		scap-security-guide-0.1.58-fix_cis_value_selector-PR_7452.patch
 Patch56:		scap-security-guide-0.1.58-ism_usb_hid-PR_7493.patch
+Patch57:		scap-security-guide-0.1.58-RHEL_08_010400-PR_7411.patch
+Patch58:		scap-security-guide-0.1.58-BZ_1942281-PR_7471.patch
+Patch59:		scap-security-guide-0.1.59-add_missing_stig_ids-PR_7597.patch
+Patch60:		scap-security-guide-0.1.59-fix_6844-PR_7673.patch
+Patch61:		scap-security-guide-0.1.59-fix_7333-PR_7692.patch
+Patch62:		scap-security-guide-0.1.59-sshd_priv_keys_600-PR_7742.patch
+Patch63:		scap-security-guide-0.1.59-BZ1884687-PR_7770.patch
+Patch64:		scap-security-guide-0.1.59-BZ1884687D-PR_7837.patch
+Patch65:		scap-security-guide-0.1.59-BZ1884687C-PR_7824.patch
+Patch66:		scap-security-guide-0.1.59-BZ1884687B-PR_7790.patch
+Patch67:		scap-security-guide-0.1.60-rhel8_stig_v1r4-PR_7930.patch
+Patch68:		scap-security-guide-0.1.60-sysctl_d_directories-PR_7999.patch
+Patch69:		scap-security-guide-0.1.60-rhel9_stig_grub-PR_7931.patch
+Patch70:		scap-security-guide-0.1.59-multifile_templates-PR_7405.patch
+Patch71:		scap-security-guide-0.1.61-file_groupowner-PR_7791.patch
+Patch72:		scap-security-guide-0.1.61-file_owner-PR_7789.patch
+Patch73:		scap-security-guide-0.1.61-file_permissions-PR_7788.patch
+Patch74:		scap-security-guide-0.1.61-update_RHEL_08_010287-PR_8051.patch
+Patch75:		scap-security-guide-0.1.61-add_RHEL_08_010331-PR_8055.patch
+Patch76:		scap-security-guide-0.1.61-rhel8_stig_v1r5-PR_8050.patch
+Patch77:		scap-security-guide-0.1.61-add_RHEL_08_010359-PR_8131.patch
+Patch78:		scap-security-guide-0.1.61-update_RHEL_STIG-PR_8130.patch
+Patch79:		scap-security-guide-0.1.61-update_RHEL_08_STIG-PR_8139.patch
+Patch80:		scap-security-guide-0.1.61-add_RHEL_08_040321-PR_8169.patch
+Patch81:		scap-security-guide-0.1.61-add_RHEL_08_020221-PR_8173.patch
+Patch82:		scap-security-guide-0.1.61-update_RHEL_08_040320-PR_8170.patch
+Patch83:		scap-security-guide-0.1.61-rhel8_stig_audit_rules-PR_8174.patch
+Patch84:		scap-security-guide-0.1.61-update_RHEL_08_010030-PR_8183.patch
+Patch85:		scap-security-guide-0.1.61-update_accounts_password_template-PR_8164.patch
+Patch86:		scap-security-guide-0.1.61-update_RHEL_08_010383-PR_8138.patch
+Patch87:		scap-security-guide-0.1.61-remove_client_alive_max-PR_8197.patch
+Patch88:		scap-security-guide-0.1.61-update_RHEL_08_020041-PR_8146.patch
+Patch89:		scap-security-guide-0.1.61-no_time_servers_chrony-PR_8187.patch
+Patch90:		scap-security-guide-0.1.61-update_RHEL_08_010385-PR_8220.patch
+Patch91:		scap-security-guide-0.1.61-add_RHEL_08_0103789_include_sudoers-PR_8196.patch
+Patch92:		scap-security-guide-0.1.61-remove_tmux_process_running_check-PR_8246.patch
+Patch93:		scap-security-guide-0.1.58-templated_tests-PR_7211.patch
+Patch94:		reorder-reference-in-alphabetical-order.patch
+Patch95:		scap-security-guide-0.1.59-fix_accounts_umask_interactive_users-PR_7898.patch
+Patch96:		scap-security-guide-0.1.58-fix_rsyslog_streamdriver_remediation_typos-PR_7570.patch
+Patch97:		scap-security-guide-0.1.59-rsyslog_encrypt_offload_fix_7741-PR_7755.patch
+Patch98:		scap-security-guide-0.1.58-ansible_disable_ctrlaltdel_reboot-PR_7571.patch
+Patch99:		scap-security-guide-0.1.60-address_pool_directives_maxpoll_rule-PR_7910.patch
 
 BuildRequires:	libxslt
 BuildRequires:	expat
@@ -177,6 +220,18 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 %endif
 
 %changelog
+* Thu Mar 24 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-9
+- Add missing updates to RHEL8 STIG profile version V1R5 (RHBZ#2059876)
+
+* Wed Mar 23 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-8
+- Add missing updates to RHEL8 STIG profile version V1R5 (RHBZ#2059876)
+
+* Mon Mar 21 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-7
+- Add missing updates to RHEL8 STIG profile version V1R5 (RHBZ#2059876)
+
+* Thu Feb 24 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-6
+- Update RHEL8 STIG profile to V1R5 (RHBZ#2059876)
+
 * Thu Sep 02 2021 Matej Tyc <matyc@redhat.com> - 0.1.57-5
 - Add USB HID rules to the ISM profile, so it is usable after the installation (RHBZ#1999423).
 

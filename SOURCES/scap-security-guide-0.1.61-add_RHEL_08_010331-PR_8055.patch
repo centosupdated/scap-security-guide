@@ -1,0 +1,155 @@
+commit 3c9a97de3a91b2a8fd85f13bb902e2529dd6fa67
+Author: Watson Sato <wsato@redhat.com>
+Date:   Fri Feb 25 13:51:41 2022 +0100
+
+    Manual edited patch scap-security-guide-0.1.61-add_RHEL_08_010331-PR_8055.patch.
+
+diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/ansible/shared.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/ansible/shared.yml
+index 8a28af0..02c69bd 100644
+--- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/ansible/shared.yml
++++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/ansible/shared.yml
+@@ -1,4 +1,4 @@
+-# platform = multi_platform_sle
++# platform = multi_platform_all
+ # reboot = false
+ # strategy = restrict
+ # complexity = high
+diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/rule.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/rule.yml
+index a0f5aeb..853f8ac 100644
+--- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/rule.yml
++++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/rule.yml
+@@ -31,6 +31,8 @@ rationale: |-
+     of initiating changes, including upgrades and modifications.
+ 
+ identifiers:
++    cce@rhel8: CCE-88692-9
++    cce@rhel9: CCE-88693-7
+     cce@sle12: CCE-83234-5
+     cce@sle15: CCE-85753-2
+ 
+@@ -40,6 +42,8 @@ references:
+     disa: CCI-001499
+     nerc-cip: CIP-003-3 R6
+     nist: CM-5,CM-5(6),CM-5(6).1
++    srg: SRG-OS-000259-GPOS-00100
++    stigid@rhel8: RHEL-08-010331
+     stigid@sle12: SLES-12-010872
+     stigid@sle15: SLES-15-010352
+     stigid@ubuntu2004: UBTU-20-010427
+diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/all_dirs_ok.pass.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/all_dirs_ok.pass.sh
+index af07846..6e957c3 100644
+--- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/all_dirs_ok.pass.sh
++++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/all_dirs_ok.pass.sh
+@@ -1,4 +1,4 @@
+-# platform = multi_platform_sle,multi_platform_ubuntu
++# platform = multi_platform_sle,multi_platform_ubuntu,multi_platform_rhel
+ DIRS="/lib /lib64 /usr/lib /usr/lib64"
+ for dirPath in $DIRS; do
+ 	find "$dirPath" -perm /022 -type d -exec chmod go-w '{}' \;
+diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/owner_only_writable_dir.pass.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/owner_only_writable_dir.pass.sh
+index d58616b..55ff9ce 100644
+--- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/owner_only_writable_dir.pass.sh
++++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/owner_only_writable_dir.pass.sh
+@@ -1,4 +1,4 @@
+-# platform = multi_platform_sle,multi_platform_ubuntu
++# platform = multi_platform_sle,multi_platform_ubuntu,multi_platform_rhel
+ DIRS="/lib /lib64 /usr/lib /usr/lib64"
+ for dirPath in $DIRS; do
+     chmod -R 755 "$dirPath"
+diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_lib.fail.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_lib.fail.sh
+index 98d18cd..c2b5b6b 100644
+--- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_lib.fail.sh
++++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_lib.fail.sh
+@@ -1,4 +1,4 @@
+-# platform = multi_platform_sle,multi_platform_ubuntu
++# platform = multi_platform_sle,multi_platform_ubuntu,multi_platform_rhel
+ DIRS="/lib /lib64"
+ for dirPath in $DIRS; do
+ 	mkdir -p "$dirPath/testme" && chmod 777  "$dirPath/testme"
+diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_usr_lib.fail.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_usr_lib.fail.sh
+index 6df6e2f..40e6c42 100644
+--- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_usr_lib.fail.sh
++++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_usr_lib.fail.sh
+@@ -1,4 +1,4 @@
+-# platform = multi_platform_sle,multi_platform_ubuntu
++# platform = multi_platform_sle,multi_platform_ubuntu,multi_platform_rhel
+ DIRS="/usr/lib /usr/lib64"
+ for dirPath in $DIRS; do
+ 	mkdir -p "$dirPath/testme" && chmod 777 "$dirPath/testme"
+diff --git a/products/rhel8/profiles/cjis.profile b/products/rhel8/profiles/cjis.profile
+index adeae4a..fab5f3f 100644
+--- a/products/rhel8/profiles/cjis.profile
++++ b/products/rhel8/profiles/cjis.profile
+@@ -77,6 +77,7 @@ selections:
+     - accounts_password_pam_difok
+     - accounts_max_concurrent_login_sessions
+     - set_password_hashing_algorithm_systemauth
++    - set_password_hashing_algorithm_passwordauth
+     - set_password_hashing_algorithm_logindefs
+     - set_password_hashing_algorithm_libuserconf
+     - file_owner_etc_shadow
+diff --git a/products/rhel8/profiles/stig.profile b/products/rhel8/profiles/stig.profile
+index 5d03125..d51e53a 100644
+--- a/products/rhel8/profiles/stig.profile
++++ b/products/rhel8/profiles/stig.profile
+@@ -224,6 +224,9 @@ selections:
+     # RHEL-08-010330
+     - file_permissions_library_dirs
+ 
++    # RHEL-08-010331
++    - dir_permissions_library_dirs
++
+     # RHEL-08-010340
+     - file_ownership_library_dirs
+ 
+diff --git a/products/rhel9/profiles/stig.profile b/products/rhel9/profiles/stig.profile
+index 9acb63a..b751a74 100644
+--- a/products/rhel9/profiles/stig.profile
++++ b/products/rhel9/profiles/stig.profile
+@@ -195,6 +195,9 @@ selections:
+     # RHEL-08-010330
+     - file_permissions_library_dirs
+ 
++    # RHEL-08-010331
++    - dir_permissions_library_dirs
++
+     # RHEL-08-010340
+     - file_ownership_library_dirs
+ 
+diff --git a/shared/references/cce-redhat-avail.txt b/shared/references/cce-redhat-avail.txt
+index 1b83798..fef5fd8 100644
+--- a/shared/references/cce-redhat-avail.txt
++++ b/shared/references/cce-redhat-avail.txt
+@@ -2758,8 +2758,6 @@ CCE-88688-7
+ CCE-88689-5
+ CCE-88690-3
+ CCE-88691-1
+-CCE-88692-9
+-CCE-88693-7
+ CCE-88694-5
+ CCE-88695-2
+ CCE-88696-0
+diff --git a/tests/data/profile_stability/rhel8/stig.profile b/tests/data/profile_stability/rhel8/stig.profile
+index e4f9dd8..3b4b43a 100644
+--- a/tests/data/profile_stability/rhel8/stig.profile
++++ b/tests/data/profile_stability/rhel8/stig.profile
+@@ -175,6 +175,7 @@ selections:
+ - dconf_gnome_screensaver_idle_delay
+ - dconf_gnome_screensaver_lock_enabled
+ - dir_group_ownership_library_dirs
++- dir_permissions_library_dirs
+ - dir_perms_world_writable_root_owned
+ - dir_perms_world_writable_sticky_bits
+ - directory_group_ownership_var_log_audit
+diff --git a/tests/data/profile_stability/rhel8/stig_gui.profile b/tests/data/profile_stability/rhel8/stig_gui.profile
+index d37d2ec..2e0e161 100644
+--- a/tests/data/profile_stability/rhel8/stig_gui.profile
++++ b/tests/data/profile_stability/rhel8/stig_gui.profile
+@@ -186,6 +186,7 @@ selections:
+ - dconf_gnome_screensaver_idle_delay
+ - dconf_gnome_screensaver_lock_enabled
+ - dir_group_ownership_library_dirs
++- dir_permissions_library_dirs
+ - dir_perms_world_writable_root_owned
+ - dir_perms_world_writable_sticky_bits
+ - directory_group_ownership_var_log_audit
