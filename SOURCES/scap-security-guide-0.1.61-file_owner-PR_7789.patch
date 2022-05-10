@@ -1,12 +1,6 @@
-commit 74bab352f4bb5b52beaf70c6f23f60d4af4f9518
-Author: Gabriel Becker <ggasparb@redhat.com>
-Date:   Thu Feb 24 18:42:09 2022 +0100
-
-    Manual edited scap-security-guide-0.1.61-file_owner-PR_7789.patch.
-
 diff --git a/linux_os/guide/system/auditing/auditd_configure_rules/file_ownership_audit_configuration/rule.yml b/linux_os/guide/system/auditing/auditd_configure_rules/file_ownership_audit_configuration/rule.yml
 new file mode 100644
-index 0000000..968ef33
+index 00000000000..968ef336148
 --- /dev/null
 +++ b/linux_os/guide/system/auditing/auditd_configure_rules/file_ownership_audit_configuration/rule.yml
 @@ -0,0 +1,39 @@
@@ -51,7 +45,7 @@ index 0000000..968ef33
 +        fileuid: '0'
 diff --git a/linux_os/guide/system/auditing/auditd_configure_rules/file_ownership_audit_configuration/tests/correct_owner.pass.sh b/linux_os/guide/system/auditing/auditd_configure_rules/file_ownership_audit_configuration/tests/correct_owner.pass.sh
 new file mode 100644
-index 0000000..4d67307
+index 00000000000..4d67307a1ef
 --- /dev/null
 +++ b/linux_os/guide/system/auditing/auditd_configure_rules/file_ownership_audit_configuration/tests/correct_owner.pass.sh
 @@ -0,0 +1,6 @@
@@ -63,7 +57,7 @@ index 0000000..4d67307
 +chown 0 -R /etc/audit/rules.d/
 diff --git a/linux_os/guide/system/auditing/auditd_configure_rules/file_ownership_audit_configuration/tests/incorrect_owner.fail.sh b/linux_os/guide/system/auditing/auditd_configure_rules/file_ownership_audit_configuration/tests/incorrect_owner.fail.sh
 new file mode 100644
-index 0000000..337074f
+index 00000000000..337074fab92
 --- /dev/null
 +++ b/linux_os/guide/system/auditing/auditd_configure_rules/file_ownership_audit_configuration/tests/incorrect_owner.fail.sh
 @@ -0,0 +1,7 @@
@@ -76,7 +70,7 @@ index 0000000..337074f
 +chown testuser_123 -R /etc/audit/rules.d/
 diff --git a/linux_os/guide/system/permissions/files/permissions_var_log_dir/file_owner_var_log_syslog/rule.yml b/linux_os/guide/system/permissions/files/permissions_var_log_dir/file_owner_var_log_syslog/rule.yml
 new file mode 100644
-index 0000000..f1bf515
+index 00000000000..f1bf515455d
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_var_log_dir/file_owner_var_log_syslog/rule.yml
 @@ -0,0 +1,27 @@
@@ -109,7 +103,7 @@ index 0000000..f1bf515
 +        fileuid: '104'
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_binary_dirs/rule.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_binary_dirs/rule.yml
 new file mode 100644
-index 0000000..e236238
+index 00000000000..e2362388678
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_binary_dirs/rule.yml
 @@ -0,0 +1,55 @@
@@ -170,7 +164,7 @@ index 0000000..e236238
 +        fileuid: '0'
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_audit_binaries/rule.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_audit_binaries/rule.yml
 new file mode 100644
-index 0000000..0c7d9b3
+index 00000000000..0c7d9b313d5
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_audit_binaries/rule.yml
 @@ -0,0 +1,77 @@
@@ -251,20 +245,8 @@ index 0000000..0c7d9b3
 +            - /sbin/audispd
 +            - /sbin/augenrules
 +        fileuid: '0'
-diff --git a/products/ubuntu2004/profiles/stig.profile b/products/ubuntu2004/profiles/stig.profile
-index 4c76824..487de82 100644
---- a/products/ubuntu2004/profiles/stig.profile
-+++ b/products/ubuntu2004/profiles/stig.profile
-@@ -452,6 +452,7 @@ selections:
-     # UBTU-20-010423 The Ubuntu operating system must have directories that contain system commands set to a mode of 0755 or less permissive.
- 
-     # UBTU-20-010424 The Ubuntu operating system must have directories that contain system commands owned by root.
-+    - dir_ownership_binary_dirs
- 
-     # UBTU-20-010425 The Ubuntu operating system must have directories that contain system commands group-owned by root.
- 
 diff --git a/shared/templates/file_owner/ansible.template b/shared/templates/file_owner/ansible.template
-index 80eaae8..590c9fc 100644
+index 80eaae8d50b..590c9fc6055 100644
 --- a/shared/templates/file_owner/ansible.template
 +++ b/shared/templates/file_owner/ansible.template
 @@ -25,7 +25,7 @@
@@ -276,3 +258,31 @@ index 80eaae8..590c9fc 100644
      state: directory
      recurse: yes
      owner: "{{{ FILEUID }}}"
+diff --git a/shared/templates/file_owner/tests/missing_file_test.pass.sh b/shared/templates/file_owner/tests/missing_file_test.pass.sh
+index 938e6b30819..4e3683f9dcf 100644
+--- a/shared/templates/file_owner/tests/missing_file_test.pass.sh
++++ b/shared/templates/file_owner/tests/missing_file_test.pass.sh
+@@ -1,8 +1,18 @@
+ #!/bin/bash
+ #
+ 
+-{{% if MISSING_FILE_PASS %}}
+-    rm -f {{{ FILEPATH }}}
+-{{% else %}}
+-    true
+-{{% endif %}}
++{{% for path in FILEPATH %}}
++    {{% if MISSING_FILE_PASS %}}
++        rm -f {{{ path }}}
++    {{% else %}}
++        {{% if IS_DIRECTORY and RECURSIVE %}}
++        find -L {{{ path }}} -type d -exec chown {{{ FILEUID }}} {} \;
++        {{% else %}}
++        if [ ! -f {{{ path }}} ]; then
++            mkdir -p "$(dirname '{{{ path }}}')"
++            touch {{{ path }}}
++        fi
++        chown {{{ FILEUID }}} {{{ path }}}
++        {{% endif %}}
++    {{% endif %}}
++{{% endfor %}}

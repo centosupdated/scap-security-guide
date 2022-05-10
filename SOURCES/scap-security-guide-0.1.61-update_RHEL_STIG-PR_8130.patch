@@ -1,24 +1,18 @@
-commit 94a680f9601fc2119c08fc6514712611d7f0d935
-Author: Gabriel Becker <ggasparb@redhat.com>
-Date:   Fri Feb 25 14:43:33 2022 +0100
-
-    Manual edited patch scap-security-guide-0.1.61-update_RHEL_STIG-PR_8130.patch.
-
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/rule.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/rule.yml
-index 10203c9..3c9e460 100644
+index dac47a1c6d1..3a6167a5717 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/rule.yml
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/rule.yml
-@@ -37,7 +37,7 @@ references:
-     disa: CCI-001499
+@@ -39,7 +39,7 @@ references:
      nist: CM-5(6),CM-5(6).1
      srg: SRG-OS-000259-GPOS-00100
+     stigid@ol8: OL08-00-010350
 -    stigid@rhel8: RHEL-08-010350
 +    stigid@rhel8: RHEL-08-010351
      stigid@sle12: SLES-12-010876
      stigid@sle15: SLES-15-010356
      stigid@ubuntu2004: UBTU-20-010431
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/all_dirs_ok.pass.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/all_dirs_ok.pass.sh
-index 50fdb17..6a05a2b 100644
+index 50fdb17bd2e..6a05a2b82ea 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/all_dirs_ok.pass.sh
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/all_dirs_ok.pass.sh
 @@ -1,4 +1,4 @@
@@ -29,7 +23,7 @@ index 50fdb17..6a05a2b 100644
  for dirPath in $DIRS; do
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/correct_groupowner.pass.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/correct_groupowner.pass.sh
 new file mode 100644
-index 0000000..6a05a2b
+index 00000000000..6a05a2b82ea
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/correct_groupowner.pass.sh
 @@ -0,0 +1,6 @@
@@ -41,7 +35,7 @@ index 0000000..6a05a2b
 +done
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/incorrect_groupowner.fail.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/incorrect_groupowner.fail.sh
 new file mode 100644
-index 0000000..36461f5
+index 00000000000..36461f5e5c3
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/incorrect_groupowner.fail.sh
 @@ -0,0 +1,6 @@
@@ -53,7 +47,7 @@ index 0000000..36461f5
 +done
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/incorrect_groupowner_2.fail.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/incorrect_groupowner_2.fail.sh
 new file mode 100644
-index 0000000..3f09e3d
+index 00000000000..3f09e3dd018
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/incorrect_groupowner_2.fail.sh
 @@ -0,0 +1,6 @@
@@ -64,7 +58,7 @@ index 0000000..3f09e3d
 +	mkdir -p "$dirPath/testme/test2" && chgrp nobody "$dirPath/testme/test2"
 +done
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/nobody_group_owned_dir_on_lib.fail.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/nobody_group_owned_dir_on_lib.fail.sh
-index 043ad6b..36461f5 100644
+index 043ad6b2dee..36461f5e5c3 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/nobody_group_owned_dir_on_lib.fail.sh
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_group_ownership_library_dirs/tests/nobody_group_owned_dir_on_lib.fail.sh
 @@ -1,4 +1,4 @@
@@ -74,7 +68,7 @@ index 043ad6b..36461f5 100644
  DIRS="/lib /lib64 /usr/lib /usr/lib64"
  for dirPath in $DIRS; do
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_binary_dirs/rule.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_binary_dirs/rule.yml
-index e236238..ba923d8 100644
+index e2362388678..ba923d8ac55 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_binary_dirs/rule.yml
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_binary_dirs/rule.yml
 @@ -27,7 +27,7 @@ references:
@@ -88,7 +82,7 @@ index e236238..ba923d8 100644
      System executables are stored in the following directories by default:
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_library_dirs/oval/shared.xml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_library_dirs/oval/shared.xml
 deleted file mode 100644
-index 28e193f..0000000
+index 28e193f827c..00000000000
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_library_dirs/oval/shared.xml
 +++ /dev/null
 @@ -1,28 +0,0 @@
@@ -121,7 +115,7 @@ index 28e193f..0000000
 -
 -</def-group>
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_library_dirs/rule.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_library_dirs/rule.yml
-index d6a0bed..f0781b3 100644
+index d6a0beddf6e..f0781b307b3 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_library_dirs/rule.yml
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_library_dirs/rule.yml
 @@ -27,6 +27,8 @@ rationale: |-
@@ -160,7 +154,7 @@ diff --git a/linux_os/guide/system/permissions/files/permissions_within_importan
 similarity index 69%
 rename from linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_library_dirs/tests/all_dirs_ok.pass.sh
 rename to linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_library_dirs/tests/correct_owner.pass.sh
-index 0189166..a0d4990 100644
+index 01891664f64..a0d4990582e 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_library_dirs/tests/all_dirs_ok.pass.sh
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_library_dirs/tests/correct_owner.pass.sh
 @@ -1,4 +1,4 @@
@@ -173,7 +167,7 @@ diff --git a/linux_os/guide/system/permissions/files/permissions_within_importan
 similarity index 63%
 rename from linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_library_dirs/tests/nobody_owned_dir_on_lib.fail.sh
 rename to linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_library_dirs/tests/incorrect_owner.fail.sh
-index 59b8a18..f366c2d 100644
+index 59b8a1867eb..f366c2d7922 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_library_dirs/tests/nobody_owned_dir_on_lib.fail.sh
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_ownership_library_dirs/tests/incorrect_owner.fail.sh
 @@ -1,4 +1,5 @@
@@ -184,7 +178,7 @@ index 59b8a18..f366c2d 100644
  for dirPath in $DIRS; do
  	mkdir -p "$dirPath/testme" && chown nobody:nogroup "$dirPath/testme"
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/oval/shared.xml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/oval/shared.xml
-index a0e4e24..add26b2 100644
+index a0e4e24b4f4..add26b2e778 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/oval/shared.xml
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/oval/shared.xml
 @@ -1,8 +1,8 @@
@@ -217,7 +211,7 @@ index a0e4e24..add26b2 100644
    </unix:file_state>
  
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/rule.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/rule.yml
-index 853f8ac..558eaa7 100644
+index db89a5e47a1..6e62e8c6bbf 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/rule.yml
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/rule.yml
 @@ -60,3 +60,14 @@ ocil: |-
@@ -236,17 +230,17 @@ index 853f8ac..558eaa7 100644
 +        recursive: 'true'
 +        filemode: '0755'
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_groupownership_system_commands_dirs/ansible/shared.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_groupownership_system_commands_dirs/ansible/shared.yml
-index 7168288..eec7485 100644
+index 6b3a2905068..eec7485f90c 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_groupownership_system_commands_dirs/ansible/shared.yml
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_groupownership_system_commands_dirs/ansible/shared.yml
 @@ -1,4 +1,4 @@
--# platform = multi_platform_sle,Red Hat Enterprise Linux 8,multi_platform_fedora
+-# platform = multi_platform_sle,Oracle Linux 8,Red Hat Enterprise Linux 8,multi_platform_fedora
 +# platform = multi_platform_sle,Oracle Linux 8,multi_platform_rhel,multi_platform_fedora
  # reboot = false
  # strategy = restrict
  # complexity = medium
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_groupownership_system_commands_dirs/bash/shared.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_groupownership_system_commands_dirs/bash/shared.sh
-index a9e8c7d..e352dd3 100644
+index a9e8c7d8e25..e352dd34a67 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_groupownership_system_commands_dirs/bash/shared.sh
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_groupownership_system_commands_dirs/bash/shared.sh
 @@ -1,4 +1,4 @@
@@ -257,7 +251,7 @@ index a9e8c7d..e352dd3 100644
  do
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/ansible/shared.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/ansible/shared.yml
 deleted file mode 100644
-index de81a37..0000000
+index de81a3703b4..00000000000
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/ansible/shared.yml
 +++ /dev/null
 @@ -1,18 +0,0 @@
@@ -281,7 +275,7 @@ index de81a37..0000000
 -  when: libraries_not_owned_by_root | length > 0
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/bash/shared.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/bash/shared.sh
 deleted file mode 100644
-index c75167d..0000000
+index c75167d2fe7..00000000000
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/bash/shared.sh
 +++ /dev/null
 @@ -1,8 +0,0 @@
@@ -295,7 +289,7 @@ index c75167d..0000000
 -done
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/oval/shared.xml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/oval/shared.xml
 deleted file mode 100644
-index 59ee3d8..0000000
+index 59ee3d82a21..00000000000
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/oval/shared.xml
 +++ /dev/null
 @@ -1,39 +0,0 @@
@@ -339,10 +333,10 @@ index 59ee3d8..0000000
 -
 -</def-group>
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/rule.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/rule.yml
-index dfedd25..81089d3 100644
+index d80681c1e65..b6bc18e8310 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/rule.yml
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/rule.yml
-@@ -59,3 +59,14 @@ ocil: |-
+@@ -60,3 +60,14 @@ ocil: |-
      For each of these directories, run the following command to find files not
      owned by root:
      <pre>$ sudo find -L <i>$DIR</i> ! -user root -exec chown root {} \;</pre>
@@ -359,7 +353,7 @@ index dfedd25..81089d3 100644
 +        fileuid: '0'
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/tests/correct_owner.pass.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/tests/correct_owner.pass.sh
 new file mode 100644
-index 0000000..92c6a08
+index 00000000000..92c6a0889d4
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/tests/correct_owner.pass.sh
 @@ -0,0 +1,9 @@
@@ -374,7 +368,7 @@ index 0000000..92c6a08
 +done
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/tests/incorrect_owner.fail.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/tests/incorrect_owner.fail.sh
 new file mode 100644
-index 0000000..84da71f
+index 00000000000..84da71f45f7
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_ownership_library_dirs/tests/incorrect_owner.fail.sh
 @@ -0,0 +1,11 @@
@@ -391,7 +385,7 @@ index 0000000..84da71f
 +done
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/ansible/shared.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/ansible/shared.yml
 deleted file mode 100644
-index cf9eeba..0000000
+index cf9eebace8b..00000000000
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/ansible/shared.yml
 +++ /dev/null
 @@ -1,18 +0,0 @@
@@ -415,7 +409,7 @@ index cf9eeba..0000000
 -  when: world_writable_library_files.stdout_lines | length > 0
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/bash/shared.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/bash/shared.sh
 deleted file mode 100644
-index af04ad6..0000000
+index af04ad625d3..00000000000
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/bash/shared.sh
 +++ /dev/null
 @@ -1,5 +0,0 @@
@@ -426,7 +420,7 @@ index af04ad6..0000000
 -done
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/oval/shared.xml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/oval/shared.xml
 deleted file mode 100644
-index f25c522..0000000
+index f25c52260c4..00000000000
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/oval/shared.xml
 +++ /dev/null
 @@ -1,46 +0,0 @@
@@ -477,10 +471,10 @@ index f25c522..0000000
 -
 -</def-group>
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/rule.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/rule.yml
-index 902d8b5..e9afb91 100644
+index 9a07e76929e..5a708cf78c3 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/rule.yml
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/rule.yml
-@@ -60,3 +60,14 @@ ocil: |-
+@@ -61,3 +61,14 @@ ocil: |-
      To find shared libraries that are group-writable or world-writable,
      run the following command for each directory <i>DIR</i> which contains shared libraries:
      <pre>$ sudo find -L <i>DIR</i> -perm /022 -type f</pre>
@@ -500,7 +494,7 @@ similarity index 100%
 rename from linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/tests/incorrect_permissions.fail.sh
 rename to linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/tests/lenient_permissions.fail.sh
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/root_permissions_syslibrary_files/rule.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/root_permissions_syslibrary_files/rule.yml
-index 3b983de..3a1e5ba 100644
+index eaf04c8d36c..ec135b5279c 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/root_permissions_syslibrary_files/rule.yml
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/root_permissions_syslibrary_files/rule.yml
 @@ -4,7 +4,7 @@ prodtype: fedora,ol8,rhel8,rhel9,sle12,sle15,ubuntu2004
@@ -521,7 +515,7 @@ index 3b983de..3a1e5ba 100644
      the following command:
      <pre>$ sudo chgrp root <i>FILE</i></pre>
  
-@@ -46,7 +46,7 @@ references:
+@@ -48,7 +48,7 @@ references:
      stigid@sle15: SLES-15-010355
      stigid@ubuntu2004: UBTU-20-01430
  
@@ -531,30 +525,30 @@ index 3b983de..3a1e5ba 100644
  ocil: |-
      System-wide library files are stored in the following directories:
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/root_permissions_syslibrary_files/tests/correct_groupowner.pass.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/root_permissions_syslibrary_files/tests/correct_groupowner.pass.sh
-index a4ae285..5356d37 100644
+index 0e982c3b8ca..5356d3742d3 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/root_permissions_syslibrary_files/tests/correct_groupowner.pass.sh
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/root_permissions_syslibrary_files/tests/correct_groupowner.pass.sh
 @@ -1,4 +1,4 @@
--# platform = multi_platform_sle,Red Hat Enterprise Linux 8,multi_platform_fedora
+-# platform = multi_platform_sle,Red Hat Enterprise Linux 8,multi_platform_fedora,multi_platform_ubuntu
 +# platform = multi_platform_sle,multi_platform_rhel,multi_platform_fedora,multi_platform_ubuntu
  
  for SYSLIBDIRS in /lib /lib64 /usr/lib /usr/lib64
  do
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/root_permissions_syslibrary_files/tests/incorrect_groupowner.fail.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/root_permissions_syslibrary_files/tests/incorrect_groupowner.fail.sh
-index c96f65b..9636acf 100644
+index 23a7703f57d..7352b60aa4b 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/root_permissions_syslibrary_files/tests/incorrect_groupowner.fail.sh
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/root_permissions_syslibrary_files/tests/incorrect_groupowner.fail.sh
 @@ -1,4 +1,4 @@
--# platform = multi_platform_sle,Red Hat Enterprise Linux 8,multi_platform_fedora
+-# platform = multi_platform_sle,Red Hat Enterprise Linux 8,multi_platform_fedora,multi_platform_ubuntu
 +# platform = multi_platform_sle,multi_platform_rhel,multi_platform_fedora,multi_platform_ubuntu
  
+ groupadd group_test
  for TESTFILE in /lib/test_me /lib64/test_me /usr/lib/test_me /usr/lib64/test_me
- do
 diff --git a/products/rhel8/profiles/stig.profile b/products/rhel8/profiles/stig.profile
-index d6f0793..5b2cc0f 100644
+index ff23f83cfbf..88b3a7e3783 100644
 --- a/products/rhel8/profiles/stig.profile
 +++ b/products/rhel8/profiles/stig.profile
-@@ -233,8 +233,13 @@ selections:
+@@ -235,8 +235,13 @@ selections:
      # RHEL-08-010340
      - file_ownership_library_dirs
  
@@ -567,12 +561,30 @@ index d6f0793..5b2cc0f 100644
 +    # RHEL-08-010351
      - dir_group_ownership_library_dirs
  
-     # RHEL-08-010359
+     # RHEL-08-010360
+diff --git a/products/rhel9/profiles/stig.profile b/products/rhel9/profiles/stig.profile
+index 8cc6d132591..65465be2c07 100644
+--- a/products/rhel9/profiles/stig.profile
++++ b/products/rhel9/profiles/stig.profile
+@@ -236,8 +236,13 @@ selections:
+     # RHEL-08-010340
+     - file_ownership_library_dirs
+ 
++    # RHEL-08-010341
++    - dir_ownership_library_dirs
++
+     # RHEL-08-010350
+     - root_permissions_syslibrary_files
++
++    # RHEL-08-010351
+     - dir_group_ownership_library_dirs
+ 
+     # RHEL-08-010360
 diff --git a/shared/references/cce-redhat-avail.txt b/shared/references/cce-redhat-avail.txt
-index d8daeb3..0584677 100644
+index 8aad24b20f7..eb3f17f4f3d 100644
 --- a/shared/references/cce-redhat-avail.txt
 +++ b/shared/references/cce-redhat-avail.txt
-@@ -3074,8 +3074,6 @@ CCE-89017-8
+@@ -2957,8 +2957,6 @@ CCE-89017-8
  CCE-89018-6
  CCE-89019-4
  CCE-89020-2
@@ -582,7 +594,7 @@ index d8daeb3..0584677 100644
  CCE-89024-4
  CCE-89025-1
 diff --git a/shared/templates/file_groupowner/ansible.template b/shared/templates/file_groupowner/ansible.template
-index 68fc2e1..0b4ab59 100644
+index 68fc2e1e17e..0b4ab594155 100644
 --- a/shared/templates/file_groupowner/ansible.template
 +++ b/shared/templates/file_groupowner/ansible.template
 @@ -12,6 +12,7 @@
@@ -594,7 +606,7 @@ index 68fc2e1..0b4ab59 100644
  
  - name: Ensure group owner on {{{ path }}} file(s) matching {{{ FILE_REGEX[loop.index0] }}}
 diff --git a/shared/templates/file_groupowner/oval.template b/shared/templates/file_groupowner/oval.template
-index fd2e5db..64a4944 100644
+index fd2e5db5d93..64a494471a8 100644
 --- a/shared/templates/file_groupowner/oval.template
 +++ b/shared/templates/file_groupowner/oval.template
 @@ -45,6 +45,10 @@
@@ -609,7 +621,7 @@ index fd2e5db..64a4944 100644
 +  </unix:file_state>
  </def-group>
 diff --git a/shared/templates/file_owner/ansible.template b/shared/templates/file_owner/ansible.template
-index 590c9fc..dba9e65 100644
+index 590c9fc6055..dba9e65a277 100644
 --- a/shared/templates/file_owner/ansible.template
 +++ b/shared/templates/file_owner/ansible.template
 @@ -12,6 +12,7 @@
@@ -621,7 +633,7 @@ index 590c9fc..dba9e65 100644
  
  - name: Ensure group owner on {{{ path }}} file(s) matching {{{ FILE_REGEX[loop.index0] }}}
 diff --git a/shared/templates/file_owner/oval.template b/shared/templates/file_owner/oval.template
-index 105e29c..777831d 100644
+index 105e29c81c8..777831d790d 100644
 --- a/shared/templates/file_owner/oval.template
 +++ b/shared/templates/file_owner/oval.template
 @@ -44,6 +44,10 @@
@@ -636,7 +648,7 @@ index 105e29c..777831d 100644
 +  </unix:file_state>
  </def-group>
 diff --git a/shared/templates/file_permissions/ansible.template b/shared/templates/file_permissions/ansible.template
-index fc211bd..6d4dedc 100644
+index fc211bdc4c3..6d4dedcee51 100644
 --- a/shared/templates/file_permissions/ansible.template
 +++ b/shared/templates/file_permissions/ansible.template
 @@ -12,6 +12,7 @@
@@ -648,10 +660,10 @@ index fc211bd..6d4dedc 100644
  
  - name: Set permissions for {{{ path }}} file(s)
 diff --git a/tests/data/profile_stability/rhel8/stig.profile b/tests/data/profile_stability/rhel8/stig.profile
-index 1b4b955..c2522c9 100644
+index b5621425b96..c5a9b6a32ad 100644
 --- a/tests/data/profile_stability/rhel8/stig.profile
 +++ b/tests/data/profile_stability/rhel8/stig.profile
-@@ -175,6 +175,7 @@ selections:
+@@ -181,6 +181,7 @@ selections:
  - dconf_gnome_screensaver_idle_delay
  - dconf_gnome_screensaver_lock_enabled
  - dir_group_ownership_library_dirs
@@ -660,10 +672,10 @@ index 1b4b955..c2522c9 100644
  - dir_perms_world_writable_root_owned
  - dir_perms_world_writable_sticky_bits
 diff --git a/tests/data/profile_stability/rhel8/stig_gui.profile b/tests/data/profile_stability/rhel8/stig_gui.profile
-index 3568e07..95d87fd 100644
+index 31221ed632c..32d195e28aa 100644
 --- a/tests/data/profile_stability/rhel8/stig_gui.profile
 +++ b/tests/data/profile_stability/rhel8/stig_gui.profile
-@@ -186,6 +186,7 @@ selections:
+@@ -192,6 +192,7 @@ selections:
  - dconf_gnome_screensaver_idle_delay
  - dconf_gnome_screensaver_lock_enabled
  - dir_group_ownership_library_dirs

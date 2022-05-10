@@ -2,10 +2,11 @@
 %global _static_rhel6_content %{name}-0.1.52-2.el7_9-rhel6
 # https://fedoraproject.org/wiki/Changes/CMake_to_do_out-of-source_builds
 %global _vpath_builddir build
+%global _default_patch_fuzz 2
 
 Name:		scap-security-guide
-Version:	0.1.57
-Release:	9%{?dist}
+Version:	0.1.60
+Release:	7%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 License:	BSD-3-Clause
 Group:		Applications/System
@@ -18,105 +19,52 @@ BuildArch:	noarch
 
 # Patch allows only OSPP, PCI-DSS, E8 and STIG profiles in RHEL8 datastream
 Patch0:		disable-not-in-good-shape-profiles.patch
-Patch1:		scap-security-guide-0.1.58-fix_ansible_banner_remediation-PR_7228.patch
-Patch2:		scap-security-guide-0.1.58-tests_for_playbooks_that_change_banners-PR_7376.patch
-Patch3:		scap-security-guide-0.1.58-add_missing_unit_test_playbook-PR_7431.patch
-Patch4:		scap-security-guide-0.1.58-RHEL_08_010630-PR_7250.patch
-Patch5:		scap-security-guide-0.1.58-rhel8_stig_08_010350-PR_7231.patch
-Patch6:		scap-security-guide-0.1.58-RHEL_08_010360-PR_7209.patch
-Patch7:		scap-security-guide-0.1.58-RHEL_08_030610-PR_7256.patch
-Patch8:		scap-security-guide-0.1.58-RHEL_08_010420-PR_7227.patch
-Patch9:		scap-security-guide-0.1.58-rhel8_stig_08_010290-PR_7151.patch
-Patch10:		scap-security-guide-0.1.58-rhel8_stig_08_010291-PR_7169.patch
-Patch11:		scap-security-guide-0.1.58-split_file_ownership_var_log_audit-PR_7129.patch
-Patch12:		scap-security-guide-0.1.58-rhel8_stig_08_020270-PR_7276.patch
-Patch13:		scap-security-guide-0.1.58-add_rhel_minor_check-PR_7251.patch
-Patch14:		scap-security-guide-0.1.58-RHEL_08_030700-PR_7264.patch
-Patch15:		scap-security-guide-0.1.58-RHEL_08_030710-PR_7268.patch
-Patch16:		scap-security-guide-0.1.58-RHEL_08_020300-PR_7289.patch
-Patch17:		scap-security-guide-0.1.58-RHEL_08_020090-PR_7313.patch
-Patch18:		scap-security-guide-0.1.58-update_stig_benchmark-PR_7326.patch
-Patch19:		scap-security-guide-0.1.58-add_RHEL_08_020240-PR_7330.patch
-Patch20:		scap-security-guide-0.1.58-audit_rhel8_stig-PR_6910.patch
-Patch21:		scap-security-guide-0.1.58-bios_enable_execution_restrictions_srg-PR_7284.patch
-Patch22:		scap-security-guide-0.1.58-update_stig_references_for_servives_rhel8_v1r3-PR_7299.patch
-Patch23:		scap-security-guide-0.1.58-RHEL_08_040286-PR_7354.patch
-Patch24:		scap-security-guide-0.1.58-RHEL_08_030650-PR_7283.patch
-Patch25:		scap-security-guide-0.1.58-remove_RHEL_08_040162-PR_7369.patch
-Patch26:		scap-security-guide-0.1.58-fix_STIG_references-PR_7371.patch
-Patch27:		scap-security-guide-0.1.58-sshd_directory_config-PR_6926.patch
-Patch28:		scap-security-guide-0.1.58-RHEL_08_030720-PR_7288.patch
-Patch29:		scap-security-guide-0.1.58-RHEL_08_020320-PR_7303.patch
-Patch30:		scap-security-guide-0.1.58-fix_missing_srgs-PR_7362.patch
-Patch31:		scap-security-guide-0.1.58-update_rhel7_stig-PR_7217.patch
-Patch32:		scap-security-guide-0.1.58-RHEL_08_010001-PR_7344.patch
-Patch33:		scap-security-guide-0.1.58-RHEL_08_030730-PR_7323.patch
-Patch34:		scap-security-guide-0.1.58-update_stig_gui_rhel7_version-PR_7340.patch
-Patch35:		scap-security-guide-0.1.58-ansible_missing_metadata-PR_7357.patch
-Patch36:		scap-security-guide-0.1.58-ensure_test_helper_scripts_executable-PR_7302.patch
-Patch37:		scap-security-guide-0.1.58-update_stig_overlay-PR_7287.patch
-Patch38:		scap-security-guide-0.1.58-update_stig_mapping_table-PR_7327.patch
-Patch39:		scap-security-guide-0.1.58-update_stig_references-PR_7366.patch
-Patch40:		scap-security-guide-0.1.58-fix_stig_overlay_python2-PR_7317.patch
-Patch41:		scap-security-guide-0.1.58-group_audit_syscalls-PR_7329.patch
-Patch42:		scap-security-guide-0.1.58-rhel8_cis_identifier_update_1-PR_7356.patch
-Patch43:		scap-security-guide-0.1.58-audit_privileged_rhel_cis-PR_7353.patch
-Patch44:		scap-security-guide-0.1.58-cis_rhel7_updates-PR_7384.patch
-Patch45:		scap-security-guide-0.1.58-fix_handling_of_variables_in_levels-PR_7226.patch
-Patch46:		scap-security-guide-0.1.58-rhel_modular_cis-PR_6976.patch
-Patch47:		scap-security-guide-0.1.58-rhel7_cis_kickstarts-PR_7382.patch
-Patch48:		scap-security-guide-0.1.58-rhel8_cis_kickstarts-PR_7383.patch
-Patch49:		scap-security-guide-0.1.58-ism_ks-PR_7392.patch
-Patch50:		scap-security-guide-0.1.58-fix_rhel7_links-PR_7409.patch
-Patch51:		scap-security-guide-0.1.58-fix_audit_file_permissions-PR_7440.patch
-Patch52:		scap-security-guide-0.1.58-mark_rule_as_machine_only-PR_7442.patch
-Patch53:		scap-security-guide-0.1.58-fix_rhel7_doc_link-PR_7443.patch
-Patch54:		scap-security-guide-0.1.58-disable_ctrlaltdel_reboot_fix_test_scenario-PR_7444.patch
-Patch55:		scap-security-guide-0.1.58-fix_cis_value_selector-PR_7452.patch
-Patch56:		scap-security-guide-0.1.58-ism_usb_hid-PR_7493.patch
-Patch57:		scap-security-guide-0.1.58-RHEL_08_010400-PR_7411.patch
-Patch58:		scap-security-guide-0.1.58-BZ_1942281-PR_7471.patch
-Patch59:		scap-security-guide-0.1.59-add_missing_stig_ids-PR_7597.patch
-Patch60:		scap-security-guide-0.1.59-fix_6844-PR_7673.patch
-Patch61:		scap-security-guide-0.1.59-fix_7333-PR_7692.patch
-Patch62:		scap-security-guide-0.1.59-sshd_priv_keys_600-PR_7742.patch
-Patch63:		scap-security-guide-0.1.59-BZ1884687-PR_7770.patch
-Patch64:		scap-security-guide-0.1.59-BZ1884687D-PR_7837.patch
-Patch65:		scap-security-guide-0.1.59-BZ1884687C-PR_7824.patch
-Patch66:		scap-security-guide-0.1.59-BZ1884687B-PR_7790.patch
-Patch67:		scap-security-guide-0.1.60-rhel8_stig_v1r4-PR_7930.patch
-Patch68:		scap-security-guide-0.1.60-sysctl_d_directories-PR_7999.patch
-Patch69:		scap-security-guide-0.1.60-rhel9_stig_grub-PR_7931.patch
-Patch70:		scap-security-guide-0.1.59-multifile_templates-PR_7405.patch
-Patch71:		scap-security-guide-0.1.61-file_groupowner-PR_7791.patch
-Patch72:		scap-security-guide-0.1.61-file_owner-PR_7789.patch
-Patch73:		scap-security-guide-0.1.61-file_permissions-PR_7788.patch
-Patch74:		scap-security-guide-0.1.61-update_RHEL_08_010287-PR_8051.patch
-Patch75:		scap-security-guide-0.1.61-add_RHEL_08_010331-PR_8055.patch
-Patch76:		scap-security-guide-0.1.61-rhel8_stig_v1r5-PR_8050.patch
-Patch77:		scap-security-guide-0.1.61-add_RHEL_08_010359-PR_8131.patch
-Patch78:		scap-security-guide-0.1.61-update_RHEL_STIG-PR_8130.patch
-Patch79:		scap-security-guide-0.1.61-update_RHEL_08_STIG-PR_8139.patch
-Patch80:		scap-security-guide-0.1.61-add_RHEL_08_040321-PR_8169.patch
-Patch81:		scap-security-guide-0.1.61-add_RHEL_08_020221-PR_8173.patch
-Patch82:		scap-security-guide-0.1.61-update_RHEL_08_040320-PR_8170.patch
-Patch83:		scap-security-guide-0.1.61-rhel8_stig_audit_rules-PR_8174.patch
-Patch84:		scap-security-guide-0.1.61-update_RHEL_08_010030-PR_8183.patch
-Patch85:		scap-security-guide-0.1.61-update_accounts_password_template-PR_8164.patch
-Patch86:		scap-security-guide-0.1.61-update_RHEL_08_010383-PR_8138.patch
-Patch87:		scap-security-guide-0.1.61-remove_client_alive_max-PR_8197.patch
-Patch88:		scap-security-guide-0.1.61-update_RHEL_08_020041-PR_8146.patch
-Patch89:		scap-security-guide-0.1.61-no_time_servers_chrony-PR_8187.patch
-Patch90:		scap-security-guide-0.1.61-update_RHEL_08_010385-PR_8220.patch
-Patch91:		scap-security-guide-0.1.61-add_RHEL_08_0103789_include_sudoers-PR_8196.patch
-Patch92:		scap-security-guide-0.1.61-remove_tmux_process_running_check-PR_8246.patch
-Patch93:		scap-security-guide-0.1.58-templated_tests-PR_7211.patch
-Patch94:		reorder-reference-in-alphabetical-order.patch
-Patch95:		scap-security-guide-0.1.59-fix_accounts_umask_interactive_users-PR_7898.patch
-Patch96:		scap-security-guide-0.1.58-fix_rsyslog_streamdriver_remediation_typos-PR_7570.patch
-Patch97:		scap-security-guide-0.1.59-rsyslog_encrypt_offload_fix_7741-PR_7755.patch
-Patch98:		scap-security-guide-0.1.58-ansible_disable_ctrlaltdel_reboot-PR_7571.patch
-Patch99:		scap-security-guide-0.1.60-address_pool_directives_maxpoll_rule-PR_7910.patch
+Patch1:		scap-security-guide-0.1.61-file_groupowner-PR_7791.patch
+Patch2:		scap-security-guide-0.1.61-file_owner-PR_7789.patch
+Patch3:		scap-security-guide-0.1.61-file_permissions-PR_7788.patch
+Patch4:		scap-security-guide-0.1.61-update_RHEL_08_010287-PR_8051.patch
+Patch5:		scap-security-guide-0.1.61-add_RHEL_08_010331-PR_8055.patch
+Patch6:		scap-security-guide-0.1.61-rhel8_stig_v1r5-PR_8050.patch
+Patch7:		scap-security-guide-0.1.61-RC_277_245-PR_8069.patch
+Patch8:		scap-security-guide-0.1.61-RC_248_249-PR_8071.patch
+Patch9:		scap-security-guide-0.1.61-RC_251-PR_8072.patch
+Patch10:		scap-security-guide-0.1.61-RC_246_250-PR_8070.patch
+Patch11:		scap-security-guide-0.1.61-RC_247-PR_8114.patch
+Patch12:		scap-security-guide-0.1.61-RC_254-PR_8113.patch
+Patch13:		scap-security-guide-0.1.61-RC_253-PR_8111.patch
+Patch14:		scap-security-guide-0.1.61-RC_255-PR_8112.patch
+Patch15:		scap-security-guide-0.1.61-add_RHEL_08_010359-PR_8131.patch
+Patch16:		scap-security-guide-0.1.61-RC_244-PR_8133.patch
+Patch17:		scap-security-guide-0.1.61-update_RHEL_STIG-PR_8130.patch
+Patch18:		scap-security-guide-0.1.61-update_RHEL_08_STIG-PR_8139.patch
+Patch19:		scap-security-guide-0.1.61-remove_RHEL_08_010560-PR_8145.patch
+Patch20:		scap-security-guide-0.1.61-add_RHEL_08_040321-PR_8169.patch
+Patch21:		scap-security-guide-0.1.61-add_RHEL_08_020221-PR_8173.patch
+Patch22:		scap-security-guide-0.1.61-update_RHEL_08_040320-PR_8170.patch
+Patch23:		scap-security-guide-0.1.61-rhel8_stig_audit_rules-PR_8174.patch
+Patch24:		scap-security-guide-0.1.61-update_RHEL_08_010030-PR_8183.patch
+Patch25:		scap-security-guide-0.1.61-selinux_state_rhel8_anssi_enhanced-PR_8182.patch
+Patch26:		scap-security-guide-0.1.61-update_accounts_password_template-PR_8164.patch
+Patch27:		scap-security-guide-0.1.61-update_RHEL_08_010383-PR_8138.patch
+Patch28:		scap-security-guide-0.1.61-remove_client_alive_max-PR_8197.patch
+Patch29:		scap-security-guide-0.1.61-pwquality-PR_8185.patch
+Patch30:		scap-security-guide-0.1.61-update_RHEL_08_020041-PR_8146.patch
+Patch31:		scap-security-guide-0.1.61-rhel86_ospp_fix_audit_ospp_general-PR_8152.patch
+Patch32:		scap-security-guide-0.1.61-chrony_maxpoll-PR_8187.patch
+Patch33:		scap-security-guide-0.1.61-add_missing_srgs-PR_8218.patch
+Patch34:		scap-security-guide-0.1.61-sudoers_timestamp_timeout-PR_8220.patch
+Patch35:		scap-security-guide-0.1.61-rhel9_ospp_remove_kernel_rules-PR_8092.patch
+Patch36:		scap-security-guide-0.1.61-grub2_rule_desc_update-PR_8184.patch
+Patch37:		scap-security-guide-0.1.61-grub2_template_fix-PR_8180.patch
+Patch38:		scap-security-guide-0.1.61-rear_not_applicable_aarch64-PR_8221.patch
+Patch39:		scap-security-guide-0.1.61-add_RHEL_08_0103789_include_sudoers-PR_8196.patch
+Patch40:		scap-security-guide-0.1.61-fix-ansible-service-disabled-task-PR_8226.patch
+Patch41:		scap-security-guide-0.1.61-dont-remove-krb5-workstation-on-ovirt-PR_8233.patch
+Patch42:		scap-security-guide-0.1.61-remove_tmux_process_running_check-PR_8246.patch
+Patch43:		scap-security-guide-0.1.61-fix_bug_in_delta_tailering_script-PR_8245.patch
+Patch44:		scap-security-guide-0.1.61-fix_enable_fips_mode-PR_8255.patch
+Patch45:		scap-security-guide-0.1.61-delta_tailoring_fix-PR_8262.patch
+Patch46:		scap-security-guide-0.1.61-resize-anssi-kickstart-partitions-PR_8261.patch
 
 BuildRequires:	libxslt
 BuildRequires:	expat
@@ -201,6 +149,7 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 %{_datadir}/%{name}/kickstart
 %{_datadir}/%{name}/ansible
 %{_datadir}/%{name}/bash
+%{_datadir}/%{name}/tailoring
 %lang(en) %{_mandir}/man8/scap-security-guide.8.*
 %doc %{_docdir}/%{name}/LICENSE
 %doc %{_docdir}/%{name}/README.md
@@ -220,20 +169,43 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 %endif
 
 %changelog
-* Thu Mar 24 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-9
-- Add missing updates to RHEL8 STIG profile version V1R5 (RHBZ#2059876)
+* Thu Feb 24 2022 Watson Sato <wsato@redhat.com> - 0.1.60-7
+- Resize ANSSI kickstart partitions to accommodate GUI installs (RHBZ#2058033)
 
-* Wed Mar 23 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-8
-- Add missing updates to RHEL8 STIG profile version V1R5 (RHBZ#2059876)
+* Wed Feb 23 2022 Matthew Burket <mburket@redhat.com> - 0.1.60-6
+- Fix another issue with getting STIG items in create_scap_delta_tailoring.py (RHBZ#2014485)
 
-* Mon Mar 21 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-7
-- Add missing updates to RHEL8 STIG profile version V1R5 (RHBZ#2059876)
+* Mon Feb 21 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.60-5
+- Remove tmux process runinng check in configure_bashrc_exec_tmux (RHBZ#2055860)
+- Fix issue with getting STIG items in create_scap_delta_tailoring.py (RHBZ#2014485)
+- Update rule enable_fips_mode to check only for technical state (RHBZ#2014485)
 
-* Thu Feb 24 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-6
-- Update RHEL8 STIG profile to V1R5 (RHBZ#2059876)
+* Wed Feb 16 2022 Watson Sato <wsato@redhat.com> - 0.1.60-4
+- Fix Ansible service disabled tasks (RHBZ#2014485)
+- Set rule package_krb5-workstation_removed as not applicable on RHV (RHBZ#2055149)
 
-* Thu Sep 02 2021 Matej Tyc <matyc@redhat.com> - 0.1.57-5
-- Add USB HID rules to the ISM profile, so it is usable after the installation (RHBZ#1999423).
+* Mon Feb 14 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.60-3
+- Update sudoers rules in RHEL8 STIG V1R5 (RHBZ#2049555)
+- Add missing SRG references in RHEL8 STIG V1R5 rules (RHBZ#2049555)
+- Update chronyd_or_ntpd_set_maxpoll to disregard server and poll directives (RHBZ#2026301)
+- Fix GRUB2 rule template to configure the module correctly on RHEL8 (RHBZ#2030966)
+- Update GRUB2 rule descriptions (RHBZ#2014485)
+- Make package_rear_installed not applicable on AARCH64 (RHBZ#2014485)
+
+* Fri Feb 11 2022 Watson Sato <wsato@redhat.com> - 0.1.60-2
+- Update RHEL8 STIG profile to V1R5 (RHBZ#2049555)
+- Align audit rules for OSPP profile (RHBZ#2000264)
+- Fix rule selection in ANSSI Enhanced profile (RHBZ#2053587)
+
+* Thu Jan 27 2022 Watson Sato <wsato@redhat.com> - 0.1.60-1
+- Rebase to a new upstream release (RHBZ#2014485)
+
+* Wed Dec 01 2021 Watson Sato <wsato@redhat.com> - 0.1.59-1
+- Rebase to a new upstream release (RHBZ#2014485)
+
+* Fri Oct 15 2021 Matej Tyc <matyc@redhat.com> - 0.1.58-1
+- Rebase to a new upstream release. (RHBZ#2014485)
+- Add a VM wait handling to fix issues with tests.
 
 * Tue Aug 24 2021 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-4
 - Fix a value selector in RHEL8 CIS L1 profiles (RHBZ#1993197)

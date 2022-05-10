@@ -1,11 +1,26 @@
-commit e5b8b968d882aa8fa1795dcabf185781f59b5671
-Author: Watson Sato <wsato@redhat.com>
-Date:   Mon Feb 28 12:01:18 2022 +0100
+From 0ffb73fe67cb5773037f62895e6fdc93195f7c38 Mon Sep 17 00:00:00 2001
+From: Gabriel Becker <ggasparb@redhat.com>
+Date: Mon, 21 Feb 2022 12:55:10 +0100
+Subject: [PATCH] Remove tmux process runinng check from
+ configure_bashrc_exec_tmux.
 
-    Manual edited patch scap-security-guide-0.1.61-remove_tmux_process_running_check-PR_8246.patch.
+This check can cause troubles since the user must be logged to show up
+as tmux running. For example, an evaluation happening through a cron job
+wouldn't be able to make this rule work, since no terminal is being
+used.
+---
+ .../configure_bashrc_exec_tmux/oval/shared.xml     | 10 ----------
+ .../configure_bashrc_exec_tmux/rule.yml            | 14 +-------------
+ .../tests/correct_value.pass.sh                    |  1 -
+ .../tests/correct_value_d_directory.pass.sh        |  1 -
+ .../tests/duplicate_value_multiple_files.pass.sh   |  1 -
+ .../tests/tmux_not_running.fail.sh                 | 13 -------------
+ .../tests/wrong_value.fail.sh                      |  2 --
+ 7 files changed, 1 insertion(+), 41 deletions(-)
+ delete mode 100644 linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/tmux_not_running.fail.sh
 
 diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/oval/shared.xml b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/oval/shared.xml
-index 4cb2f9e..58f91ea 100644
+index 4cb2f9e0e04..58f91eadf66 100644
 --- a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/oval/shared.xml
 +++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/oval/shared.xml
 @@ -4,7 +4,6 @@
@@ -31,7 +46,7 @@ index 4cb2f9e..58f91ea 100644
 -  </unix:process58_object>
  </def-group>
 diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/rule.yml b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/rule.yml
-index 6be090b..0e4db6d 100644
+index 7afc5fc5e6b..9f224748894 100644
 --- a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/rule.yml
 +++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/rule.yml
 @@ -8,19 +8,11 @@ description: |-
@@ -54,8 +69,8 @@ index 6be090b..0e4db6d 100644
  severity: medium
  
  identifiers:
-@@ -33,7 +25,7 @@ references:
-     srg: SRG-OS-000031-GPOS-00012,SRG-OS-000028-GPOS-00009
+@@ -34,7 +26,7 @@ references:
+     stigid@ol8: OL08-00-020041
      stigid@rhel8: RHEL-08-020041
  
 -ocil_clause: 'exec tmux is not present at the end of bashrc or tmux process is not running'
@@ -63,7 +78,7 @@ index 6be090b..0e4db6d 100644
  
  ocil: |-
      To verify that tmux is configured to execute,
-@@ -45,9 +37,5 @@ ocil: |-
+@@ -46,9 +38,5 @@ ocil: |-
        name=$(ps -o comm= -p $parent)
        case "$name" in sshd|login) exec tmux ;; esac
      fi</pre>
@@ -74,7 +89,7 @@ index 6be090b..0e4db6d 100644
  
  platform: machine
 diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/correct_value.pass.sh b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/correct_value.pass.sh
-index 221c186..fbc7590 100644
+index 221c18665ef..fbc7590f27d 100644
 --- a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/correct_value.pass.sh
 +++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/correct_value.pass.sh
 @@ -9,4 +9,3 @@ if [ "$PS1" ]; then
@@ -83,7 +98,7 @@ index 221c186..fbc7590 100644
  
 -tmux new-session -s root -d
 diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/correct_value_d_directory.pass.sh b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/correct_value_d_directory.pass.sh
-index 1702bb1..6107f86 100644
+index 1702bb17e79..6107f86f248 100644
 --- a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/correct_value_d_directory.pass.sh
 +++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/correct_value_d_directory.pass.sh
 @@ -10,4 +10,3 @@ if [ "$PS1" ]; then
@@ -91,9 +106,18 @@ index 1702bb1..6107f86 100644
  EOF
  
 -tmux new-session -s root -d
+diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/duplicate_value_multiple_files.pass.sh b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/duplicate_value_multiple_files.pass.sh
+index 16d4acfcb5a..c662221eca1 100644
+--- a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/duplicate_value_multiple_files.pass.sh
++++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/duplicate_value_multiple_files.pass.sh
+@@ -17,4 +17,3 @@ if [ "$PS1" ]; then
+ fi
+ EOF
+ 
+-tmux new-session -s root -d
 diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/tmux_not_running.fail.sh b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/tmux_not_running.fail.sh
 deleted file mode 100644
-index 6cb9d83..0000000
+index 6cb9d83efc5..00000000000
 --- a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/tmux_not_running.fail.sh
 +++ /dev/null
 @@ -1,13 +0,0 @@
@@ -111,7 +135,7 @@ index 6cb9d83..0000000
 -
 -killall tmux || true
 diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/wrong_value.fail.sh b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/wrong_value.fail.sh
-index f13a8b0..9b46165 100644
+index f13a8b038e4..9b461654572 100644
 --- a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/wrong_value.fail.sh
 +++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/wrong_value.fail.sh
 @@ -101,5 +101,3 @@ if [ -z "$BASHRCSOURCED" ]; then

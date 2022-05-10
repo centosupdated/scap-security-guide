@@ -1,15 +1,9 @@
-commit 36b22c1b5f2cf6bdbe346cbca9c185f75e5dc8e6
-Author: Watson Sato <wsato@redhat.com>
-Date:   Mon Feb 28 11:28:39 2022 +0100
-
-    Manual edited patch scap-security-guide-0.1.61-update_RHEL_08_020041-PR_8146.patch.
-
 diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/bash/shared.sh b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/bash/shared.sh
-index 0c544bf..4519460 100644
+index 737d725872d..08b62057bde 100644
 --- a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/bash/shared.sh
 +++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/bash/shared.sh
 @@ -1,7 +1,11 @@
- # platform = multi_platform_fedora,Red Hat Enterprise Linux 8,Oracle Linux 8
+ # platform = multi_platform_all
 +# reboot = true
 +# strategy = enable
 +# complexity = low
@@ -22,7 +16,7 @@ index 0c544bf..4519460 100644
    parent=$(ps -o ppid= -p $$)
    name=$(ps -o comm= -p $parent)
 diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/oval/shared.xml b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/oval/shared.xml
-index 00ac349..4cb2f9e 100644
+index 00ac349e292..4cb2f9e0e04 100644
 --- a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/oval/shared.xml
 +++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/oval/shared.xml
 @@ -4,21 +4,27 @@
@@ -62,7 +56,7 @@ index 00ac349..4cb2f9e 100644
 +  </unix:process58_object>
  </def-group>
 diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/rule.yml b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/rule.yml
-index c43b8cb..6be090b 100644
+index 3ba0f4a2d8f..7afc5fc5e6b 100644
 --- a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/rule.yml
 +++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/rule.yml
 @@ -7,12 +7,20 @@ title: 'Support session locking with tmux'
@@ -87,8 +81,8 @@ index c43b8cb..6be090b 100644
  severity: medium
  
  identifiers:
-@@ -25,17 +33,21 @@ references:
-     srg: SRG-OS-000031-GPOS-00012,SRG-OS-000028-GPOS-00009
+@@ -26,17 +34,21 @@ references:
+     stigid@ol8: OL08-00-020041
      stigid@rhel8: RHEL-08-020041
  
 -ocil_clause: 'exec tmux is not present at the end of bashrc'
@@ -113,7 +107,7 @@ index c43b8cb..6be090b 100644
  platform: machine
 diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/correct_value.pass.sh b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/correct_value.pass.sh
 new file mode 100644
-index 0000000..221c186
+index 00000000000..221c18665ef
 --- /dev/null
 +++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/correct_value.pass.sh
 @@ -0,0 +1,12 @@
@@ -131,7 +125,7 @@ index 0000000..221c186
 +tmux new-session -s root -d
 diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/correct_value_d_directory.pass.sh b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/correct_value_d_directory.pass.sh
 new file mode 100644
-index 0000000..1702bb1
+index 00000000000..1702bb17e79
 --- /dev/null
 +++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/correct_value_d_directory.pass.sh
 @@ -0,0 +1,13 @@
@@ -148,13 +142,14 @@ index 0000000..1702bb1
 +EOF
 +
 +tmux new-session -s root -d
-diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/duplicate_value_multiple_files.fail.sh b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/duplicate_value_multiple_files.fail.sh
+diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/duplicate_value_multiple_files.pass.sh b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/duplicate_value_multiple_files.pass.sh
 new file mode 100644
-index 0000000..1dc38b8
+index 00000000000..16d4acfcb5a
 --- /dev/null
-+++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/duplicate_value_multiple_files.fail.sh
-@@ -0,0 +1,17 @@
++++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/duplicate_value_multiple_files.pass.sh
+@@ -0,0 +1,20 @@
 +#!/bin/bash
++# packages = tmux
 +
 +cat >> /etc/profile.d/00-complianceascode.conf <<'EOF'
 +if [ "$PS1" ]; then
@@ -171,9 +166,11 @@ index 0000000..1dc38b8
 +  case "$name" in sshd|login) exec tmux ;; esac
 +fi
 +EOF
++
++tmux new-session -s root -d
 diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/tmux_not_running.fail.sh b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/tmux_not_running.fail.sh
 new file mode 100644
-index 0000000..6cb9d83
+index 00000000000..6cb9d83efc5
 --- /dev/null
 +++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/tmux_not_running.fail.sh
 @@ -0,0 +1,13 @@
@@ -192,7 +189,7 @@ index 0000000..6cb9d83
 +killall tmux || true
 diff --git a/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/wrong_value.fail.sh b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/wrong_value.fail.sh
 new file mode 100644
-index 0000000..f13a8b0
+index 00000000000..f13a8b038e4
 --- /dev/null
 +++ b/linux_os/guide/system/accounts/accounts-physical/screen_locking/console_screen_locking/configure_bashrc_exec_tmux/tests/wrong_value.fail.sh
 @@ -0,0 +1,105 @@

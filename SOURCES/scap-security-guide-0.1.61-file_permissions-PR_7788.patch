@@ -1,12 +1,6 @@
-commit b56ce1b9070236c1f44e936548d9ff44b2ebe8a3
-Author: Gabriel Becker <ggasparb@redhat.com>
-Date:   Thu Feb 24 18:44:02 2022 +0100
-
-    Manual edited patch scap-security-guide-0.1.61-file_permissions-PR_7788.patch.
-
 diff --git a/linux_os/guide/system/permissions/files/permissions_local_var_log/bash/ubuntu.sh b/linux_os/guide/system/permissions/files/permissions_local_var_log/bash/ubuntu.sh
 new file mode 100644
-index 0000000..93fd73e
+index 00000000000..93fd73e6ece
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_local_var_log/bash/ubuntu.sh
 @@ -0,0 +1,14 @@
@@ -26,7 +20,7 @@ index 0000000..93fd73e
 +fi
 diff --git a/linux_os/guide/system/permissions/files/permissions_local_var_log/oval/shared.xml b/linux_os/guide/system/permissions/files/permissions_local_var_log/oval/shared.xml
 deleted file mode 100644
-index dd95ce0..0000000
+index dd95ce05936..00000000000
 --- a/linux_os/guide/system/permissions/files/permissions_local_var_log/oval/shared.xml
 +++ /dev/null
 @@ -1,36 +0,0 @@
@@ -67,10 +61,10 @@ index dd95ce0..0000000
 -
 -</def-group>
 diff --git a/linux_os/guide/system/permissions/files/permissions_local_var_log/rule.yml b/linux_os/guide/system/permissions/files/permissions_local_var_log/rule.yml
-index 1939531..bd7e984 100644
+index 2b0431b7763..9ce79cfde4e 100644
 --- a/linux_os/guide/system/permissions/files/permissions_local_var_log/rule.yml
 +++ b/linux_os/guide/system/permissions/files/permissions_local_var_log/rule.yml
-@@ -46,3 +46,10 @@ ocil: |-
+@@ -47,3 +47,10 @@ ocil: |-
      <pre>
      sudo find /var/log -perm /137 -type f -exec stat -c "%n %a" {} \;
      </pre>
@@ -82,7 +76,7 @@ index 1939531..bd7e984 100644
 +        file_regex: '.*'
 +        filemode: '0640'
 diff --git a/linux_os/guide/system/permissions/files/permissions_local_var_log/tests/var_logfile_correct_mode.pass.sh b/linux_os/guide/system/permissions/files/permissions_local_var_log/tests/var_logfile_correct_mode.pass.sh
-index 5317ef2..1793259 100644
+index 5317ef272b8..1793259cff5 100644
 --- a/linux_os/guide/system/permissions/files/permissions_local_var_log/tests/var_logfile_correct_mode.pass.sh
 +++ b/linux_os/guide/system/permissions/files/permissions_local_var_log/tests/var_logfile_correct_mode.pass.sh
 @@ -1,5 +1,6 @@
@@ -93,7 +87,7 @@ index 5317ef2..1793259 100644
  touch /var/log/testme/test.log
  chmod 640 /var/log/testme/test.log
 diff --git a/linux_os/guide/system/permissions/files/permissions_local_var_log/tests/world_writable_dir.pass.sh b/linux_os/guide/system/permissions/files/permissions_local_var_log/tests/world_writable_dir.pass.sh
-index 83db1ac..69b0814 100644
+index 83db1acf8d3..69b081473a5 100644
 --- a/linux_os/guide/system/permissions/files/permissions_local_var_log/tests/world_writable_dir.pass.sh
 +++ b/linux_os/guide/system/permissions/files/permissions_local_var_log/tests/world_writable_dir.pass.sh
 @@ -1,4 +1,5 @@
@@ -104,7 +98,7 @@ index 83db1ac..69b0814 100644
  chmod 777 /var/log/testme
 diff --git a/linux_os/guide/system/permissions/files/permissions_var_log_dir/file_permissions_var_log/bash/ubuntu.sh b/linux_os/guide/system/permissions/files/permissions_var_log_dir/file_permissions_var_log/bash/ubuntu.sh
 new file mode 100644
-index 0000000..93962ea
+index 00000000000..93962ea66a7
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_var_log_dir/file_permissions_var_log/bash/ubuntu.sh
 @@ -0,0 +1,7 @@
@@ -117,7 +111,7 @@ index 0000000..93962ea
 +fi
 diff --git a/linux_os/guide/system/permissions/files/permissions_var_log_dir/file_permissions_var_log_syslog/rule.yml b/linux_os/guide/system/permissions/files/permissions_var_log_dir/file_permissions_var_log_syslog/rule.yml
 new file mode 100644
-index 0000000..73258d4
+index 00000000000..73258d40fdc
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_var_log_dir/file_permissions_var_log_syslog/rule.yml
 @@ -0,0 +1,28 @@
@@ -151,7 +145,7 @@ index 0000000..73258d4
 +        filemode: '0640'
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_binary_dirs/rule.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_binary_dirs/rule.yml
 new file mode 100644
-index 0000000..a666c76
+index 00000000000..a666c768870
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_binary_dirs/rule.yml
 @@ -0,0 +1,57 @@
@@ -213,7 +207,7 @@ index 0000000..a666c76
 +        recursive: 'true'
 +        filemode: '0755'
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/all_dirs_ok.pass.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/all_dirs_ok.pass.sh
-index 3f7239d..af07846 100644
+index 3f7239deef9..af078463b05 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/all_dirs_ok.pass.sh
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/all_dirs_ok.pass.sh
 @@ -1,4 +1,4 @@
@@ -223,7 +217,7 @@ index 3f7239d..af07846 100644
  for dirPath in $DIRS; do
  	find "$dirPath" -perm /022 -type d -exec chmod go-w '{}' \;
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/owner_only_writable_dir.pass.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/owner_only_writable_dir.pass.sh
-index 1f68586..d58616b 100644
+index 1f68586853d..d58616bcafb 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/owner_only_writable_dir.pass.sh
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/owner_only_writable_dir.pass.sh
 @@ -1,5 +1,6 @@
@@ -235,7 +229,7 @@ index 1f68586..d58616b 100644
  	mkdir -p "$dirPath/testme" && chmod 700  "$dirPath/testme"
  done
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_lib.fail.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_lib.fail.sh
-index b60a726..98d18cd 100644
+index b60a7269568..98d18cde3ea 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_lib.fail.sh
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_lib.fail.sh
 @@ -1,4 +1,4 @@
@@ -245,7 +239,7 @@ index b60a726..98d18cd 100644
  for dirPath in $DIRS; do
  	mkdir -p "$dirPath/testme" && chmod 777  "$dirPath/testme"
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_usr_lib.fail.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_usr_lib.fail.sh
-index 5438b51..6df6e2f 100644
+index 5438b51bb6a..6df6e2f8f9b 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_usr_lib.fail.sh
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/dir_permissions_library_dirs/tests/world_writable_dir_on_usr_lib.fail.sh
 @@ -1,4 +1,4 @@
@@ -256,7 +250,7 @@ index 5438b51..6df6e2f 100644
  	mkdir -p "$dirPath/testme" && chmod 777 "$dirPath/testme"
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_audit_binaries/rule.yml b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_audit_binaries/rule.yml
 new file mode 100644
-index 0000000..da42e99
+index 00000000000..da42e997478
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_audit_binaries/rule.yml
 @@ -0,0 +1,78 @@
@@ -339,18 +333,18 @@ index 0000000..da42e99
 +            - /sbin/augenrules
 +        filemode: '0755'
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_binary_dirs/bash/shared.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_binary_dirs/bash/shared.sh
-index 5d95c98..ab89b27 100644
+index de2e1e98dfa..ab89b277a52 100644
 --- a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_binary_dirs/bash/shared.sh
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_binary_dirs/bash/shared.sh
 @@ -1,4 +1,4 @@
--# platform = Red Hat Virtualization 4,multi_platform_rhel,multi_platform_ol
+-# platform = Red Hat Virtualization 4,multi_platform_rhel,multi_platform_ol,multi_platform_sle
 +# platform = Red Hat Virtualization 4,multi_platform_rhel,multi_platform_ol,multi_platform_sle,multi_platform_ubuntu
  DIRS="/bin /usr/bin /usr/local/bin /sbin /usr/sbin /usr/local/sbin /usr/libexec"
  for dirPath in $DIRS; do
  	find "$dirPath" -perm /022 -exec chmod go-w '{}' \;
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_binary_dirs/tests/correct_permissions.pass.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_binary_dirs/tests/correct_permissions.pass.sh
 new file mode 100644
-index 0000000..59b8838
+index 00000000000..59b8838581c
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_binary_dirs/tests/correct_permissions.pass.sh
 @@ -0,0 +1,6 @@
@@ -362,7 +356,7 @@ index 0000000..59b8838
 +done
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_binary_dirs/tests/incorrect_permissions.fail.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_binary_dirs/tests/incorrect_permissions.fail.sh
 new file mode 100644
-index 0000000..9d9ce30
+index 00000000000..9d9ce30064b
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_binary_dirs/tests/incorrect_permissions.fail.sh
 @@ -0,0 +1,6 @@
@@ -374,7 +368,7 @@ index 0000000..9d9ce30
 +done
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/tests/correct_permissions.pass.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/tests/correct_permissions.pass.sh
 new file mode 100644
-index 0000000..de388e6
+index 00000000000..de388e63325
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/tests/correct_permissions.pass.sh
 @@ -0,0 +1,6 @@
@@ -386,7 +380,7 @@ index 0000000..de388e6
 +done
 diff --git a/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/tests/incorrect_permissions.fail.sh b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/tests/incorrect_permissions.fail.sh
 new file mode 100644
-index 0000000..913e75e
+index 00000000000..913e75e7b17
 --- /dev/null
 +++ b/linux_os/guide/system/permissions/files/permissions_within_important_dirs/file_permissions_library_dirs/tests/incorrect_permissions.fail.sh
 @@ -0,0 +1,7 @@
@@ -397,23 +391,8 @@ index 0000000..913e75e
 +    find "$dirPath" -type d -exec chmod go-w '{}' \;
 +    find "$dirPath" -type f -exec chmod go+w '{}' \;
 +done
-diff --git a/products/ubuntu2004/profiles/stig.profile b/products/ubuntu2004/profiles/stig.profile
-index 487de82..091e472 100644
---- a/products/ubuntu2004/profiles/stig.profile
-+++ b/products/ubuntu2004/profiles/stig.profile
-@@ -448,8 +448,10 @@ selections:
-     # UBTU-20-010421 The Ubuntu operating system must configure /var/log/syslog file to be owned by syslog.
- 
-     # UBTU-20-010422 The Ubuntu operating system must configure /var/log/syslog file with mode 0640 or less permissive.
-+    - file_permissions_var_log_syslog
- 
-     # UBTU-20-010423 The Ubuntu operating system must have directories that contain system commands set to a mode of 0755 or less permissive.
-+    - dir_permissions_binary_dirs
- 
-     # UBTU-20-010424 The Ubuntu operating system must have directories that contain system commands owned by root.
-     - dir_ownership_binary_dirs
 diff --git a/shared/templates/file_permissions/oval.template b/shared/templates/file_permissions/oval.template
-index 89083e8..6b3616a 100644
+index 89083e812c1..6b3616a7f42 100644
 --- a/shared/templates/file_permissions/oval.template
 +++ b/shared/templates/file_permissions/oval.template
 @@ -67,6 +67,11 @@

@@ -1,17 +1,3 @@
-From f284885e417d86c408c9f94db02b4b7066d316be Mon Sep 17 00:00:00 2001
-From: Watson Sato <wsato@redhat.com>
-Date: Mon, 7 Feb 2022 11:34:16 +0100
-Subject: [PATCH] Add RHEL-08-040321 to RHEL8 STIG profile
-
-The STIG doesn't recommend the systems to target the graphical
-environment by default.
----
- .../disabling_xwindows/xwindows_runlevel_target/rule.yml       | 1 +
- products/rhel8/profiles/stig.profile                           | 3 +++
- products/rhel8/profiles/stig_gui.profile                       | 3 +++
- tests/data/profile_stability/rhel8/stig.profile                | 1 +
- 4 files changed, 8 insertions(+)
-
 diff --git a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_runlevel_target/rule.yml b/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_runlevel_target/rule.yml
 index de0e359a44e..df56a30be80 100644
 --- a/linux_os/guide/services/xwindows/disabling_xwindows/xwindows_runlevel_target/rule.yml
