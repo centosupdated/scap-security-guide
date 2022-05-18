@@ -7,7 +7,7 @@
 
 Name:		scap-security-guide
 Version:	0.1.57
-Release:	6%{?dist}
+Release:	8%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 
 Group:		System Environment/Base
@@ -101,6 +101,9 @@ Patch81:		scap-security-guide-0.1.61-update_RHEL_08_010385-PR_8220.patch
 Patch82:		scap-security-guide-0.1.61-add_RHEL_08_0103789_include_sudoers-PR_8196.patch
 Patch83:		scap-security-guide-0.1.61-update_RHEL7_STIG-PR_8225.patch
 Patch84:		add-include-remediation-back-to-sudo_require_reauthentication.patch
+Patch85:		scap-security-guide-0.1.59-add-jinja-support-to-antivirus-rule-PR_7656.patch
+Patch86:		scap-security-guide-0.1.62-fix-antivirus-package-name-PR_8632.patch
+Patch87:		scap-security-guide-0.1.62-update-rhel7-stig-v3r7-PR_8636.patch
 
 BuildArch:	noarch
 
@@ -203,6 +206,14 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{_builddir}/%{name}-%{versio
 %endif
 
 %changelog
+* Tue May 03 2022 Watson Sato <wsato@redhat.com> - 0.1.57-8
+- Remove warning how to override audit buffer (RHBZ#1993822)
+
+* Wed Apr 27 2022 Watson Sato <wsato@redhat.com> - 0.1.57-7
+- Add warning how to override audit buffer (RHBZ#1993822)
+- Fix name of antivirus package in STIG profile (RHBZ#2066321)
+- Update RHEL7 DISA STIG profile to v3r7 (RHBZ#2079217)
+
 * Fri Feb 25 2022 Gabriel Becker <ggasparb@redhat.com> - 0.1.57-6
 - Fix bash remediation of sudo_require_reauthentication (RHBZ#2049532)
 
