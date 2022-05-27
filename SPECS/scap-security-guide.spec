@@ -6,7 +6,7 @@
 
 Name:		scap-security-guide
 Version:	0.1.60
-Release:	8%{?dist}
+Release:	9%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 License:	BSD-3-Clause
 Group:		Applications/System
@@ -72,6 +72,8 @@ Patch50:		scap-security-guide-0.1.62-sysctl_dont_ignore_all_symlinks-PR_8707.pat
 Patch51:		scap-security-guide-0.1.62-sysctl_dont_scan_usr_lib-PR_8718.patch
 Patch52:		scap-security-guide-0.1.62-sysctl-restrict_symlink_test_to_oval_5_10-PR_8721.patch
 Patch53:		scap-security-guide-0.1.62-update_rhel8_stig_v1r6-PR_8670.patch
+Patch54:		scap-security-guide-0.1.62-fix_oval_5_10_validation-PR_8782.patch
+Patch55:		scap-security-guide-0.1.62-fix_loop_variable_path-PR_8462.patch
 
 BuildRequires:	libxslt
 BuildRequires:	expat
@@ -176,9 +178,13 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 %endif
 
 %changelog
+* Tue May 17 2022 Watson Sato <wsato@redhat.com> - 0.1.60-9
+- Fix validation of OVAL 5.10 content (RHBZ#2079241)
+- Fix Ansible sysctl remediation (RHBZ#2079241)
+
 * Tue May 03 2022 Watson Sato <wsato@redhat.com> - 0.1.60-8
-- Update to ensure a sysctl option is not defined in multiple files (RHBZ#2082556)
-- Update RHEL8 STIG profile to V1R6 (RHBZ#2082556)
+- Update to ensure a sysctl option is not defined in multiple files (RHBZ#2079241)
+- Update RHEL8 STIG profile to V1R6 (RHBZ#2079241)
 
 * Thu Feb 24 2022 Watson Sato <wsato@redhat.com> - 0.1.60-7
 - Resize ANSSI kickstart partitions to accommodate GUI installs (RHBZ#2058033)
