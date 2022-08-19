@@ -6,7 +6,7 @@
 
 Name:		scap-security-guide
 Version:	0.1.63
-Release:	3%{?dist}
+Release:	4%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 License:	BSD-3-Clause
 Group:		Applications/System
@@ -34,6 +34,7 @@ Patch12:		scap-security-guide-0.1.64-add_platform_for_partition_existence-PR_920
 Patch13:		scap-security-guide-0.1.64-apply_partition_platform_to_rules-PR_9324.patch
 Patch14:		scap-security-guide-0.1.64-improve_handling_of_rsyslog_includes-PR_9326.patch
 Patch15:		scap-security-guide-0.1.64-fix_ansible_partition_conditional-PR_9339.patch
+Patch16:		scap-security-guide-0.1.64-fix_enable_fips_mode_s390x-PR_9355.patch
 
 BuildRequires:	libxslt
 BuildRequires:	expat
@@ -138,6 +139,9 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 %endif
 
 %changelog
+* Wed Aug 17 2022 Watson Sato <wsato@redhat.com> - 0.1.63-4
+- Fix check of enable_fips_mode on s390x (RHBZ#2070564)
+
 * Mon Aug 15 2022 Watson Sato <wsato@redhat.com> - 0.1.63-3
 - Fix Ansible partition conditional (RHBZ#2032403)
 
