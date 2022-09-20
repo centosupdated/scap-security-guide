@@ -1,0 +1,28 @@
+From a236dadf8c6f04f5f0f4ba68dd09baf4efda8a3e Mon Sep 17 00:00:00 2001
+From: Watson Sato <wsato@redhat.com>
+Date: Wed, 24 Aug 2022 10:10:40 +0200
+Subject: [PATCH 10/11] GRUB2 is not available on s390x
+
+Patch-name: scap-security-guide-0.1.64-grub2_not_on_s390x-PR_9394.patch
+Patch-status: GRUB2 is not available on s390x
+---
+ .../software/integrity/fips/grub2_enable_fips_mode/rule.yml    | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/linux_os/guide/system/software/integrity/fips/grub2_enable_fips_mode/rule.yml b/linux_os/guide/system/software/integrity/fips/grub2_enable_fips_mode/rule.yml
+index 5c1fc45ad0..8b6f4b4faf 100644
+--- a/linux_os/guide/system/software/integrity/fips/grub2_enable_fips_mode/rule.yml
++++ b/linux_os/guide/system/software/integrity/fips/grub2_enable_fips_mode/rule.yml
+@@ -29,6 +29,9 @@ rationale: |-
+ 
+ severity: high
+ 
++platforms:
++    - grub2
++
+ identifiers:
+     cce@rhel7: CCE-80359-3
+ 
+-- 
+2.37.2
+
