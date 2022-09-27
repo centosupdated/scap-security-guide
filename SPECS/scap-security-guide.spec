@@ -2,11 +2,11 @@
 %global _static_rhel6_content %{name}-0.1.52-2.el7_9-rhel6
 # https://fedoraproject.org/wiki/Changes/CMake_to_do_out-of-source_builds
 %global _vpath_builddir build
-%global _default_patch_fuzz 2
+# global _default_patch_fuzz 2  # Normally shouldn't be needed as patches should apply cleanly
 
 Name:		scap-security-guide
-Version:	0.1.60
-Release:	7%{?dist}
+Version:	0.1.63
+Release:	4%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 License:	BSD-3-Clause
 Group:		Applications/System
@@ -19,52 +19,22 @@ BuildArch:	noarch
 
 # Patch allows only OSPP, PCI-DSS, E8 and STIG profiles in RHEL8 datastream
 Patch0:		disable-not-in-good-shape-profiles.patch
-Patch1:		scap-security-guide-0.1.61-file_groupowner-PR_7791.patch
-Patch2:		scap-security-guide-0.1.61-file_owner-PR_7789.patch
-Patch3:		scap-security-guide-0.1.61-file_permissions-PR_7788.patch
-Patch4:		scap-security-guide-0.1.61-update_RHEL_08_010287-PR_8051.patch
-Patch5:		scap-security-guide-0.1.61-add_RHEL_08_010331-PR_8055.patch
-Patch6:		scap-security-guide-0.1.61-rhel8_stig_v1r5-PR_8050.patch
-Patch7:		scap-security-guide-0.1.61-RC_277_245-PR_8069.patch
-Patch8:		scap-security-guide-0.1.61-RC_248_249-PR_8071.patch
-Patch9:		scap-security-guide-0.1.61-RC_251-PR_8072.patch
-Patch10:		scap-security-guide-0.1.61-RC_246_250-PR_8070.patch
-Patch11:		scap-security-guide-0.1.61-RC_247-PR_8114.patch
-Patch12:		scap-security-guide-0.1.61-RC_254-PR_8113.patch
-Patch13:		scap-security-guide-0.1.61-RC_253-PR_8111.patch
-Patch14:		scap-security-guide-0.1.61-RC_255-PR_8112.patch
-Patch15:		scap-security-guide-0.1.61-add_RHEL_08_010359-PR_8131.patch
-Patch16:		scap-security-guide-0.1.61-RC_244-PR_8133.patch
-Patch17:		scap-security-guide-0.1.61-update_RHEL_STIG-PR_8130.patch
-Patch18:		scap-security-guide-0.1.61-update_RHEL_08_STIG-PR_8139.patch
-Patch19:		scap-security-guide-0.1.61-remove_RHEL_08_010560-PR_8145.patch
-Patch20:		scap-security-guide-0.1.61-add_RHEL_08_040321-PR_8169.patch
-Patch21:		scap-security-guide-0.1.61-add_RHEL_08_020221-PR_8173.patch
-Patch22:		scap-security-guide-0.1.61-update_RHEL_08_040320-PR_8170.patch
-Patch23:		scap-security-guide-0.1.61-rhel8_stig_audit_rules-PR_8174.patch
-Patch24:		scap-security-guide-0.1.61-update_RHEL_08_010030-PR_8183.patch
-Patch25:		scap-security-guide-0.1.61-selinux_state_rhel8_anssi_enhanced-PR_8182.patch
-Patch26:		scap-security-guide-0.1.61-update_accounts_password_template-PR_8164.patch
-Patch27:		scap-security-guide-0.1.61-update_RHEL_08_010383-PR_8138.patch
-Patch28:		scap-security-guide-0.1.61-remove_client_alive_max-PR_8197.patch
-Patch29:		scap-security-guide-0.1.61-pwquality-PR_8185.patch
-Patch30:		scap-security-guide-0.1.61-update_RHEL_08_020041-PR_8146.patch
-Patch31:		scap-security-guide-0.1.61-rhel86_ospp_fix_audit_ospp_general-PR_8152.patch
-Patch32:		scap-security-guide-0.1.61-chrony_maxpoll-PR_8187.patch
-Patch33:		scap-security-guide-0.1.61-add_missing_srgs-PR_8218.patch
-Patch34:		scap-security-guide-0.1.61-sudoers_timestamp_timeout-PR_8220.patch
-Patch35:		scap-security-guide-0.1.61-rhel9_ospp_remove_kernel_rules-PR_8092.patch
-Patch36:		scap-security-guide-0.1.61-grub2_rule_desc_update-PR_8184.patch
-Patch37:		scap-security-guide-0.1.61-grub2_template_fix-PR_8180.patch
-Patch38:		scap-security-guide-0.1.61-rear_not_applicable_aarch64-PR_8221.patch
-Patch39:		scap-security-guide-0.1.61-add_RHEL_08_0103789_include_sudoers-PR_8196.patch
-Patch40:		scap-security-guide-0.1.61-fix-ansible-service-disabled-task-PR_8226.patch
-Patch41:		scap-security-guide-0.1.61-dont-remove-krb5-workstation-on-ovirt-PR_8233.patch
-Patch42:		scap-security-guide-0.1.61-remove_tmux_process_running_check-PR_8246.patch
-Patch43:		scap-security-guide-0.1.61-fix_bug_in_delta_tailering_script-PR_8245.patch
-Patch44:		scap-security-guide-0.1.61-fix_enable_fips_mode-PR_8255.patch
-Patch45:		scap-security-guide-0.1.61-delta_tailoring_fix-PR_8262.patch
-Patch46:		scap-security-guide-0.1.61-resize-anssi-kickstart-partitions-PR_8261.patch
+Patch1:		scap-security-guide-0.1.64-stig_bump_version-PR_9276.patch
+Patch2:		scap-security-guide-0.1.64-stig_ipv4_forwarding-PR_9277.patch
+Patch3:		scap-security-guide-0.1.64-stig_aide-PR_9282.patch
+Patch4:		scap-security-guide-0.1.64-stig_sudoers_includes-PR_9283.patch
+Patch5:		scap-security-guide-0.1.64-sysctl_template_multivalue-PR_9147.patch
+Patch6:		scap-security-guide-0.1.64-stig_sysctl_multivalue_rules-PR_9286.patch
+Patch7:		scap-security-guide-0.1.64-stig_readd_ssh_rules-PR_9318.patch
+Patch8:		scap-security-guide-0.1.64-ospp_autselect_minimal-PR_9298.patch
+Patch9:		scap-security-guide-0.1.64-ospp_grub_disable_recovery-PR_9321.patch
+Patch10:		scap-security-guide-0.1.64-warning_about_queues_for_rsyslog_remote_loghost-PR_9305.patch
+Patch11:		scap-security-guide-0.1.64-fix_sudoers_defaults-PR_9299.patch
+Patch12:		scap-security-guide-0.1.64-add_platform_for_partition_existence-PR_9204.patch
+Patch13:		scap-security-guide-0.1.64-apply_partition_platform_to_rules-PR_9324.patch
+Patch14:		scap-security-guide-0.1.64-improve_handling_of_rsyslog_includes-PR_9326.patch
+Patch15:		scap-security-guide-0.1.64-fix_ansible_partition_conditional-PR_9339.patch
+Patch16:		scap-security-guide-0.1.64-fix_enable_fips_mode_s390x-PR_9355.patch
 
 BuildRequires:	libxslt
 BuildRequires:	expat
@@ -169,6 +139,35 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 %endif
 
 %changelog
+* Wed Aug 17 2022 Watson Sato <wsato@redhat.com> - 0.1.63-4
+- Fix check of enable_fips_mode on s390x (RHBZ#2070564)
+
+* Mon Aug 15 2022 Watson Sato <wsato@redhat.com> - 0.1.63-3
+- Fix Ansible partition conditional (RHBZ#2032403)
+
+* Wed Aug 10 2022 Vojtech Polasek <vpolasek@redhat.com> - 0.1.63-2
+- aligning with the latest STIG update (RHBZ#2112937)
+- OSPP: use Authselect minimal profile (RHBZ#2117192)
+- OSPP: change rules for protecting of boot (RHBZ#2116440)
+- add warning about configuring of TCP queues to rsyslog_remote_loghost (RHBZ#2078974)
+- fix handling of Defaults clause in sudoers (RHBZ#2083109)
+- make rules checking for mount options of /tmp and /var/tmp applicable only when the partition really exists (RHBZ#2032403)
+- fix handling of Rsyslog include directives (RHBZ#2075384)
+
+* Mon Aug 01 2022 Vojtech Polasek <vpolasek@redhat.com> - 0.1.63-1
+- Rebase to a new upstream release 0.1.63 (RHBZ#2070564)
+
+* Wed Jun 01 2022 Matej Tyc <matyc@redhat.com> - 0.1.62-1
+- Rebase to a new upstream release (RHBZ#2070564)
+
+* Tue May 17 2022 Watson Sato <wsato@redhat.com> - 0.1.60-9
+- Fix validation of OVAL 5.10 content (RHBZ#2079241)
+- Fix Ansible sysctl remediation (RHBZ#2079241)
+
+* Tue May 03 2022 Watson Sato <wsato@redhat.com> - 0.1.60-8
+- Update to ensure a sysctl option is not defined in multiple files (RHBZ#2079241)
+- Update RHEL8 STIG profile to V1R6 (RHBZ#2079241)
+
 * Thu Feb 24 2022 Watson Sato <wsato@redhat.com> - 0.1.60-7
 - Resize ANSSI kickstart partitions to accommodate GUI installs (RHBZ#2058033)
 
