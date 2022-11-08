@@ -1,11 +1,10 @@
-From 07261c69afcdc5f9afcdd5aefc2ee9510d705f37 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Jan=20=C4=8Cern=C3=BD?= <jcerny@redhat.com>
-Date: Wed, 3 Aug 2022 13:08:25 +0200
-Subject: [PATCH 6/8] Merge pull request #9283 from
- yuumasato/accept_sudoers_without_includes
+From 7e46b59d2227dea50ca173d799bce7fa14b57ab1 Mon Sep 17 00:00:00 2001
+From: Watson Sato <wsato@redhat.com>
+Date: Tue, 2 Aug 2022 15:57:52 +0200
+Subject: [PATCH 1/2] Accept sudoers files without includes as compliant
 
-Patch-name: scap-security-guide-0.1.64-accept_sudoers_wihout_includes-PR_9283.patch
-Patch-status: Accept sudoers files without includes as compliant
+Update rule sudoers_default_includedir to accept as compliant sudoers
+files that don't have any #include or #includedir directive
 ---
  .../oval/shared.xml                           | 24 +++++++++++++++----
  .../sudo/sudoers_default_includedir/rule.yml  |  8 ++++---
@@ -14,7 +13,7 @@ Patch-status: Accept sudoers files without includes as compliant
  rename linux_os/guide/system/software/sudo/sudoers_default_includedir/tests/{no_includedir.fail.sh => no_includedir.pass.sh} (51%)
 
 diff --git a/linux_os/guide/system/software/sudo/sudoers_default_includedir/oval/shared.xml b/linux_os/guide/system/software/sudo/sudoers_default_includedir/oval/shared.xml
-index 59cab0b89d..82095acc6e 100644
+index 59cab0b89de..629fbe8c6d2 100644
 --- a/linux_os/guide/system/software/sudo/sudoers_default_includedir/oval/shared.xml
 +++ b/linux_os/guide/system/software/sudo/sudoers_default_includedir/oval/shared.xml
 @@ -1,10 +1,16 @@
@@ -32,8 +31,8 @@ index 59cab0b89d..82095acc6e 100644
 +      </criteria>
 +      <criteria operator="AND">
 +        <criterion comment="Check /etc/sudoers for #includedir" test_ref="test_sudoers_default_includedir" />
-+        <criterion comment="Check /etc/sudoers doesn't have any #include" test_ref="test_sudoers_without_include" />
-+        <criterion comment="Check /etc/sudoers.d doesn't have any #include or #includedir" test_ref="test_sudoersd_without_includes" />
++        <criterion comment="Check /etc/sudoers for #include" test_ref="test_sudoers_without_include" />
++        <criterion comment="Check /etc/sudoers.d for includes" test_ref="test_sudoersd_without_includes" />
 +      </criteria>
      </criteria>
    </definition>
@@ -56,7 +55,7 @@ index 59cab0b89d..82095acc6e 100644
        comment="audit augenrules rmmod" id="test_sudoersd_without_includes" version="1">
      <ind:object object_ref="object_sudoersd_without_includes" />
 diff --git a/linux_os/guide/system/software/sudo/sudoers_default_includedir/rule.yml b/linux_os/guide/system/software/sudo/sudoers_default_includedir/rule.yml
-index aa2aaee19f..83bfb0183b 100644
+index aa2aaee19f8..83bfb0183bd 100644
 --- a/linux_os/guide/system/software/sudo/sudoers_default_includedir/rule.yml
 +++ b/linux_os/guide/system/software/sudo/sudoers_default_includedir/rule.yml
 @@ -8,9 +8,11 @@ description: |-
@@ -78,7 +77,7 @@ diff --git a/linux_os/guide/system/software/sudo/sudoers_default_includedir/test
 similarity index 51%
 rename from linux_os/guide/system/software/sudo/sudoers_default_includedir/tests/no_includedir.fail.sh
 rename to linux_os/guide/system/software/sudo/sudoers_default_includedir/tests/no_includedir.pass.sh
-index 1e0ab8aea9..fe73cb2507 100644
+index 1e0ab8aea92..fe73cb25076 100644
 --- a/linux_os/guide/system/software/sudo/sudoers_default_includedir/tests/no_includedir.fail.sh
 +++ b/linux_os/guide/system/software/sudo/sudoers_default_includedir/tests/no_includedir.pass.sh
 @@ -1,4 +1,4 @@
@@ -87,6 +86,28 @@ index 1e0ab8aea9..fe73cb2507 100644
  
 -sed -i "/#includedir.*/d" /etc/sudoers
 +sed -i "/#include(dir)?.*/d" /etc/sudoers
--- 
-2.37.1
 
+From 28967d81eeea19f172ad0fd43ad3f58b203e1411 Mon Sep 17 00:00:00 2001
+From: Watson Sato <wsato@redhat.com>
+Date: Wed, 3 Aug 2022 12:01:12 +0200
+Subject: [PATCH 2/2] Improve definition's comments
+
+---
+ .../software/sudo/sudoers_default_includedir/oval/shared.xml  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/linux_os/guide/system/software/sudo/sudoers_default_includedir/oval/shared.xml b/linux_os/guide/system/software/sudo/sudoers_default_includedir/oval/shared.xml
+index 629fbe8c6d2..82095acc6ed 100644
+--- a/linux_os/guide/system/software/sudo/sudoers_default_includedir/oval/shared.xml
++++ b/linux_os/guide/system/software/sudo/sudoers_default_includedir/oval/shared.xml
+@@ -8,8 +8,8 @@
+       </criteria>
+       <criteria operator="AND">
+         <criterion comment="Check /etc/sudoers for #includedir" test_ref="test_sudoers_default_includedir" />
+-        <criterion comment="Check /etc/sudoers for #include" test_ref="test_sudoers_without_include" />
+-        <criterion comment="Check /etc/sudoers.d for includes" test_ref="test_sudoersd_without_includes" />
++        <criterion comment="Check /etc/sudoers doesn't have any #include" test_ref="test_sudoers_without_include" />
++        <criterion comment="Check /etc/sudoers.d doesn't have any #include or #includedir" test_ref="test_sudoersd_without_includes" />
+       </criteria>
+     </criteria>
+   </definition>

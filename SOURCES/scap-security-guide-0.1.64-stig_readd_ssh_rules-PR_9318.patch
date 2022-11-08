@@ -1,11 +1,9 @@
-From 44bcccbe3a3b00ef1151089b0faacf82770bdc98 Mon Sep 17 00:00:00 2001
-From: Matthew Burket <mburket@redhat.com>
-Date: Tue, 9 Aug 2022 13:09:07 -0500
-Subject: [PATCH 8/8] Merge pull request #9318 from
- ggbecker/reintroduce-sshd-timeout
+From e368a515911cd09727d8cd1c7e8b46dc7bdff4fa Mon Sep 17 00:00:00 2001
+From: Gabriel Becker <ggasparb@redhat.com>
+Date: Tue, 9 Aug 2022 17:28:33 +0200
+Subject: [PATCH] Reintroduce back the sshd timeout rules in RHEL8 STIG
+ profile.
 
-Patch-name: scap-security-guide-0.1.64-readd-sshd_timeout-rules-PR_9318.patch
-Patch-status: Reintroduce back the sshd timeout rules in RHEL8 STIG profile
 ---
  .../ssh/ssh_server/sshd_set_idle_timeout/rule.yml  |  1 +
  .../ssh/ssh_server/sshd_set_keepalive_0/rule.yml   |  1 +
@@ -15,7 +13,7 @@ Patch-status: Reintroduce back the sshd timeout rules in RHEL8 STIG profile
  5 files changed, 13 insertions(+), 7 deletions(-)
 
 diff --git a/linux_os/guide/services/ssh/ssh_server/sshd_set_idle_timeout/rule.yml b/linux_os/guide/services/ssh/ssh_server/sshd_set_idle_timeout/rule.yml
-index 46ea0558a4..1e9c617275 100644
+index 46ea0558a42..1e9c6172758 100644
 --- a/linux_os/guide/services/ssh/ssh_server/sshd_set_idle_timeout/rule.yml
 +++ b/linux_os/guide/services/ssh/ssh_server/sshd_set_idle_timeout/rule.yml
 @@ -57,6 +57,7 @@ references:
@@ -27,7 +25,7 @@ index 46ea0558a4..1e9c617275 100644
      stigid@sle15: SLES-15-010280
      stigid@ubuntu2004: UBTU-20-010037
 diff --git a/linux_os/guide/services/ssh/ssh_server/sshd_set_keepalive_0/rule.yml b/linux_os/guide/services/ssh/ssh_server/sshd_set_keepalive_0/rule.yml
-index 0f0693ddc6..f6e98a61d9 100644
+index 0f0693ddc6c..f6e98a61d9a 100644
 --- a/linux_os/guide/services/ssh/ssh_server/sshd_set_keepalive_0/rule.yml
 +++ b/linux_os/guide/services/ssh/ssh_server/sshd_set_keepalive_0/rule.yml
 @@ -53,6 +53,7 @@ references:
@@ -39,7 +37,7 @@ index 0f0693ddc6..f6e98a61d9 100644
      stigid@sle15: SLES-15-010320
      vmmsrg: SRG-OS-000480-VMM-002000
 diff --git a/products/rhel8/profiles/stig.profile b/products/rhel8/profiles/stig.profile
-index 6b44436a2b..124b7520d3 100644
+index 6b44436a2b1..124b7520d3a 100644
 --- a/products/rhel8/profiles/stig.profile
 +++ b/products/rhel8/profiles/stig.profile
 @@ -170,13 +170,13 @@ selections:
@@ -64,7 +62,7 @@ index 6b44436a2b..124b7520d3 100644
      # RHEL-08-010210
      - file_permissions_var_log_messages
 diff --git a/tests/data/profile_stability/rhel8/stig.profile b/tests/data/profile_stability/rhel8/stig.profile
-index 47f53a9d02..6c75d0ae1b 100644
+index 47f53a9d023..6c75d0ae1b1 100644
 --- a/tests/data/profile_stability/rhel8/stig.profile
 +++ b/tests/data/profile_stability/rhel8/stig.profile
 @@ -369,6 +369,8 @@ selections:
@@ -77,7 +75,7 @@ index 47f53a9d02..6c75d0ae1b 100644
  - sshd_x11_use_localhost
  - sssd_certificate_verification
 diff --git a/tests/data/profile_stability/rhel8/stig_gui.profile b/tests/data/profile_stability/rhel8/stig_gui.profile
-index c4e60ddcde..8a7a469b94 100644
+index c4e60ddcde5..8a7a469b940 100644
 --- a/tests/data/profile_stability/rhel8/stig_gui.profile
 +++ b/tests/data/profile_stability/rhel8/stig_gui.profile
 @@ -379,6 +379,8 @@ selections:
@@ -89,6 +87,3 @@ index c4e60ddcde..8a7a469b94 100644
  - sshd_use_strong_rng
  - sshd_x11_use_localhost
  - sssd_certificate_verification
--- 
-2.37.1
-
