@@ -6,7 +6,7 @@
 
 Name:		scap-security-guide
 Version:	0.1.63
-Release:	4%{?dist}
+Release:	5%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 License:	BSD-3-Clause
 Group:		Applications/System
@@ -35,6 +35,23 @@ Patch13:		scap-security-guide-0.1.64-apply_partition_platform_to_rules-PR_9324.p
 Patch14:		scap-security-guide-0.1.64-improve_handling_of_rsyslog_includes-PR_9326.patch
 Patch15:		scap-security-guide-0.1.64-fix_ansible_partition_conditional-PR_9339.patch
 Patch16:		scap-security-guide-0.1.64-fix_enable_fips_mode_s390x-PR_9355.patch
+Patch17:		scap-security-guide-0.1.64-sshd_ciphers_regex-PR_9486.patch
+Patch18:		scap-security-guide-0.1.65-update_rhel8_stig_to_v1r8-PR_9780.patch
+Patch19:		scap-security-guide-0.1.65-stig_rhel8_sshd_disable_compression-PR_9798.patch
+Patch20:		scap-security-guide-0.1.65-stig_rhel8_ClientAliveCountMax-PR_9784.patch
+Patch21:		scap-security-guide-0.1.65-pam_retry_conflicts_and_duplicates-PR_9805.patch
+Patch22:		scap-security-guide-0.1.65-accounts_passwords_conflicts_and_duplicates-PR_9804.patch
+Patch23:		scap-security-guide-0.1.65-stig_rhel8_rekeylimit-PR_9800.patch
+Patch24:		scap-security-guide-0.1.65-sysctl_usr_local_lib_sysctl.d-PR_9818.patch
+Patch25:		scap-security-guide-0.1.65-add_fapolicy_default_deny-PR_9278.patch
+Patch26:		scap-security-guide-0.1.65-rhel8_stig_v1r8_RHEL_08_020352-PR_9816.patch
+Patch27:		scap-security-guide-0.1.65-RHEL_08_040137_v1r8-PR_9817.patch
+Patch28:		scap-security-guide-0.1.66-map_stig_rhel_08_040400-PR_9878.patch
+Patch29:		scap-security-guide-0.1.64-add_warning_ip_forwarding-PR_9555.patch
+Patch30:		scap-security-guide-0.1.65-refactor_firewalld_sshd_port_enabled-PR_9712.patch
+Patch31:		scap-security-guide-0.1.65-ansible214_compatibility-PR_9807.patch
+Patch32:		scap-security-guide-0.1.65-align_ansible_services_template-PR_9806.patch
+Patch33:		scap-security-guide-0.1.65-realign_ansible_services_without_warn-PR_9819.patch
 
 BuildRequires:	libxslt
 BuildRequires:	expat
@@ -139,6 +156,12 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 %endif
 
 %changelog
+* Tue Jan 10 2023 Watson Sato <wsato@redhat.com> - 0.1.63-5
+- Update RHEL8 STIG profile to V1R8 (RHBZ#2148446)
+- Add rule warning for sysctl IPv4 forwarding config (RHBZ#2118758)
+- Fix remediation for firewalld_sshd_port_enabled (RHBZ#2116474)
+- Fix compatibility with Ansible 2.14
+
 * Wed Aug 17 2022 Watson Sato <wsato@redhat.com> - 0.1.63-4
 - Fix check of enable_fips_mode on s390x (RHBZ#2070564)
 
