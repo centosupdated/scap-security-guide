@@ -6,7 +6,7 @@
 %global _static_rhel6_content %{name}-0.1.52-2.el7_9-rhel6
 
 Name:		scap-security-guide
-Version:	0.1.63
+Version:	0.1.66
 Release:	1%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 
@@ -16,28 +16,18 @@ URL:		https://github.com/ComplianceAsCode/content
 Source0:	%{name}-%{version}.tar.bz2
 # Include tarball with last shipped rhel6 content
 Source1:	%{_static_rhel6_content}.tar.bz2
-# Disable profiles that are not in good shape for products/rhel8
+# Patch prevents cjis, rht-ccp and standard profiles in RHEL8 datastream
 Patch0:	 disable-not-in-good-shape-profiles.patch
-# Accept sudoers files without includes as compliant
-Patch1:	 scap-security-guide-0.1.64-accept_sudoers_without_includes-PR_9283.patch
-# Add -F perm=x filter on RHEL7 privileged commands rules
-Patch2:	 scap-security-guide-0.1.64-add_perm_x_privileged_commands-PR_9289.patch
-# Add the AUID filters on RHEL7 audit kernel module rules
-Patch3:	 scap-security-guide-0.1.64-add_auid_filters_kernel_module_rules-PR_9290.patch
-# Add AUID filters on audit_rules_kernel_module_loading
-Patch4:	 scap-security-guide-0.1.64-auid_filter_audit_rules_kernel_module_loading-PR_9371.patch
-# Update RHEL7 STIG to V3R8
-Patch5:	 scap-security-guide-0.1.64-update_rhel7_stig_to_v3r8-PR_9317.patch
-# add warning to audit_rules_for_ospp
-Patch6:	 scap-security-guide-0.1.64-add_warning_audit_rules_for_ospp-PR_9303.patch
-# Don't fail enable_fips_mode if /etc/grubenv is missing on s390x
-Patch7:	 scap-security-guide-0.1.64-fix_fips_enable_fips_mode_x390x-PR_9355.patch
-# Put smartcard rules with pam_pkcs11 out of s390x
-Patch8:	 scap-security-guide-0.1.64-pam_pkcs11_not_on_s390x-PR_9389.patch
-# GRUB2 is not available on s390x
-Patch9:	 scap-security-guide-0.1.64-grub2_not_on_s390x-PR_9394.patch
-# Ensure smartcard_auth check and remediation work on RHEL7
-Patch10:	scap-security-guide-0.1.64-fix_smartcard_auth_rhel7-PR_9387.patch
+# Rsyslog files rules remediations
+Patch1:	 scap-security-guide-0.1.67-rsyslog_files_rules_remediations-PR_9789.patch
+# Extends rsyslog_logfiles_attributes_modify template for permissions
+Patch2:	 scap-security-guide-0.1.67-rsyslog_files_permissions_template-PR_10139.patch
+# Change custom zones check in firewalld_sshd_port_enabled
+Patch3:	 scap-security-guide-0.1.67-firewalld_sshd_port_enabled_tests-PR_10162.patch
+# Accept required and requisite control flag for pam_pwhistory
+Patch4:	 scap-security-guide-0.1.67-pwhistory_control-PR_10175.patch
+# remove rule logind_session_timeout and associated variable from profiles
+Patch5:	 scap-security-guide-0.1.67-remove_logind_session_timeout_from_profiles-PR_10202.patch
 
 BuildArch:	noarch
 
@@ -140,6 +130,16 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{_builddir}/%{name}-%{versio
 %endif
 
 %changelog
+* Tue Feb 14 2023 Watson Sato <wsato@redhat.com> - 0.1.66-1
+- Rebase to a new upstream release 0.1.66 (RHBZ#2158410)
+- Update RHEL7 STIG profile to V3R10 (RHBZ#2152657)
+- Align file_permissions_sshd_private_key with DISA Benchmark (RHBZ#2123284)
+- Fix remediation of audit watch rules (RHBZ#2123367)
+- Fix check firewalld_sshd_port_enabled (RHBZ#2158410)
+- Fix accepted control flags for pam_pwhistory (RHBZ#2158410)
+- Unselect rule logind_session_timeout (RHBZ#2158410)
+- Add support rainer scripts in rsyslog rules (RHBZ#2170038)
+
 * Tue Aug 09 2022 Watson Sato <wsato@redhat.com> - 0.1.63-1
 - Update to the latest upstream release (RHBZ#2116359)
 - Fix SSH Key permissions (RHBZ#2021258)
