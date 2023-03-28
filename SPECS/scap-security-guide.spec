@@ -5,8 +5,8 @@
 # global _default_patch_fuzz 2  # Normally shouldn't be needed as patches should apply cleanly
 
 Name:		scap-security-guide
-Version:	0.1.63
-Release:	4%{?dist}
+Version:	0.1.66
+Release:	2%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 License:	BSD-3-Clause
 Group:		Applications/System
@@ -14,27 +14,20 @@ URL:		https://github.com/ComplianceAsCode/content/
 Source0:	https://github.com/ComplianceAsCode/content/releases/download/v%{version}/scap-security-guide-%{version}.tar.bz2
 # Include tarball with last released rhel6 content
 Source1:	%{_static_rhel6_content}.tar.bz2
+# Patch prevents cjis, rht-ccp and standard profiles in RHEL8 datastream
+Patch0:	 disable-not-in-good-shape-profiles.patch
+# Rsyslog files rules remediations
+Patch1:	 scap-security-guide-0.1.67-rsyslog_files_rules_remediations-PR_9789.patch
+# Extends rsyslog_logfiles_attributes_modify template for permissions
+Patch2:	 scap-security-guide-0.1.67-rsyslog_files_permissions_template-PR_10139.patch
+# Change custom zones check in firewalld_sshd_port_enabled
+Patch3:	 scap-security-guide-0.1.67-firewalld_sshd_port_enabled_tests-PR_10162.patch
+# Accept required and requisite control flag for pam_pwhistory
+Patch4:	 scap-security-guide-0.1.67-pwhistory_control-PR_10175.patch
+# remove rule logind_session_timeout and associated variable from profiles
+Patch5:	 scap-security-guide-0.1.67-remove_logind_session_timeout_from_profiles-PR_10202.patch
 
 BuildArch:	noarch
-
-# Patch allows only OSPP, PCI-DSS, E8 and STIG profiles in RHEL8 datastream
-Patch0:		disable-not-in-good-shape-profiles.patch
-Patch1:		scap-security-guide-0.1.64-stig_bump_version-PR_9276.patch
-Patch2:		scap-security-guide-0.1.64-stig_ipv4_forwarding-PR_9277.patch
-Patch3:		scap-security-guide-0.1.64-stig_aide-PR_9282.patch
-Patch4:		scap-security-guide-0.1.64-stig_sudoers_includes-PR_9283.patch
-Patch5:		scap-security-guide-0.1.64-sysctl_template_multivalue-PR_9147.patch
-Patch6:		scap-security-guide-0.1.64-stig_sysctl_multivalue_rules-PR_9286.patch
-Patch7:		scap-security-guide-0.1.64-stig_readd_ssh_rules-PR_9318.patch
-Patch8:		scap-security-guide-0.1.64-ospp_autselect_minimal-PR_9298.patch
-Patch9:		scap-security-guide-0.1.64-ospp_grub_disable_recovery-PR_9321.patch
-Patch10:		scap-security-guide-0.1.64-warning_about_queues_for_rsyslog_remote_loghost-PR_9305.patch
-Patch11:		scap-security-guide-0.1.64-fix_sudoers_defaults-PR_9299.patch
-Patch12:		scap-security-guide-0.1.64-add_platform_for_partition_existence-PR_9204.patch
-Patch13:		scap-security-guide-0.1.64-apply_partition_platform_to_rules-PR_9324.patch
-Patch14:		scap-security-guide-0.1.64-improve_handling_of_rsyslog_includes-PR_9326.patch
-Patch15:		scap-security-guide-0.1.64-fix_ansible_partition_conditional-PR_9339.patch
-Patch16:		scap-security-guide-0.1.64-fix_enable_fips_mode_s390x-PR_9355.patch
 
 BuildRequires:	libxslt
 BuildRequires:	expat
@@ -139,6 +132,28 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 %endif
 
 %changelog
+* Mon Feb 13 2023 Watson Sato <wsato@redhat.com> - 0.1.66-2
+- Unselect rule logind_session_timeout (RHBZ#2158404)
+
+* Mon Feb 06 2023 Watson Sato <wsato@redhat.com> - 0.1.66-1
+- Rebase to a new upstream release 0.1.66 (RHBZ#2158404)
+- Update RHEL8 STIG profile to V1R9 (RHBZ#2152658)
+- Fix levels of CIS rules (RHBZ#2162803)
+- Remove unused RHEL8 STIG control file (RHBZ#2156192)
+- Fix accounts_password_pam_unix_remember's check and remediations (RHBZ#2153547)
+- Fix handling of space in sudo_require_reauthentication (RHBZ#2152208)
+- Add rule for audit immutable login uids (RHBZ#2151553)
+- Fix remediation of audit watch rules (RHBZ#2119356)
+- Align file_permissions_sshd_private_key with DISA Benchmark (RHBZ#2115343)
+- Fix applicability of kerberos rules (RHBZ#2099394)
+- Add support rainer scripts in rsyslog rules (RHBZ#2072444)
+
+* Tue Jan 10 2023 Watson Sato <wsato@redhat.com> - 0.1.63-5
+- Update RHEL8 STIG profile to V1R8 (RHBZ#2148446)
+- Add rule warning for sysctl IPv4 forwarding config (RHBZ#2118758)
+- Fix remediation for firewalld_sshd_port_enabled (RHBZ#2116474)
+- Fix compatibility with Ansible 2.14
+
 * Wed Aug 17 2022 Watson Sato <wsato@redhat.com> - 0.1.63-4
 - Fix check of enable_fips_mode on s390x (RHBZ#2070564)
 
