@@ -133,19 +133,26 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{buildroot}%{_docdir}/%{name
 
 %changelog
 * Mon Feb 13 2023 Watson Sato <wsato@redhat.com> - 0.1.66-2
-- Unselect rule logind_session_timeout (RHBZ#2168079)
+- Unselect rule logind_session_timeout (RHBZ#2158404)
 
 * Mon Feb 06 2023 Watson Sato <wsato@redhat.com> - 0.1.66-1
-- Rebase to a new upstream release 0.1.66 (RHBZ#2168079)
-- Update RHEL8 STIG profile to V1R9 (RHBZ#2168075)
-- Fix levels of CIS rules (RHBZ#2168072)
-- Remove unused RHEL8 STIG control file (RHBZ#2168069)
-- Fix handling of space in sudo_require_reauthentication (RHBZ#2168066)
-- Add rule for audit immutable login uids (RHBZ#2168063)
-- Fix remediation of audit watch rules (RHBZ#2168060)
-- Align file_permissions_sshd_private_key with DISA Benchmark (RHBZ#2168057)
-- Fix applicability of kerberos rules (RHBZ#2168054)
-- Add support rainer scripts in rsyslog rules (RHBZ#2168050)
+- Rebase to a new upstream release 0.1.66 (RHBZ#2158404)
+- Update RHEL8 STIG profile to V1R9 (RHBZ#2152658)
+- Fix levels of CIS rules (RHBZ#2162803)
+- Remove unused RHEL8 STIG control file (RHBZ#2156192)
+- Fix accounts_password_pam_unix_remember's check and remediations (RHBZ#2153547)
+- Fix handling of space in sudo_require_reauthentication (RHBZ#2152208)
+- Add rule for audit immutable login uids (RHBZ#2151553)
+- Fix remediation of audit watch rules (RHBZ#2119356)
+- Align file_permissions_sshd_private_key with DISA Benchmark (RHBZ#2115343)
+- Fix applicability of kerberos rules (RHBZ#2099394)
+- Add support rainer scripts in rsyslog rules (RHBZ#2072444)
+
+* Tue Jan 10 2023 Watson Sato <wsato@redhat.com> - 0.1.63-5
+- Update RHEL8 STIG profile to V1R8 (RHBZ#2148446)
+- Add rule warning for sysctl IPv4 forwarding config (RHBZ#2118758)
+- Fix remediation for firewalld_sshd_port_enabled (RHBZ#2116474)
+- Fix compatibility with Ansible 2.14
 
 * Wed Aug 17 2022 Watson Sato <wsato@redhat.com> - 0.1.63-4
 - Fix check of enable_fips_mode on s390x (RHBZ#2070564)

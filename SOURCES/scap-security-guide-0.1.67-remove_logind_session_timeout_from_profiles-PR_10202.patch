@@ -1,4 +1,4 @@
-From 96ef6ed5f2e74b83c366c9704b37904731e526a1 Mon Sep 17 00:00:00 2001
+From 775dec7b479f9fa900fa46d174b202efc14407fa Mon Sep 17 00:00:00 2001
 From: Watson Sato <wsato@redhat.com>
 Date: Mon, 13 Feb 2023 11:14:40 +0100
 Subject: [PATCH 6/6] remove rule logind_session_timeout and associated

@@ -1,4 +1,4 @@
-From 5e28d4aa823560545e6b49d58e55aecb572f6bd9 Mon Sep 17 00:00:00 2001
+From f9a787045807d22b0bca3d028f265cb6f87f681c Mon Sep 17 00:00:00 2001
 From: Watson Sato <wsato@redhat.com>
 Date: Tue, 7 Feb 2023 10:53:18 +0100
 Subject: [PATCH 4/5] Change custom zones check in firewalld_sshd_port_enabled
