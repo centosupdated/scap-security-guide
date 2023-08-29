@@ -6,7 +6,7 @@
 %global _static_rhel6_content %{name}-0.1.52-2.el7_9-rhel6
 
 Name:		scap-security-guide
-Version:	0.1.66
+Version:	0.1.69
 Release:	1%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 
@@ -16,18 +16,9 @@ URL:		https://github.com/ComplianceAsCode/content
 Source0:	%{name}-%{version}.tar.bz2
 # Include tarball with last shipped rhel6 content
 Source1:	%{_static_rhel6_content}.tar.bz2
-# Patch prevents cjis, rht-ccp and standard profiles in RHEL8 datastream
+# Disable profiles not in good shape
+#     rhel8 - cjis rht-ccp standard
 Patch0:	 disable-not-in-good-shape-profiles.patch
-# Rsyslog files rules remediations
-Patch1:	 scap-security-guide-0.1.67-rsyslog_files_rules_remediations-PR_9789.patch
-# Extends rsyslog_logfiles_attributes_modify template for permissions
-Patch2:	 scap-security-guide-0.1.67-rsyslog_files_permissions_template-PR_10139.patch
-# Change custom zones check in firewalld_sshd_port_enabled
-Patch3:	 scap-security-guide-0.1.67-firewalld_sshd_port_enabled_tests-PR_10162.patch
-# Accept required and requisite control flag for pam_pwhistory
-Patch4:	 scap-security-guide-0.1.67-pwhistory_control-PR_10175.patch
-# remove rule logind_session_timeout and associated variable from profiles
-Patch5:	 scap-security-guide-0.1.67-remove_logind_session_timeout_from_profiles-PR_10202.patch
 
 BuildArch:	noarch
 
@@ -130,6 +121,12 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{_builddir}/%{name}-%{versio
 %endif
 
 %changelog
+* Fri Aug 04 2023 Jan Černý <jcerny@redhat.com> - 0.1.69-1
+- Rebase to the latest upstream release (RHBZ#2221694)
+- Make IPv6 related rules applicable only in case IPv6 is actually enabled. (RHBZ#2210276)
+- update ANSSI BP-028 profiles to be aligned with version 2.0 (RHBZ#2155793)
+- Correct URL used to download CVE checks. (RHBZ#2223817)
+
 * Tue Feb 14 2023 Watson Sato <wsato@redhat.com> - 0.1.66-1
 - Rebase to a new upstream release 0.1.66 (RHBZ#2158410)
 - Update RHEL7 STIG profile to V3R10 (RHBZ#2152657)
