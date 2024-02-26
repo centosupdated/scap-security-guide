@@ -5,22 +5,12 @@
 # global _default_patch_fuzz 2  # Normally shouldn't be needed as patches should apply cleanly
 
 Name:		scap-security-guide
-Version:	0.1.66
+Version:	0.1.72
 Release:	1%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 License:	BSD-3-Clause
 URL:		https://github.com/ComplianceAsCode/content/
 Source0:	https://github.com/ComplianceAsCode/content/releases/download/v%{version}/scap-security-guide-%{version}.tar.bz2
-# Rsyslog files rules remediations
-Patch1:	 scap-security-guide-0.1.67-rsyslog_files_rules_remediations-PR_9789.patch
-# Extends rsyslog_logfiles_attributes_modify template for permissions
-Patch2:	 scap-security-guide-0.1.67-rsyslog_files_permissions_template-PR_10139.patch
-# Change custom zones check in firewalld_sshd_port_enabled
-Patch3:	 scap-security-guide-0.1.67-firewalld_sshd_port_enabled_tests-PR_10162.patch
-# Accept required and requisite control flag for pam_pwhistory
-Patch4:	 scap-security-guide-0.1.67-pwhistory_control-PR_10175.patch
-# remove rule logind_session_timeout and associated variable from profiles
-Patch5:	 scap-security-guide-0.1.67-remove_logind_session_timeout_from_profiles-PR_10202.patch
 BuildArch:	noarch
 
 BuildRequires:	libxslt
@@ -108,6 +98,34 @@ rm %{buildroot}/%{_docdir}/%{name}/Contributors.md
 %endif
 
 %changelog
+* Tue Feb 13 2024 Marcus Burghardt <maburgha@redhat.com> - 0.1.72-1
+- Rebase to a new upstream release 0.1.72 (RHEL-21425)
+- Check dropin files in /etc/systemd/journald.conf.d/ (RHEL-14484)
+- Fix remediation to not update comments (RHEL-1484)
+- Fix package check on SCAP tests for dnf settings (RHEL-17417)
+- Update description for audit_rules_kernel_module_loading (RHEL-1489)
+- Disable remediation for /dev/shm options in offline mode (RHEL-16801)
+- Include explanatory comment in the remediation of CCE-83871-4 (RHEL-17418)
+
+* Tue Dec 05 2023 Jan Černý <jcerny@redhat.com> - 0.1.69-3
+- Align STIG profile with official DISA STIG for RHEL 9 (RHEL-1807)
+
+* Thu Aug 17 2023 Jan Černý <jcerny@redhat.com> - 0.1.69-2
+- Remove OpenSSH crypto policy hardening rules from STIG profile (RHBZ#2221697)
+- Fix ANSSI High profile with secure boot (RHBZ#2221697)
+
+* Wed Aug 09 2023 Jan Černý <jcerny@redhat.com> - 0.1.69-1
+- Rebase to a new upstream release 0.1.69 (RHBZ#2221697)
+- Improve CIS benchmark rules related to auditing of kernel module related events (RHBZ#2209657)
+- SSSD configuration files are now created with correct permissions whenever remediating SSSD related rules (RHBZ#2211511)
+- add warning about migration of network configuration files when upgrading from RHEL 8 to RHEL 9 (RHBZ#2172555)
+- Correct URL used to download CVE checks. (RHBZ#2223178)
+- update ANSSI BP-028 profiles to be aligned with version 2.0 (RHBZ#2155790)
+- Fixed excess quotes in journald configuration files (RHBZ#2193169)
+- Change rules checking home directories to apply only to local users (RHBZ#2203791)
+- Change rules checking password age to apply only to local users (RHBZ#2213958)
+- Updated man page (RHBZ#2060028)
+
 * Mon Feb 13 2023 Watson Sato <wsato@redhat.com> - 0.1.66-1
 - Rebase to a new upstream release 0.1.66 (RHBZ#2169443)
 - Fix remediation of audit watch rules (RHBZ#2169441)
