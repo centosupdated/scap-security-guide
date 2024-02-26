@@ -6,8 +6,8 @@
 %global _static_rhel6_content %{name}-0.1.52-2.el7_9-rhel6
 
 Name:		scap-security-guide
-Version:	0.1.69
-Release:	1%{?dist}
+Version:	0.1.72
+Release:	2%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 
 Group:		System Environment/Base
@@ -16,9 +16,8 @@ URL:		https://github.com/ComplianceAsCode/content
 Source0:	%{name}-%{version}.tar.bz2
 # Include tarball with last shipped rhel6 content
 Source1:	%{_static_rhel6_content}.tar.bz2
-# Disable profiles not in good shape
-#     rhel8 - cjis rht-ccp standard
-Patch0:	 disable-not-in-good-shape-profiles.patch
+# Patch hides cjis, rht-ccp and standard profiles for RHEL8
+Patch0: hide-profiles-not-in-good-shape-for-RHEL.patch
 
 BuildArch:	noarch
 
@@ -121,6 +120,13 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{_builddir}/%{name}-%{versio
 %endif
 
 %changelog
+* Fri Feb 16 2024 Marcus Burghardt <maburgha@redhat.com> - 0.1.72-2
+- Unlist profiles no longer maintained in RHEL8.
+
+* Wed Feb 14 2024 Marcus Burghardt <maburgha@redhat.com> - 0.1.72-1
+- Rebase to a new upstream release 0.1.72 (RHEL-25251)
+- Include filter to dracut files in audit_rules_privileged_commands rule (RHEL-11938)
+
 * Fri Aug 04 2023 Jan Černý <jcerny@redhat.com> - 0.1.69-1
 - Rebase to the latest upstream release (RHBZ#2221694)
 - Make IPv6 related rules applicable only in case IPv6 is actually enabled. (RHBZ#2210276)
