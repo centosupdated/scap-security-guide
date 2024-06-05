@@ -6,8 +6,8 @@
 %global _static_rhel6_content %{name}-0.1.52-2.el7_9-rhel6
 
 Name:		scap-security-guide
-Version:	0.1.72
-Release:	2%{?dist}
+Version:	0.1.73
+Release:	1%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 
 Group:		System Environment/Base
@@ -16,8 +16,6 @@ URL:		https://github.com/ComplianceAsCode/content
 Source0:	%{name}-%{version}.tar.bz2
 # Include tarball with last shipped rhel6 content
 Source1:	%{_static_rhel6_content}.tar.bz2
-# Patch hides cjis, rht-ccp and standard profiles for RHEL8
-Patch0: hide-profiles-not-in-good-shape-for-RHEL.patch
 
 BuildArch:	noarch
 
@@ -120,6 +118,9 @@ cp -r %{_builddir}/%{_static_rhel6_content}/guides %{_builddir}/%{name}-%{versio
 %endif
 
 %changelog
+* Tue May 21 2024 Jan Černý <jcerny@redhat.com> - 0.1.73-1
+- Rebase scap-security-guide package to version 0.1.73 (RHEL-36739)
+
 * Fri Feb 16 2024 Marcus Burghardt <maburgha@redhat.com> - 0.1.72-2
 - Unlist profiles no longer maintained in RHEL8.
 
